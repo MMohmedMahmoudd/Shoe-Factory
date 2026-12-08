@@ -22,5 +22,7 @@
     "duplicate": "A record with the same code or name already exists.",
     "in_use": "This record is used elsewhere. Deactivate it instead of deleting it.",
     "invalid": "Some values are not valid.",
-    "generic": "Something went wrong. Please try again."
+    "generic": "Something went wrong. Please try again.",
+    "wrong_size_kind": "These sizes do not match the model. Check whether it is a one-size model.",
+    "size_kind_locked": "This model already has stock, orders or batches, so its size type cannot change."
 }

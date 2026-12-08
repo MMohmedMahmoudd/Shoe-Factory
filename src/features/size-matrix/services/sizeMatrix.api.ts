@@ -14,11 +14,7 @@ export const upsertPlanCells = (rows: PlanCellRow[]) =>
 
 export const deletePlanCells = (colorwayId: string, sizes: number[]) =>
     unwrap<null>(
-        supabase()
-            .from('size_plan_cells')
-            .delete()
-            .eq('colorway_id', colorwayId)
-            .in('size', sizes),
+        supabase().from('size_plan_cells').delete().eq('colorway_id', colorwayId).in('size', sizes),
     );
 
 export const fetchTemplates = () =>

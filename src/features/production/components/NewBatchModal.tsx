@@ -14,7 +14,7 @@ import { useFormat } from '@/shared/hooks/useFormat';
 import { useLocalized } from '@/shared/hooks/useLocalized';
 import { BATCHES, MATERIAL_STOCK } from '@/shared/lib/queries';
 import { addDays, isoDate } from '@/shared/lib/date';
-import { fromSizeMap, totalPairs, type SizeMap } from '@/shared/lib/sizes';
+import { fitSizes, fromSizeMap, totalPairs, type SizeMap } from '@/shared/lib/sizes';
 import { cn } from '@/shared/lib/utils';
 import { createBatch } from '../services/production.service';
 import { PRIORITIES, type Priority } from '../types/production.types';
@@ -93,7 +93,9 @@ export default function NewBatchModal({ onClose }: { onClose: () => void }) {
     const colorway = colorways.find((c) => c.id === colorwayId) ?? colorways[0];
     const activeLines = (lines.data ?? []).filter((line) => line.isActive);
     const line = activeLines.find((l) => l.id === lineId) ?? activeLines[0];
-    const pairs = totalPairs(sizes);
+    const oneSize = Boolean(model?.oneSize);
+    const fitted = fitSizes(sizes, oneSize);
+    const pairs = totalPairs(fitted);
 
     const handleSubmit = (event: React.FormEvent) => {
         event.preventDefault();
@@ -102,7 +104,7 @@ export default function NewBatchModal({ onClose }: { onClose: () => void }) {
             {
                 colorwayId: colorway.id,
                 lineId: line.id,
-                sizes: fromSizeMap(sizes),
+                sizes: fromSizeMap(fitted),
                 dueDate,
                 priority,
                 leadName: leadName.trim(),
@@ -197,7 +199,7 @@ export default function NewBatchModal({ onClose }: { onClose: () => void }) {
                         <legend className="mb-2 text-xs font-semibold">
                             {t('form.pairsPerSize', { total: format.number(pairs) })}
                         </legend>
-                        <SizeInputs value={sizes} onChange={setSizes} />
+                        <SizeInputs value={fitted} onChange={setSizes} oneSize={oneSize} />
                     </fieldset>
 
                     <label className="flex items-center gap-2 text-sm">

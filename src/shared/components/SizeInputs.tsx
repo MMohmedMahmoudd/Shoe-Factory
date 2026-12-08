@@ -1,7 +1,8 @@
 'use client';
 
 import { useSizeGroups } from '@/shared/hooks/useSizeGroups';
-import { toWholeNumber, type SizeMap } from '@/shared/lib/sizes';
+import { useSizeLabel } from '@/shared/hooks/useSizeLabel';
+import { ONE_SIZE, toWholeNumber, type SizeMap } from '@/shared/lib/sizes';
 import { controlClass } from './Field';
 import SizeGroupToggle from './SizeGroupToggle';
 
@@ -16,18 +17,22 @@ export default function SizeInputs({
     sizes,
     max,
     keep,
+    oneSize,
 }: {
     value: SizeMap;
     onChange: (value: SizeMap) => void;
     sizes?: readonly number[];
     max?: SizeMap;
     keep?: SizeMap;
+    oneSize?: boolean;
 }) {
     const groups = useSizeGroups(keep ? [value, keep] : [value]);
+    const sizeLabel = useSizeLabel();
+    const fixed = sizes ?? (oneSize ? [ONE_SIZE] : undefined);
 
     return (
         <div className="flex flex-col gap-3">
-            {!sizes && (
+            {!fixed && (
                 <SizeGroupToggle
                     selected={groups.selected}
                     filled={groups.filled}
@@ -35,9 +40,9 @@ export default function SizeInputs({
                 />
             )}
             <div dir="ltr" className="grid grid-cols-4 gap-2 sm:grid-cols-6">
-                {(sizes ?? groups.sizes).map((size) => (
+                {(fixed ?? groups.sizes).map((size) => (
                     <label key={size} className="flex flex-col items-center gap-1">
-                        <span className="font-mono text-[11px] text-muted">{size}</span>
+                        <span className="font-mono text-[11px] text-muted">{sizeLabel(size)}</span>
                         <input
                             type="number"
                             inputMode="numeric"

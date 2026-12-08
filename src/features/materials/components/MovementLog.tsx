@@ -26,7 +26,10 @@ export default function MovementLog({
 
     return (
         <Card className="w-full shrink-0 lg:w-96">
-            <CardHeader title={t('movementLog')} description={`${material.code} • ${localized(material)}`}>
+            <CardHeader
+                title={t('movementLog')}
+                description={`${material.code} • ${localized(material)}`}
+            >
                 <Button variant="ghost" size="sm" onClick={onClose} aria-label={tc('close')}>
                     <X className="size-4" />
                 </Button>
@@ -49,7 +52,9 @@ export default function MovementLog({
                                         <Icon className="size-3.5" aria-hidden />
                                         {t(`movements.${movement.type}`)}
                                     </span>
-                                    <span className="text-muted">{format.dateTime(movement.createdAt)}</span>
+                                    <span className="text-muted">
+                                        {format.dateTime(movement.createdAt)}
+                                    </span>
                                 </div>
                                 <div className="flex items-baseline justify-between gap-2">
                                     <span className="truncate text-sm font-semibold">
@@ -62,7 +67,8 @@ export default function MovementLog({
                                 </div>
                                 <p className="text-xs text-muted">
                                     {[
-                                        movement.unitPrice !== null && format.money(movement.unitPrice),
+                                        movement.unitPrice !== null &&
+                                            format.money(movement.unitPrice),
                                         movement.note,
                                     ]
                                         .filter(Boolean)

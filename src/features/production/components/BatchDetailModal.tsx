@@ -2,6 +2,7 @@
 
 import { useTranslations } from 'next-intl';
 import { useCan } from '@/features/auth';
+import { useSizeLabel } from '@/shared/hooks/useSizeLabel';
 import Badge, { type Tone } from '@/shared/components/Badge';
 import Button from '@/shared/components/Button';
 import Modal from '@/shared/components/Modal';
@@ -21,13 +22,17 @@ export default function BatchDetailModal({
     onCancelBatch: (batch: Batch) => void;
 }) {
     const t = useTranslations('production');
+    const sizeLabel = useSizeLabel();
     const tQuality = useTranslations('quality');
     const format = useFormat();
     const localized = useLocalized();
     const canCancel = useCan('production');
 
     const details = [
-        [t('fields.colorway'), localized({ nameEn: batch.colorwayNameEn, nameAr: batch.colorwayNameAr })],
+        [
+            t('fields.colorway'),
+            localized({ nameEn: batch.colorwayNameEn, nameAr: batch.colorwayNameAr }),
+        ],
         [t('fields.line'), batch.lineName],
         [t('fields.stage'), t(`stages.${batch.stage}`)],
         [t('fields.status'), t(`statuses.${batch.status}`)],
@@ -62,8 +67,13 @@ export default function BatchDetailModal({
                     </h3>
                     <ul dir="ltr" className="grid grid-cols-4 gap-2 text-center sm:grid-cols-6">
                         {batch.sizes.map(({ size, pairs }) => (
-                            <li key={size} className="rounded-md border border-line bg-surface-2 p-2">
-                                <span className="block text-[11px] text-muted">{size}</span>
+                            <li
+                                key={size}
+                                className="rounded-md border border-line bg-surface-2 p-2"
+                            >
+                                <span className="block text-[11px] text-muted">
+                                    {sizeLabel(size)}
+                                </span>
                                 <span className="font-mono text-sm">{format.number(pairs)}</span>
                             </li>
                         ))}
@@ -77,7 +87,10 @@ export default function BatchDetailModal({
                     )}
                     <ul className="divide-y divide-line">
                         {batch.inspections.map((item) => (
-                            <li key={item.id} className="flex flex-wrap items-center gap-3 py-2 text-xs">
+                            <li
+                                key={item.id}
+                                className="flex flex-wrap items-center gap-3 py-2 text-xs"
+                            >
                                 <Badge tone={QC_TONES[item.status]}>
                                     {tQuality(`statuses.${item.status}`)}
                                 </Badge>
@@ -87,7 +100,8 @@ export default function BatchDetailModal({
                                         defects: format.number(item.defectivePairs),
                                         inspected: format.number(item.inspectedPairs),
                                     })}
-                                    {item.action !== 'none' && ` • ${tQuality(`actions.${item.action}`)}`}
+                                    {item.action !== 'none' &&
+                                        ` • ${tQuality(`actions.${item.action}`)}`}
                                 </span>
                                 <span className="ms-auto text-muted">
                                     {item.inspectorName} • {format.dateTime(item.createdAt)}

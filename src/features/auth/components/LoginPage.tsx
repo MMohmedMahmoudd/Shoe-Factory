@@ -33,7 +33,11 @@ export default function LoginPage() {
                 : await signUpRequest(email, password, String(form.get('fullName')));
 
         if (authError) {
-            setError(authError.code === 'invalid_credentials' ? t('wrongCredentials') : authError.message);
+            setError(
+                authError.code === 'invalid_credentials'
+                    ? t('wrongCredentials')
+                    : authError.message,
+            );
         } else if (data.session) {
             window.location.assign('/');
             return;

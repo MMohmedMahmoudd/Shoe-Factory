@@ -12,6 +12,7 @@ export const modelSchema = z.object({
     imageUrl: z.union([z.literal(''), z.url({ protocol: /^https?$/ })]),
     wholesalePrice: z.coerce.number().min(0),
     bomRevision: required,
+    oneSize: z.boolean(),
     isActive: z.boolean(),
 });
 

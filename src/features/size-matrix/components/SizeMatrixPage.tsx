@@ -16,8 +16,9 @@ import { Table, TBody, Td, Th, THead } from '@/shared/components/Table';
 import { useAction } from '@/shared/hooks/useAction';
 import { useFormat } from '@/shared/hooks/useFormat';
 import { useLocalized } from '@/shared/hooks/useLocalized';
+import { useSizeLabel } from '@/shared/hooks/useSizeLabel';
 import { useSizeGroups } from '@/shared/hooks/useSizeGroups';
-import { ALL_SIZES, toWholeNumber, totalPairs, type SizeMap } from '@/shared/lib/sizes';
+import { ALL_SIZES, ONE_SIZE, toWholeNumber, totalPairs, type SizeMap } from '@/shared/lib/sizes';
 import { cn } from '@/shared/lib/utils';
 import { usePlan, useTemplates } from '../hooks/useSizeMatrix';
 import { samePlanRow, savePlan, toRatio } from '../services/sizeMatrix.service';
@@ -86,6 +87,9 @@ export default function SizeMatrixPage() {
     };
 
     const groups = useSizeGroups(Object.values(plan));
+    const sizeLabel = useSizeLabel();
+    const oneSize = Boolean(model?.oneSize);
+    const columns = oneSize ? [ONE_SIZE] : groups.sizes;
     const columnTotals: SizeMap = Object.fromEntries(
         ALL_SIZES.map((size) => [
             size,
@@ -124,31 +128,35 @@ export default function SizeMatrixPage() {
                     </Card>
                 ) : (
                     <>
-                        <TemplatesCard
-                            templates={templates.data ?? []}
-                            canEdit={canEdit}
-                            colorways={colorways.map((colorway) => ({
-                                id: colorway.id,
-                                label: localized(colorway),
-                            }))}
-                            onApply={(ratios, cartons, colorwayIds, add) =>
-                                setDraft((current) => ({
-                                    ...current,
-                                    ...Object.fromEntries(
-                                        colorwayIds.map((id) => {
-                                            const row: SizeMap = add
-                                                ? { ...(current[id] ?? saved.data?.[id]) }
-                                                : {};
-                                            for (const [size, ratio] of Object.entries(ratios)) {
-                                                row[Number(size)] =
-                                                    (row[Number(size)] ?? 0) + ratio * cartons;
-                                            }
-                                            return [id, row];
-                                        }),
-                                    ),
-                                }))
-                            }
-                        />
+                        {!oneSize && (
+                            <TemplatesCard
+                                templates={templates.data ?? []}
+                                canEdit={canEdit}
+                                colorways={colorways.map((colorway) => ({
+                                    id: colorway.id,
+                                    label: localized(colorway),
+                                }))}
+                                onApply={(ratios, cartons, colorwayIds, add) =>
+                                    setDraft((current) => ({
+                                        ...current,
+                                        ...Object.fromEntries(
+                                            colorwayIds.map((id) => {
+                                                const row: SizeMap = add
+                                                    ? { ...(current[id] ?? saved.data?.[id]) }
+                                                    : {};
+                                                for (const [size, ratio] of Object.entries(
+                                                    ratios,
+                                                )) {
+                                                    row[Number(size)] =
+                                                        (row[Number(size)] ?? 0) + ratio * cartons;
+                                                }
+                                                return [id, row];
+                                            }),
+                                        ),
+                                    }))
+                                }
+                            />
+                        )}
 
                         <Card>
                             <CardHeader title={t('grid')} description={t('gridDescription')}>
@@ -180,26 +188,30 @@ export default function SizeMatrixPage() {
                                                 <Plus className="size-4" />
                                                 {t('addColorway')}
                                             </Button>
-                                            <Button
-                                                variant="secondary"
-                                                size="sm"
-                                                onClick={() => setSavingTemplate(true)}
-                                                disabled={!grandTotal}
-                                            >
-                                                {t('saveTemplate')}
-                                            </Button>
+                                            {!oneSize && (
+                                                <Button
+                                                    variant="secondary"
+                                                    size="sm"
+                                                    onClick={() => setSavingTemplate(true)}
+                                                    disabled={!grandTotal}
+                                                >
+                                                    {t('saveTemplate')}
+                                                </Button>
+                                            )}
                                         </>
                                     )}
                                 </div>
                             </CardHeader>
 
-                            <div className="border-b border-line px-5 py-3">
-                                <SizeGroupToggle
-                                    selected={groups.selected}
-                                    filled={groups.filled}
-                                    onToggle={groups.toggle}
-                                />
-                            </div>
+                            {!oneSize && (
+                                <div className="border-b border-line px-5 py-3">
+                                    <SizeGroupToggle
+                                        selected={groups.selected}
+                                        filled={groups.filled}
+                                        onToggle={groups.toggle}
+                                    />
+                                </div>
+                            )}
 
                             {colorways.length === 0 ? (
                                 <EmptyState message={t('noColorways')} />
@@ -208,12 +220,12 @@ export default function SizeMatrixPage() {
                                     <Table>
                                         <THead>
                                             <Th>{t('fields.colorway')}</Th>
-                                            {groups.sizes.map((size) => (
+                                            {columns.map((size) => (
                                                 <Th
                                                     key={size}
                                                     className="px-1 text-center font-mono"
                                                 >
-                                                    {size}
+                                                    {sizeLabel(size)}
                                                 </Th>
                                             ))}
                                             <Th className="text-end">{tc('total')}</Th>
@@ -234,14 +246,14 @@ export default function SizeMatrixPage() {
                                                             <bdi>{localized(colorway)}</bdi>
                                                         </span>
                                                     </Td>
-                                                    {groups.sizes.map((size) => (
+                                                    {columns.map((size) => (
                                                         <Td key={size} className="px-1 text-center">
                                                             <input
                                                                 type="number"
                                                                 inputMode="numeric"
                                                                 min={0}
                                                                 disabled={!canEdit}
-                                                                aria-label={`${localized(colorway)} ${size}`}
+                                                                aria-label={`${localized(colorway)} ${sizeLabel(size)}`}
                                                                 value={
                                                                     plan[colorway.id][size] || ''
                                                                 }
@@ -276,7 +288,7 @@ export default function SizeMatrixPage() {
                                         <tfoot>
                                             <tr className="border-t border-line bg-surface-2">
                                                 <Th scope="row">{tc('total')}</Th>
-                                                {groups.sizes.map((size) => (
+                                                {columns.map((size) => (
                                                     <Td
                                                         key={size}
                                                         className="px-1 text-center font-semibold tabular-nums"

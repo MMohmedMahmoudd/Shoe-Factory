@@ -20,6 +20,8 @@ const ERROR_KEYS = [
     'payroll_locked',
     'nothing_to_pay',
     'last_admin',
+    'wrong_size_kind',
+    'size_kind_locked',
 ] as const;
 
 export type ErrorKey = (typeof ERROR_KEYS)[number] | 'duplicate' | 'in_use' | 'invalid' | 'generic';

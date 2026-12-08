@@ -42,9 +42,7 @@ export async function getTemplates(): Promise<SizeTemplate[]> {
         id: row.id,
         nameEn: row.name_en,
         nameAr: row.name_ar,
-        ratios: Object.fromEntries(
-            row.size_template_items.map((item) => [item.size, item.ratio]),
-        ),
+        ratios: Object.fromEntries(row.size_template_items.map((item) => [item.size, item.ratio])),
     }));
 }
 

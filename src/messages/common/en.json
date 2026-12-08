@@ -1,5 +1,5 @@
 {
-    "appName": "SoleFlow",
+    "appName": "Abdelrahman Factory",
     "cancel": "Cancel",
     "save": "Save",
     "close": "Close",
@@ -36,5 +36,6 @@
         "girls": "Girls",
         "women": "Women",
         "men": "Men"
-    }
+    },
+    "oneSize": "One size"
 }

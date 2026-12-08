@@ -11,10 +11,7 @@ export const fetchModels = () =>
             .order('sku'),
     );
 
-export const upsertModel = (
-    row: Omit<ModelRow, 'id' | 'colorways' | 'bom_items'>,
-    id?: string,
-) => {
+export const upsertModel = (row: Omit<ModelRow, 'id' | 'colorways' | 'bom_items'>, id?: string) => {
     const table = supabase().from('shoe_models');
     return unwrap<{ id: string }>(
         (id ? table.update(row).eq('id', id) : table.insert(row)).select('id').single(),

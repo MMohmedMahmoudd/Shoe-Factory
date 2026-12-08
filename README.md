@@ -1,4 +1,4 @@
-# SoleFlow ERP
+# Abdelrahman Factory
 
 Footwear factory ERP: shoe models and bills of materials, size-run planning, raw materials,
 production floor, quality control, finished goods, wholesale orders and piece-rate payroll.
@@ -15,7 +15,9 @@ All money is in Egyptian pounds.
    3. `supabase/migrations/20261208000003_security.sql`
    4. `supabase/migrations/20261209000001_colorway_colors.sql`
    5. `supabase/migrations/20261209000002_size_range.sql`
-   6. `supabase/seed.sql` — optional demo data, only on an empty database
+   6. `supabase/migrations/20261209000003_factory_name.sql`
+   7. `supabase/migrations/20261209000004_one_size.sql`
+   8. `supabase/seed.sql` — optional demo data, only on an empty database
 3. Copy `.env.example` to `.env.local` and fill in the project URL and anon (publishable) key
    from **Project Settings → API**. Never use the `service_role` key.
 4. Start the app:

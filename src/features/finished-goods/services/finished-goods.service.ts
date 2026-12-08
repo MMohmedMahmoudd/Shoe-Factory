@@ -2,6 +2,7 @@ import type { ShoeModel } from '@/features/models';
 import {
     DEFAULT_GROUPS,
     groupsWithPairs,
+    ONE_SIZE,
     sizesOfGroups,
     totalPairs,
     type SizeMap,
@@ -27,10 +28,12 @@ export function toStockItems(models: ShoeModel[], stock: FinishedStock): StockIt
     );
 }
 
-/** The sizes of every group that has a balance. */
+/** The sizes of every group that has a balance, with "one size" first when any row uses it. */
 export function sizesWith(...maps: SizeMap[]): number[] {
+    const oneSize = maps.some((map) => map[ONE_SIZE] > 0);
     const groups = groupsWithPairs(maps);
-    return sizesOfGroups(groups.length ? groups : DEFAULT_GROUPS);
+    if (!groups.length) return oneSize ? [ONE_SIZE] : sizesOfGroups(DEFAULT_GROUPS);
+    return oneSize ? [ONE_SIZE, ...sizesOfGroups(groups)] : sizesOfGroups(groups);
 }
 
 /** Writes the counted balances; a size that used to have stock and is now empty is sent as 0. */

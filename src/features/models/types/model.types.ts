@@ -48,6 +48,8 @@ export type ShoeModel = {
     imageUrl: string;
     wholesalePrice: number;
     bomRevision: string;
+    /** Sold without an EU number. */
+    oneSize: boolean;
     isActive: boolean;
     bom: BomItem[];
     colorways: Colorway[];
@@ -64,6 +66,7 @@ export type ModelInput = Pick<
     | 'imageUrl'
     | 'wholesalePrice'
     | 'bomRevision'
+    | 'oneSize'
     | 'isActive'
 >;
 
@@ -97,6 +100,7 @@ export type ModelRow = {
     image_url: string;
     wholesale_price: number;
     bom_revision: string;
+    one_size: boolean;
     is_active: boolean;
     colorways: ColorwayRow[];
     bom_items: {

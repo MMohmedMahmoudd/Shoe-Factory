@@ -3,6 +3,7 @@
 import { AlertTriangle, Banknote, FileText, Pencil } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import type { FinishedStock } from '@/features/finished-goods';
+import { useSizeLabel } from '@/shared/hooks/useSizeLabel';
 import Badge from '@/shared/components/Badge';
 import Button from '@/shared/components/Button';
 import { Card, CardHeader } from '@/shared/components/Card';
@@ -49,6 +50,7 @@ export default function OrderDetail({
     onInvoice: () => void;
 }) {
     const t = useTranslations('orders');
+    const sizeLabel = useSizeLabel();
     const tc = useTranslations('common');
     const format = useFormat();
     const localized = useLocalized();
@@ -157,7 +159,7 @@ export default function OrderDetail({
                     <Th>{t('fields.item')}</Th>
                     {sizes.map((size) => (
                         <Th key={size} className="px-1.5 text-center font-mono">
-                            {size}
+                            {sizeLabel(size)}
                         </Th>
                     ))}
                     <Th className="text-end">{t('fields.pairs')}</Th>
@@ -172,7 +174,10 @@ export default function OrderDetail({
                             <tr key={line.id}>
                                 <Td>
                                     <div className="flex items-center gap-3">
-                                        <ShoeImage src={line.imageUrl} alt={localized(line.model)} />
+                                        <ShoeImage
+                                            src={line.imageUrl}
+                                            alt={localized(line.model)}
+                                        />
                                         <div>
                                             <p className="font-semibold whitespace-nowrap">
                                                 {localized(line.model)}
@@ -194,16 +199,17 @@ export default function OrderDetail({
                                         <Td
                                             key={size}
                                             title={
-                                                missing
-                                                    ? t('short', { count: missing })
-                                                    : undefined
+                                                missing ? t('short', { count: missing }) : undefined
                                             }
                                             className={cn(
                                                 'px-1.5 text-center tabular-nums',
-                                                missing && 'bg-danger-soft font-bold text-danger-fg',
+                                                missing &&
+                                                    'bg-danger-soft font-bold text-danger-fg',
                                             )}
                                         >
-                                            {line.sizes[size] ? format.number(line.sizes[size]) : '—'}
+                                            {line.sizes[size]
+                                                ? format.number(line.sizes[size])
+                                                : '—'}
                                         </Td>
                                     );
                                 })}

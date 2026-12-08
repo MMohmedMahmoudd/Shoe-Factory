@@ -37,7 +37,8 @@
         "costPerPair": "Cost / pair",
         "rackLocation": "Rack location",
         "ean13": "EAN-13",
-        "colors": "Colors"
+        "colors": "Colors",
+        "oneSize": "One size (no EU number)"
     },
     "categories": {
         "sneaker": "Sneaker",

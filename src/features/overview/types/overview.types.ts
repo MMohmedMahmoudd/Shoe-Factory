@@ -1,10 +1,4 @@
-export const STAGES = [
-    'cutting',
-    'stitching',
-    'lasting',
-    'sole_attaching',
-    'finishing',
-] as const;
+export const STAGES = ['cutting', 'stitching', 'lasting', 'sole_attaching', 'finishing'] as const;
 export type Stage = (typeof STAGES)[number];
 
 export type ActiveBatch = {

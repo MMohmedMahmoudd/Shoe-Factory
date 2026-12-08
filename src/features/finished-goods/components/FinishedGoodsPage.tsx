@@ -6,6 +6,8 @@ import { useTranslations } from 'next-intl';
 import { useCan } from '@/features/auth';
 import { useModels } from '@/features/models';
 import { useSettings } from '@/features/settings';
+import { useSizeLabel } from '@/shared/hooks/useSizeLabel';
+import { ONE_SIZE } from '@/shared/lib/sizes';
 import Button from '@/shared/components/Button';
 import { Card, PageHeader, StatCard } from '@/shared/components/Card';
 import { matches, SearchInput } from '@/shared/components/Controls';
@@ -27,6 +29,7 @@ import StockCountModal from './StockCountModal';
 
 export default function FinishedGoodsPage() {
     const t = useTranslations('finishedGoods');
+    const sizeLabel = useSizeLabel();
     const tc = useTranslations('common');
     const format = useFormat();
     const localized = useLocalized();
@@ -43,8 +46,9 @@ export default function FinishedGoodsPage() {
 
     const everything = toStockItems(models.data ?? [], stock.data ?? {});
     const listed = everything.filter((item) => item.pairs > 0 || item.colorway.ean13);
-    const racks = [...new Set(listed.map((item) => item.colorway.rackLocation).filter(Boolean))]
-        .sort();
+    const racks = [
+        ...new Set(listed.map((item) => item.colorway.rackLocation).filter(Boolean)),
+    ].sort();
     const visible = listed.filter(
         ({ model, colorway }) =>
             (rack === 'all' || colorway.rackLocation === rack) &&
@@ -79,7 +83,7 @@ export default function FinishedGoodsPage() {
                 t('fields.colorway'),
                 t('fields.rack'),
                 t('fields.barcode'),
-                ...sizes.map((size) => `EU ${size}`),
+                ...sizes.map((size) => (size === ONE_SIZE ? sizeLabel(size) : `EU ${size}`)),
                 t('fields.pairs'),
                 t('fields.cartons'),
                 t('fields.price'),
@@ -212,7 +216,9 @@ export default function FinishedGoodsPage() {
                                                 {localized(colorway)}
                                             </Td>
                                             <Td className="font-mono text-xs">
-                                                <span dir="ltr">{colorway.rackLocation || '—'}</span>
+                                                <span dir="ltr">
+                                                    {colorway.rackLocation || '—'}
+                                                </span>
                                             </Td>
                                             <Td className="font-mono text-xs">
                                                 <span dir="ltr">{colorway.ean13 || '—'}</span>
@@ -247,13 +253,16 @@ export default function FinishedGoodsPage() {
                                             <tr className="bg-surface-2">
                                                 <td colSpan={canCount ? 9 : 8} className="p-4">
                                                     <dl dir="ltr" className="flex flex-wrap gap-2">
-                                                        {sizesWith(item.sizes).map((size) => (
+                                                        {(item.model.oneSize
+                                                            ? [ONE_SIZE]
+                                                            : sizesWith(item.sizes)
+                                                        ).map((size) => (
                                                             <div
                                                                 key={size}
-                                                                className="w-16 rounded-md border border-line bg-surface p-2 text-center"
+                                                                className="min-w-16 rounded-md border border-line bg-surface p-2 text-center"
                                                             >
                                                                 <dt className="font-mono text-[11px] text-muted">
-                                                                    {size}
+                                                                    {sizeLabel(size)}
                                                                 </dt>
                                                                 <dd
                                                                     className={cn(

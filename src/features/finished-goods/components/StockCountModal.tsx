@@ -54,7 +54,12 @@ export default function StockCountModal({
                         ))}
                     </Select>
                 </Field>
-                <SizeInputs value={counted} onChange={setCounted} keep={previous} />
+                <SizeInputs
+                    value={counted}
+                    onChange={setCounted}
+                    keep={previous}
+                    oneSize={find(colorwayId)?.model.oneSize}
+                />
                 <p className="text-xs text-muted">
                     {t('countTotal', {
                         before: tc('pairs', { count: totalPairs(previous) }),

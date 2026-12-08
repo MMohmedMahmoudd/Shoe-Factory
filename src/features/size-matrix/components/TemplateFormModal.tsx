@@ -65,7 +65,10 @@ export default function TemplateFormModal({
                 <p className="text-xs text-muted">
                     {tc('pairs', { count: total })}
                     {cartonSize && total && total !== cartonSize ? (
-                        <span className="text-warning"> — {t('cartonMismatch', { cartonSize })}</span>
+                        <span className="text-warning">
+                            {' '}
+                            — {t('cartonMismatch', { cartonSize })}
+                        </span>
                     ) : null}
                 </p>
                 <ModalActions

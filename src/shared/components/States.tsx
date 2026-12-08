@@ -5,7 +5,13 @@ import { AlertTriangle, Inbox } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import Button from './Button';
 
-export function EmptyState({ message, children }: { message?: string; children?: React.ReactNode }) {
+export function EmptyState({
+    message,
+    children,
+}: {
+    message?: string;
+    children?: React.ReactNode;
+}) {
     const t = useTranslations('common');
 
     return (

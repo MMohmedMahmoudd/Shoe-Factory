@@ -32,7 +32,9 @@ export default function Header({ onOpenMobile }: { onOpenMobile: () => void }) {
                 <ThemeToggle />
                 {profile && (
                     <div className="hidden min-w-0 border-s border-line ps-3 text-xs xl:block">
-                        <p className="max-w-40 truncate font-semibold">{profile.fullName || profile.email}</p>
+                        <p className="max-w-40 truncate font-semibold">
+                            {profile.fullName || profile.email}
+                        </p>
                         <p className="text-subtle">{tRole(profile.role)}</p>
                     </div>
                 )}

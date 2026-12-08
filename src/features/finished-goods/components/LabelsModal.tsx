@@ -93,7 +93,9 @@ export default function LabelsModal({
                     })}
                 </ul>
                 <div className="flex items-center justify-between gap-3 border-y border-line py-3">
-                    <span className="text-xs text-muted">{t('count', { count: labels.length })}</span>
+                    <span className="text-xs text-muted">
+                        {t('count', { count: labels.length })}
+                    </span>
                     <Button onClick={() => window.print()} disabled={labels.length === 0}>
                         <Printer className="size-4" />
                         {tc('print')}

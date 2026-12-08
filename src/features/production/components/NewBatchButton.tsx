@@ -16,7 +16,12 @@ export default function NewBatchButton() {
 
     return (
         <>
-            <Button size="sm" className="h-9" onClick={() => setOpen(true)} aria-label={t('newBatch')}>
+            <Button
+                size="sm"
+                className="h-9"
+                onClick={() => setOpen(true)}
+                aria-label={t('newBatch')}
+            >
                 <Plus className="size-4" aria-hidden />
                 <span className="hidden md:inline">{t('newBatch')}</span>
             </Button>

@@ -1,5 +1,5 @@
 {
-    "brand": "SoleFlow ERP", "navigation": "Main navigation", "expand": "Expand sidebar",
+    "navigation": "Main navigation", "expand": "Expand sidebar",
     "collapse": "Collapse sidebar", "openMenu": "Open menu", "closeMenu": "Close menu",
     "toggleTheme": "Switch light / dark", "switchLanguage": "التبديل إلى العربية",
     "signOut": "Sign out", "searchPlaceholder": "Search SKU, batch, material or order…",

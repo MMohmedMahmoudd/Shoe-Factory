@@ -12,7 +12,7 @@ import { useAction } from '@/shared/hooks/useAction';
 import { useFormat } from '@/shared/hooks/useFormat';
 import { useLocalized } from '@/shared/hooks/useLocalized';
 import { addDays, isoDate } from '@/shared/lib/date';
-import { totalPairs, type SizeMap } from '@/shared/lib/sizes';
+import { fitSizes, totalPairs, type SizeMap } from '@/shared/lib/sizes';
 import { saveOrder } from '../services/order.service';
 import type { Customer, Order } from '../types/order.types';
 
@@ -158,6 +158,7 @@ export default function OrderFormModal({
                                         );
                                         update(line.key, {
                                             colorwayId,
+                                            sizes: fitSizes(line.sizes, Boolean(model?.oneSize)),
                                             unitPrice: String(model?.wholesalePrice ?? ''),
                                         });
                                     }}
@@ -199,6 +200,10 @@ export default function OrderFormModal({
                         <SizeInputs
                             value={line.sizes}
                             onChange={(sizes) => update(line.key, { sizes })}
+                            oneSize={models.some(
+                                (m) =>
+                                    m.oneSize && m.colorways.some((c) => c.id === line.colorwayId),
+                            )}
                         />
                         <p className="text-end text-xs text-muted">
                             {tc('pairs', { count: totalPairs(line.sizes) })} •{' '}

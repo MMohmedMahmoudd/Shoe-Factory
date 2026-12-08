@@ -33,7 +33,11 @@ export default function ActiveBatches({ batches }: { batches: ActiveBatch[] }) {
     return (
         <Card>
             <CardHeader title={t('batches.title')}>
-                <SearchInput value={search} onChange={setSearch} placeholder={t('batches.search')} />
+                <SearchInput
+                    value={search}
+                    onChange={setSearch}
+                    placeholder={t('batches.search')}
+                />
             </CardHeader>
             {visible.length === 0 ? (
                 <EmptyState message={t('batches.empty')} />
@@ -95,7 +99,9 @@ export default function ActiveBatches({ batches }: { batches: ActiveBatch[] }) {
                                     <Td className="whitespace-nowrap">{batch.lineName}</Td>
                                     <Td className="whitespace-nowrap">
                                         {batch.isOverdue ? (
-                                            <Badge tone="danger">{format.date(batch.dueDate)}</Badge>
+                                            <Badge tone="danger">
+                                                {format.date(batch.dueDate)}
+                                            </Badge>
                                         ) : (
                                             <span className="text-xs text-muted">
                                                 {format.date(batch.dueDate)}

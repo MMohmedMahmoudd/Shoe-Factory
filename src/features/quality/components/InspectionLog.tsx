@@ -69,7 +69,12 @@ export default function InspectionLog({ inspections }: { inspections: Inspection
             <CardHeader title={t('logTitle')}>
                 <div className="flex flex-wrap items-center gap-2">
                     <SearchInput value={search} onChange={setSearch} placeholder={t('search')} />
-                    <Button variant="secondary" size="sm" onClick={exportCsv} disabled={!visible.length}>
+                    <Button
+                        variant="secondary"
+                        size="sm"
+                        onClick={exportCsv}
+                        disabled={!visible.length}
+                    >
                         <Download className="size-4" aria-hidden />
                         {tc('export')}
                     </Button>
@@ -93,7 +98,10 @@ export default function InspectionLog({ inspections }: { inspections: Inspection
                                 <p>{item.inspectorName}</p>
                             </Td>
                             <Td>
-                                <p dir="ltr" className="font-mono text-xs font-semibold text-accent">
+                                <p
+                                    dir="ltr"
+                                    className="font-mono text-xs font-semibold text-accent"
+                                >
                                     {item.batchCode}
                                 </p>
                                 <p className="text-xs">{modelName(item)}</p>
@@ -111,7 +119,9 @@ export default function InspectionLog({ inspections }: { inspections: Inspection
                             </Td>
                             <Td className="text-xs">{t(`actions.${item.action}`)}</Td>
                             <Td>
-                                <Badge tone={QC_TONES[item.status]}>{t(`statuses.${item.status}`)}</Badge>
+                                <Badge tone={QC_TONES[item.status]}>
+                                    {t(`statuses.${item.status}`)}
+                                </Badge>
                             </Td>
                         </tr>
                     ))}

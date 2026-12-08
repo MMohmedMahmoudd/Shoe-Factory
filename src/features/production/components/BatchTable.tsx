@@ -37,7 +37,10 @@ export default function BatchTable({
                     {batches.map((batch) => (
                         <tr key={batch.id} className="hover:bg-surface-2">
                             <Td>
-                                <p dir="ltr" className="font-mono text-xs font-semibold text-accent">
+                                <p
+                                    dir="ltr"
+                                    className="font-mono text-xs font-semibold text-accent"
+                                >
                                     {batch.code}
                                 </p>
                                 <BatchFlags batch={batch} />

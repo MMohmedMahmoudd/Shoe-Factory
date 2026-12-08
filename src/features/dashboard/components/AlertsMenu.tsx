@@ -37,7 +37,11 @@ export default function AlertsMenu() {
                             {t('title')}
                         </Popover.Title>
                         <div className="max-h-72 divide-y divide-line overflow-y-auto">
-                            {count === 0 && <p className="px-4 py-6 text-center text-xs text-muted">{t('none')}</p>}
+                            {count === 0 && (
+                                <p className="px-4 py-6 text-center text-xs text-muted">
+                                    {t('none')}
+                                </p>
+                            )}
                             {data?.lowStock.map((material) => (
                                 <Link
                                     key={material.code}
@@ -72,7 +76,9 @@ export default function AlertsMenu() {
                                         <span className="block font-semibold">
                                             {t('overdue', { code: batch.code })}
                                         </span>
-                                        <span className="block text-muted">{format.date(batch.dueDate)}</span>
+                                        <span className="block text-muted">
+                                            {format.date(batch.dueDate)}
+                                        </span>
                                     </span>
                                 </Link>
                             ))}

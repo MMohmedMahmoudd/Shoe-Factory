@@ -19,6 +19,7 @@ const EMPTY: ModelInput = {
     imageUrl: '',
     wholesalePrice: 0,
     bomRevision: '1.0',
+    oneSize: false,
     isActive: true,
 };
 
@@ -96,6 +97,10 @@ export default function ModelFormModal({
                             placeholder="https://"
                         />
                     </Field>
+                    <label className="flex items-center gap-2 text-sm">
+                        <input type="checkbox" {...register('oneSize')} />
+                        {t('fields.oneSize')}
+                    </label>
                     <label className="flex items-center gap-2 text-sm">
                         <input type="checkbox" {...register('isActive')} />
                         {tc('active')}

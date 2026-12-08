@@ -13,7 +13,11 @@ export type SizeGroupId = (typeof SIZE_GROUPS)[number]['id'];
 /** Shown when there are no quantities to take the groups from. */
 export const DEFAULT_GROUPS: SizeGroupId[] = ['women', 'men'];
 
-export const ALL_SIZES = SIZE_GROUPS.flatMap((group) => group.sizes);
+/** The stored size of a model sold without an EU number. */
+export const ONE_SIZE = 0;
+
+/** Every size the database can hold. */
+export const ALL_SIZES: number[] = [ONE_SIZE, ...SIZE_GROUPS.flatMap((group) => group.sizes)];
 
 export type SizeQuantity = { size: number; pairs: number };
 export type SizeMap = Record<number, number>;
@@ -26,6 +30,12 @@ export const groupsWithPairs = (maps: SizeMap[]): SizeGroupId[] =>
 
 export const sizesOfGroups = (ids: SizeGroupId[]): number[] =>
     SIZE_GROUPS.filter((group) => ids.includes(group.id)).flatMap((group) => group.sizes);
+
+/** Drops quantities of the other kind, for when the chosen item changes. */
+export const fitSizes = (map: SizeMap, oneSize: boolean): SizeMap =>
+    Object.fromEntries(
+        Object.entries(map).filter(([size]) => (Number(size) === ONE_SIZE) === oneSize),
+    );
 
 export const toSizeMap = (rows: SizeQuantity[]): SizeMap =>
     Object.fromEntries(rows.map((row) => [row.size, row.pairs]));

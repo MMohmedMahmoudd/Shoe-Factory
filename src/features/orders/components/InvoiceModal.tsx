@@ -3,6 +3,7 @@
 import { Printer } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
 import type { FactorySettings } from '@/features/settings';
+import { useSizeLabel } from '@/shared/hooks/useSizeLabel';
 import Button from '@/shared/components/Button';
 import Modal from '@/shared/components/Modal';
 import { Table, TBody, Td, Th, THead } from '@/shared/components/Table';
@@ -24,6 +25,7 @@ export default function InvoiceModal({
     onClose: () => void;
 }) {
     const t = useTranslations('orders');
+    const sizeLabel = useSizeLabel();
     const tc = useTranslations('common');
     const locale = useLocale();
     const format = useFormat();
@@ -58,9 +60,7 @@ export default function InvoiceModal({
                         <p className="text-lg font-bold">
                             {locale === 'ar' ? settings.factoryNameAr : settings.factoryNameEn}
                         </p>
-                        <p>
-                            {[settings.plantName, settings.address].filter(Boolean).join(' • ')}
-                        </p>
+                        <p>{[settings.plantName, settings.address].filter(Boolean).join(' • ')}</p>
                         <p dir="ltr" className="text-start">
                             {[settings.phone, settings.email].filter(Boolean).join(' • ')}
                         </p>
@@ -143,7 +143,7 @@ export default function InvoiceModal({
                             <Th>{t('fields.item')}</Th>
                             {sizes.map((size) => (
                                 <Th key={size} className="px-1.5 text-center font-mono">
-                                    {size}
+                                    {sizeLabel(size)}
                                 </Th>
                             ))}
                             <Th className="text-end">{t('fields.pairs')}</Th>
@@ -158,7 +158,9 @@ export default function InvoiceModal({
                                     </Td>
                                     {sizes.map((size) => (
                                         <Td key={size} className="px-1.5 text-center tabular-nums">
-                                            {line.sizes[size] ? format.number(line.sizes[size]) : '—'}
+                                            {line.sizes[size]
+                                                ? format.number(line.sizes[size])
+                                                : '—'}
                                         </Td>
                                     ))}
                                     <Td className="text-end tabular-nums">

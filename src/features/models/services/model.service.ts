@@ -31,6 +31,7 @@ export function mapModel(row: ModelRow): ShoeModel {
         imageUrl: row.image_url,
         wholesalePrice: Number(row.wholesale_price),
         bomRevision: row.bom_revision,
+        oneSize: row.one_size,
         isActive: row.is_active,
         bom,
         colorways: row.colorways
@@ -64,6 +65,7 @@ export async function saveModel(input: ModelInput, id?: string): Promise<string>
             image_url: input.imageUrl,
             wholesale_price: input.wholesalePrice,
             bom_revision: input.bomRevision,
+            one_size: input.oneSize,
             is_active: input.isActive,
         },
         id,

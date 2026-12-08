@@ -20,6 +20,7 @@ export default function Sidebar({
     onCloseMobile: () => void;
 }) {
     const t = useTranslations('dashboard');
+    const tc = useTranslations('common');
     const pathname = usePathname();
     const { data: profile } = useSession();
     const role = profile?.role;
@@ -43,8 +44,8 @@ export default function Sidebar({
                         <span className="grid size-8 shrink-0 place-items-center rounded-md bg-primary text-white">
                             <Factory className="size-4" aria-hidden />
                         </span>
-                        <span className="truncate text-lg font-semibold text-slate-50">
-                            {t('brand')}
+                        <span className="line-clamp-2 text-sm leading-tight font-semibold text-slate-50">
+                            {tc('appName')}
                         </span>
                     </Link>
                     <button
@@ -69,10 +70,18 @@ export default function Sidebar({
                     </button>
                 </div>
 
-                <nav aria-label={t('navigation')} className="flex flex-col gap-5 overflow-y-auto p-3">
+                <nav
+                    aria-label={t('navigation')}
+                    className="flex flex-col gap-5 overflow-y-auto p-3"
+                >
                     {NAV_SECTIONS.map((section) => (
                         <div key={section.key} className="flex flex-col gap-1">
-                            <span className={cn('px-3 py-1 text-[11px] font-semibold uppercase', label)}>
+                            <span
+                                className={cn(
+                                    'px-3 py-1 text-[11px] font-semibold uppercase',
+                                    label,
+                                )}
+                            >
                                 {t(`sections.${section.key}`)}
                             </span>
                             {section.links

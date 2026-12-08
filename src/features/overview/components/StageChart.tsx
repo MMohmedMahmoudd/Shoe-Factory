@@ -42,7 +42,10 @@ export default function StageChart({ days }: { days: DayOutput[] }) {
                 <ul className="flex flex-wrap gap-3">
                     {STAGES.map((stage) => (
                         <li key={stage} className="flex items-center gap-1.5 text-xs text-muted">
-                            <span className={cn('size-2.5 rounded-sm', COLORS[stage])} aria-hidden />
+                            <span
+                                className={cn('size-2.5 rounded-sm', COLORS[stage])}
+                                aria-hidden
+                            />
                             {t(`stages.${stage}`)}
                         </li>
                     ))}

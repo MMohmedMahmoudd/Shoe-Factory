@@ -231,4 +231,40 @@ await test('sizes run from 16 to 48', async () => {
     await rejects(insert, [colorway, 49], /size_check/);
 });
 
+await test('one-size models use size 0 from stock to dispatch', async () => {
+    await asOwner();
+    const numbered = (await ids()).colorway;
+    const model = (
+        await one(`insert into shoe_models (sku, name_en, name_ar, category, one_size)
+             values ('FREE-1', 'Slipper', 'شبشب', 'sandal', true) returning id`)
+    ).id;
+    const colorway = (
+        await one(`insert into colorways (model_id, name_en, name_ar)
+             values ($1, 'Black', 'أسود') returning id`, [model])
+    ).id;
+    const customer = (await one('select id from customers limit 1')).id;
+
+    await as(admin);
+    const stock = 'select set_finished_stock($1, $2)';
+    const size = (value) => JSON.stringify([{ size: value, pairs: 10 }]);
+    await rejects(stock, [colorway, size(40)], /wrong_size_kind/);
+    await rejects(stock, [numbered, size(0)], /wrong_size_kind/);
+    await db.query(stock, [colorway, size(0)]);
+
+    const lines = JSON.stringify([
+        { colorway_id: colorway, unit_price: 100, sizes: [{ size: 0, pairs: 4 }] },
+    ]);
+    const { id } = await one(
+        'select save_order(null, $1, current_date + 5, $2, $3) as id',
+        [customer, '', lines],
+    );
+    await db.query(`select set_order_status($1, 'ready')`, [id]);
+    await db.query(`select set_order_status($1, 'dispatched')`, [id]);
+
+    await asOwner();
+    const left = await one('select pairs from finished_stock where colorway_id = $1', [colorway]);
+    assert.equal(left.pairs, 6);
+    await rejects('update shoe_models set one_size = false where id = $1', [model], /size_kind_locked/);
+});
+
 console.log(`${passed} database tests passed`);

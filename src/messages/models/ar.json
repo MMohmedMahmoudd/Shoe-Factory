@@ -37,7 +37,8 @@
         "costPerPair": "التكلفة للزوج",
         "rackLocation": "مكان الرف",
         "ean13": "باركود EAN-13",
-        "colors": "الألوان"
+        "colors": "الألوان",
+        "oneSize": "مقاس واحد (بدون رقم)"
     },
     "categories": {
         "sneaker": "رياضي",
