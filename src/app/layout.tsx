@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { IBM_Plex_Sans_Arabic, Plus_Jakarta_Sans, Red_Hat_Mono } from 'next/font/google';
 import { ThemeProvider } from 'next-themes';
-import LocaleProvider from '@/i18n/LocaleProvider';
+import ArabicProvider from '@/i18n/ArabicProvider';
 import './globals.css';
 import Providers from './providers';
 
@@ -14,16 +14,17 @@ const arabic = IBM_Plex_Sans_Arabic({
 const code = Red_Hat_Mono({ subsets: ['latin'], variable: '--font-code' });
 
 export const metadata: Metadata = {
-    title: 'Abdelrahman Factory',
-    description: 'Footwear manufacturing: production, materials, quality, orders and payroll.',
+    title: 'مصنع عبد الرحمن',
+    description: 'إدارة تصنيع الأحذية: الإنتاج والخامات والجودة والطلبات والأجور.',
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
     return (
         <html
-            lang="en"
+            lang="ar"
+            dir="rtl"
             className={`${latin.variable} ${arabic.variable} ${code.variable}`}
-            // The theme class, language and direction are set in the browser.
+            // next-themes sets the theme class before React hydrates.
             suppressHydrationWarning
         >
             <body className="min-h-screen font-sans antialiased">
@@ -33,9 +34,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                     enableSystem
                     disableTransitionOnChange
                 >
-                    <LocaleProvider>
+                    <ArabicProvider>
                         <Providers>{children}</Providers>
-                    </LocaleProvider>
+                    </ArabicProvider>
                 </ThemeProvider>
             </body>
         </html>

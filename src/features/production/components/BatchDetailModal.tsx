@@ -65,7 +65,7 @@ export default function BatchDetailModal({
                     <h3 className="mb-2 text-xs font-semibold">
                         {t('sizeBreakdown', { total: format.number(batch.totalPairs) })}
                     </h3>
-                    <ul dir="ltr" className="grid grid-cols-4 gap-2 text-center sm:grid-cols-6">
+                    <ul className="grid grid-cols-4 gap-2 text-center sm:grid-cols-6">
                         {batch.sizes.map(({ size, pairs }) => (
                             <li
                                 key={size}

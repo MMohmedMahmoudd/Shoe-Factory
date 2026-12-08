@@ -1,7 +1,12 @@
 {
     "title": "الإعدادات",
     "description": "بيانات المصنع وخطوط الإنتاج والمستخدمون والمظهر",
-    "tabs": { "factory": "المصنع", "lines": "خطوط الإنتاج", "users": "المستخدمون", "appearance": "المظهر" },
+    "tabs": {
+        "factory": "المصنع",
+        "lines": "خطوط الإنتاج",
+        "users": "المستخدمون",
+        "appearance": "المظهر"
+    },
     "profileTitle": "بيانات المصنع",
     "profileDescription": "تظهر على الفواتير والمستندات المطبوعة",
     "rulesTitle": "قواعد التشغيل",
@@ -46,10 +51,13 @@
     },
     "appearance": {
         "title": "المظهر",
-        "description": "يتم حفظه على هذا الجهاز",
+        "description": "مظهر التطبيق على هذا الجهاز",
         "theme": "السمة",
-        "themes": { "light": "فاتح", "dark": "داكن", "system": "حسب الجهاز" },
-        "language": "اللغة"
+        "themes": {
+            "light": "فاتح",
+            "dark": "داكن",
+            "system": "حسب الجهاز"
+        }
     },
     "roles": {
         "admin": "مدير النظام",

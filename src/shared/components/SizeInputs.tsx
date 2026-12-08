@@ -39,7 +39,7 @@ export default function SizeInputs({
                     onToggle={groups.toggle}
                 />
             )}
-            <div dir="ltr" className="grid grid-cols-4 gap-2 sm:grid-cols-6">
+            <div className="grid grid-cols-4 gap-2 sm:grid-cols-6">
                 {(fixed ?? groups.sizes).map((size) => (
                     <label key={size} className="flex flex-col items-center gap-1">
                         <span className="font-mono text-[11px] text-muted">{sizeLabel(size)}</span>

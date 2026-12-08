@@ -1,6 +1,6 @@
 import React from 'react';
 import { Factory } from 'lucide-react';
-import { LocaleToggle, ThemeToggle } from '@/shared/components/Preferences';
+import { ThemeToggle } from '@/shared/components/Preferences';
 
 export default function AuthLayout({
     title,
@@ -14,7 +14,6 @@ export default function AuthLayout({
     return (
         <main className="flex min-h-screen flex-col items-center justify-center gap-6 p-4">
             <div className="absolute end-4 top-4 flex gap-2">
-                <LocaleToggle />
                 <ThemeToggle />
             </div>
             <div className="w-full max-w-sm rounded-lg border border-line bg-surface p-6">

@@ -216,7 +216,7 @@ export default function SizeMatrixPage() {
                             {colorways.length === 0 ? (
                                 <EmptyState message={t('noColorways')} />
                             ) : (
-                                <div dir="ltr">
+                                <div>
                                     <Table>
                                         <THead>
                                             <Th>{t('fields.colorway')}</Th>

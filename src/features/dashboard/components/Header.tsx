@@ -4,7 +4,7 @@ import { LogOut, Menu } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useSession, useSignOut } from '@/features/auth';
 import { NewBatchButton } from '@/features/production';
-import { iconButtonClass, LocaleToggle, ThemeToggle } from '@/shared/components/Preferences';
+import { iconButtonClass, ThemeToggle } from '@/shared/components/Preferences';
 import AlertsMenu from './AlertsMenu';
 import GlobalSearch from './GlobalSearch';
 
@@ -28,7 +28,6 @@ export default function Header({ onOpenMobile }: { onOpenMobile: () => void }) {
             <div className="ms-auto flex shrink-0 items-center gap-2">
                 <NewBatchButton />
                 <AlertsMenu />
-                <LocaleToggle />
                 <ThemeToggle />
                 {profile && (
                     <div className="hidden min-w-0 border-s border-line ps-3 text-xs xl:block">

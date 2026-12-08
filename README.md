@@ -3,7 +3,7 @@
 Footwear factory ERP: shoe models and bills of materials, size-run planning, raw materials,
 production floor, quality control, finished goods, wholesale orders and piece-rate payroll.
 
-Next.js (App Router) · TypeScript · Tailwind · Supabase · Arabic and English · light and dark.
+Next.js (App Router) · TypeScript · Tailwind · Supabase · Arabic, right to left · light and dark.
 All money is in Egyptian pounds.
 
 ## Setup
@@ -85,8 +85,8 @@ src/
 ├── app/        routes only; each page renders a feature
 ├── features/   one folder per business area: components, hooks, services, types
 ├── shared/     generic UI, hooks and helpers
-├── i18n/       the language is stored in a cookie, not in the URL
-└── messages/   <namespace>/{en,ar}.json
+├── i18n/       the Arabic messages provider
+└── messages/   <namespace>/ar.json
 supabase/       migrations, demo data, database tests
 ```
 

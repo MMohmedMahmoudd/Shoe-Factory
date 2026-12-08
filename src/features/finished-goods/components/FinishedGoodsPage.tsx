@@ -252,7 +252,7 @@ export default function FinishedGoodsPage() {
                                         {expanded && (
                                             <tr className="bg-surface-2">
                                                 <td colSpan={canCount ? 9 : 8} className="p-4">
-                                                    <dl dir="ltr" className="flex flex-wrap gap-2">
+                                                    <dl className="flex flex-wrap gap-2">
                                                         {(item.model.oneSize
                                                             ? [ONE_SIZE]
                                                             : sizesWith(item.sizes)
