@@ -1,0 +1,111 @@
+'use client';
+
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { Factory, PanelLeftClose, PanelLeftOpen, X } from 'lucide-react';
+import { useTranslations } from 'next-intl';
+import { useSession } from '@/features/auth';
+import { cn } from '@/shared/lib/utils';
+import { NAV_SECTIONS } from '../config/sidebar.config';
+
+export default function Sidebar({
+    collapsed,
+    mobileOpen,
+    onToggleCollapsed,
+    onCloseMobile,
+}: {
+    collapsed: boolean;
+    mobileOpen: boolean;
+    onToggleCollapsed: () => void;
+    onCloseMobile: () => void;
+}) {
+    const t = useTranslations('dashboard');
+    const pathname = usePathname();
+    const { data: profile } = useSession();
+    const role = profile?.role;
+    const label = cn(collapsed && 'lg:hidden');
+
+    return (
+        <>
+            {mobileOpen && (
+                <div className="fixed inset-0 z-40 bg-black/50 lg:hidden" onClick={onCloseMobile} />
+            )}
+            <aside
+                className={cn(
+                    'no-print fixed inset-y-0 start-0 z-50 flex w-60 shrink-0 flex-col bg-[#0f172a] text-slate-400 transition-transform lg:sticky lg:top-0 lg:h-screen',
+                    'dark:border-e dark:border-line',
+                    collapsed && 'lg:w-20',
+                    !mobileOpen && 'max-lg:-translate-x-full max-lg:rtl:translate-x-full',
+                )}
+            >
+                <div className="flex h-16 shrink-0 items-center justify-between gap-2 border-b border-slate-800 px-4">
+                    <Link href="/" className={cn('flex min-w-0 items-center gap-2.5', label)}>
+                        <span className="grid size-8 shrink-0 place-items-center rounded-md bg-primary text-white">
+                            <Factory className="size-4" aria-hidden />
+                        </span>
+                        <span className="truncate text-lg font-semibold text-slate-50">
+                            {t('brand')}
+                        </span>
+                    </Link>
+                    <button
+                        type="button"
+                        onClick={onToggleCollapsed}
+                        aria-label={t(collapsed ? 'expand' : 'collapse')}
+                        className="hidden size-8 cursor-pointer place-items-center rounded-md hover:bg-slate-800 hover:text-slate-50 lg:grid"
+                    >
+                        {collapsed ? (
+                            <PanelLeftOpen className="size-4 rtl:-scale-x-100" />
+                        ) : (
+                            <PanelLeftClose className="size-4 rtl:-scale-x-100" />
+                        )}
+                    </button>
+                    <button
+                        type="button"
+                        onClick={onCloseMobile}
+                        aria-label={t('closeMenu')}
+                        className="grid size-8 cursor-pointer place-items-center lg:hidden"
+                    >
+                        <X className="size-4" />
+                    </button>
+                </div>
+
+                <nav aria-label={t('navigation')} className="flex flex-col gap-5 overflow-y-auto p-3">
+                    {NAV_SECTIONS.map((section) => (
+                        <div key={section.key} className="flex flex-col gap-1">
+                            <span className={cn('px-3 py-1 text-[11px] font-semibold uppercase', label)}>
+                                {t(`sections.${section.key}`)}
+                            </span>
+                            {section.links
+                                .filter(
+                                    (link) =>
+                                        !link.roles ||
+                                        role === 'admin' ||
+                                        role === 'manager' ||
+                                        (role && link.roles.includes(role)),
+                                )
+                                .map(({ key, href, icon: Icon }) => (
+                                    <Link
+                                        key={href}
+                                        href={href}
+                                        onClick={onCloseMobile}
+                                        title={t(`nav.${key}`)}
+                                        aria-current={pathname === href ? 'page' : undefined}
+                                        className={cn(
+                                            'flex items-center gap-3 rounded-md px-3 py-2 text-sm whitespace-nowrap transition-colors',
+                                            pathname === href
+                                                ? 'bg-primary font-semibold text-white'
+                                                : 'hover:bg-slate-800 hover:text-slate-50',
+                                            collapsed && 'lg:justify-center',
+                                        )}
+                                    >
+                                        <Icon className="size-4 shrink-0" aria-hidden />
+                                        <span className={label}>{t(`nav.${key}`)}</span>
+                                    </Link>
+                                ))}
+                        </div>
+                    ))}
+                </nav>
+            </aside>
+        </>
+    );
+}

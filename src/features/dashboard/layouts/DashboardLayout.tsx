@@ -1,0 +1,31 @@
+'use client';
+
+import React, { Suspense, useState } from 'react';
+import { RequireMember } from '@/features/auth';
+import { LoadingState } from '@/shared/components/States';
+import Header from '../components/Header';
+import Sidebar from '../components/Sidebar';
+
+export default function DashboardLayout({ children }: { children: React.ReactNode }) {
+    const [collapsed, setCollapsed] = useState(false);
+    const [mobileOpen, setMobileOpen] = useState(false);
+
+    return (
+        <RequireMember>
+            <div className="flex min-h-screen w-full print:block">
+                <Sidebar
+                    collapsed={collapsed}
+                    mobileOpen={mobileOpen}
+                    onToggleCollapsed={() => setCollapsed(!collapsed)}
+                    onCloseMobile={() => setMobileOpen(false)}
+                />
+                <div className="flex min-w-0 flex-1 flex-col">
+                    <Header onOpenMobile={() => setMobileOpen(true)} />
+                    <main className="flex min-w-0 flex-1 flex-col gap-5 p-4 lg:p-6">
+                        <Suspense fallback={<LoadingState />}>{children}</Suspense>
+                    </main>
+                </div>
+            </div>
+        </RequireMember>
+    );
+}

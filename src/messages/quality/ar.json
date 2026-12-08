@@ -1,0 +1,50 @@
+{
+    "title": "مراقبة الجودة",
+    "description": "فحوصات أثناء التشغيل وقبل التعبئة مع تسجيل العيوب",
+    "period": "الفترة",
+    "periods": { "today": "اليوم", "week": "آخر 7 أيام", "month": "آخر 30 يومًا", "all": "الكل" },
+    "stats": {
+        "passRate": "نسبة النجاح",
+        "target": "المستهدف {target}",
+        "inspected": "الأزواج المفحوصة",
+        "rework": "أزواج لإعادة التشغيل",
+        "scrapped": "أزواج هالكة"
+    },
+    "formTitle": "تسجيل فحص",
+    "formHint": "سجّل عدد الأزواج المفحوصة والعيوب المكتشفة",
+    "noActiveBatches": "لا توجد تشغيلات جارية لفحصها.",
+    "batchPairs": "التشغيلة بها {count} زوج",
+    "defects": "العيوب",
+    "totalDefects": "{count} زوج معيب",
+    "defectsOfInspected": "{defects} معيب من {inspected} مفحوص",
+    "decrease": "إنقاص {type}",
+    "increase": "زيادة {type}",
+    "chooseAction": "اختر الإجراء…",
+    "expectedResult": "النتيجة المتوقعة",
+    "invalidCounts": "راجع عدد الأزواج المفحوصة والمعيبة.",
+    "submit": "حفظ الفحص",
+    "recorded": "تم تسجيل الفحص",
+    "logTitle": "سجل الفحوصات",
+    "search": "التشغيلة أو الموديل أو المفتش…",
+    "fields": {
+        "time": "الوقت",
+        "batch": "التشغيلة",
+        "model": "الموديل",
+        "stage": "المرحلة",
+        "inspector": "المفتش",
+        "inspected": "الأزواج المفحوصة",
+        "breakdown": "تفصيل العيوب",
+        "action": "الإجراء",
+        "note": "ملاحظة"
+    },
+    "defectTypes": {
+        "stitching_error": "عيب خياطة",
+        "glue_stain": "بقعة غراء",
+        "sole_separation": "انفصال النعل",
+        "leather_scratch": "خدش في الجلد",
+        "size_mismatch": "عدم تطابق المقاس",
+        "other": "أخرى"
+    },
+    "actions": { "none": "بدون", "rework": "إعادة تشغيل", "scrap": "إعدام" },
+    "statuses": { "passed": "ناجح", "hold": "معلّق", "rejected": "مرفوض" }
+}

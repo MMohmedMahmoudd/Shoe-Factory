@@ -1,0 +1,10 @@
+{
+    "brand": "سول فلو", "navigation": "القائمة الرئيسية", "expand": "توسيع القائمة",
+    "collapse": "طي القائمة", "openMenu": "فتح القائمة", "closeMenu": "إغلاق القائمة",
+    "toggleTheme": "تبديل الوضع الفاتح / الداكن", "switchLanguage": "Switch to English",
+    "signOut": "تسجيل الخروج", "searchPlaceholder": "ابحث بكود الموديل أو التشغيلة أو الخامة أو الطلب…",
+    "noMatches": "لا توجد نتائج", "notFound": "هذه الصفحة غير موجودة.",
+    "sections": { "operations": "التشغيل", "fulfillment": "التسليم والإدارة" },
+    "nav": { "overview": "لوحة التحكم", "models": "الموديلات والمكونات", "sizeMatrix": "جدول المقاسات", "materials": "الخامات", "production": "خطوط الإنتاج", "quality": "مراقبة الجودة", "finishedGoods": "المنتج التام", "orders": "طلبات الجملة", "payroll": "العمال والأجور", "settings": "الإعدادات" },
+    "alerts": { "label": "التنبيهات ({count})", "title": "تنبيهات المخزون والإنتاج", "none": "لا توجد تنبيهات حاليًا", "stockLeft": "المتبقي {stock} {unit} (الحد الأدنى {min})", "overdue": "التشغيلة {code} متأخرة" }
+}

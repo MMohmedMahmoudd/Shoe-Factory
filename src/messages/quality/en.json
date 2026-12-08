@@ -1,0 +1,50 @@
+{
+    "title": "Quality control",
+    "description": "Inline and final inspections with defect logging",
+    "period": "Period",
+    "periods": { "today": "Today", "week": "Last 7 days", "month": "Last 30 days", "all": "All" },
+    "stats": {
+        "passRate": "Pass rate",
+        "target": "Target {target}",
+        "inspected": "Pairs inspected",
+        "rework": "Pairs sent to rework",
+        "scrapped": "Pairs scrapped"
+    },
+    "formTitle": "Log an inspection",
+    "formHint": "Record the inspected pairs and the defects found",
+    "noActiveBatches": "There are no active batches to inspect.",
+    "batchPairs": "Batch has {count} pairs",
+    "defects": "Defects",
+    "totalDefects": "{count} defective pairs",
+    "defectsOfInspected": "{defects} defective of {inspected} inspected",
+    "decrease": "Decrease {type}",
+    "increase": "Increase {type}",
+    "chooseAction": "Choose an action…",
+    "expectedResult": "Expected result",
+    "invalidCounts": "Check the inspected and defective counts.",
+    "submit": "Submit inspection",
+    "recorded": "Inspection recorded",
+    "logTitle": "Inspections",
+    "search": "Batch, model or inspector…",
+    "fields": {
+        "time": "Time",
+        "batch": "Batch",
+        "model": "Model",
+        "stage": "Stage",
+        "inspector": "Inspector",
+        "inspected": "Inspected pairs",
+        "breakdown": "Defect breakdown",
+        "action": "Action",
+        "note": "Note"
+    },
+    "defectTypes": {
+        "stitching_error": "Stitching error",
+        "glue_stain": "Glue stain",
+        "sole_separation": "Sole separation",
+        "leather_scratch": "Leather scratch",
+        "size_mismatch": "Size mismatch",
+        "other": "Other"
+    },
+    "actions": { "none": "None", "rework": "Rework", "scrap": "Scrap" },
+    "statuses": { "passed": "Passed", "hold": "On hold", "rejected": "Rejected" }
+}

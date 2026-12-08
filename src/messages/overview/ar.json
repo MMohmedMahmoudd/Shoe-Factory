@@ -1,0 +1,50 @@
+{
+    "title": "لوحة تحكم المصنع",
+    "kpis": {
+        "label": "المؤشرات الرئيسية",
+        "inProduction": "أزواج تحت التشغيل",
+        "activeBatches": "{count, plural, zero {لا توجد تشغيلات} one {تشغيلة واحدة} two {تشغيلتان} few {# تشغيلات} many {# تشغيلة} other {# تشغيلة}}",
+        "completedToday": "أزواج تم إنتاجها اليوم",
+        "target": "المستهدف اليومي: {target}",
+        "lowStock": "خامات ناقصة",
+        "viewMaterials": "عرض الخامات",
+        "openOrders": "طلبات جملة مفتوحة",
+        "orderValue": "{value} شاملة الضريبة"
+    },
+    "chart": {
+        "title": "الإنتاج اليومي حسب المرحلة",
+        "description": "الأزواج التي أنهت كل مرحلة خلال آخر 6 أيام",
+        "empty": "لم تكتمل أي مرحلة خلال آخر 6 أيام",
+        "day": "اليوم"
+    },
+    "alerts": {
+        "title": "التنبيهات",
+        "none": "كل شيء يسير حسب الخطة",
+        "overdueBatch": "التشغيلة {code} متأخرة",
+        "lateOrder": "الطلب {code} تجاوز موعد التسليم",
+        "stuckBatch": "التشغيلة {code} متعطلة",
+        "stuckDetail": "{days} يوم في مرحلة {stage}",
+        "due": "الموعد {date}",
+        "stockLeft": "المتبقي {stock} {unit} (الحد الأدنى {min})"
+    },
+    "batches": {
+        "title": "التشغيلات الجارية",
+        "search": "التشغيلة أو الكود أو الموديل أو الخط…",
+        "empty": "لا توجد تشغيلات جارية مطابقة",
+        "code": "التشغيلة",
+        "model": "الموديل",
+        "pairs": "الأزواج",
+        "stage": "المرحلة الحالية",
+        "line": "الخط",
+        "due": "موعد التسليم",
+        "progress": "نسبة الإنجاز",
+        "urgent": "عاجل"
+    },
+    "stages": {
+        "cutting": "القص",
+        "stitching": "الخياطة",
+        "lasting": "الشد على القالب",
+        "sole_attaching": "لصق النعل",
+        "finishing": "التشطيب"
+    }
+}

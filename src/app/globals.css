@@ -1,0 +1,127 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Semantic colours: components use these names only, so both themes come from one place. */
+:root {
+    --background: #f8fafc;
+    --surface: #ffffff;
+    --surface-2: #f1f5f9;
+    --line: #e2e8f0;
+    --fg: #0f172a;
+    --muted: #475569;
+    --subtle: #64748b;
+    --primary: #2563eb;
+    --primary-hover: #1d4ed8;
+    --accent: #1d4ed8;
+    --success: #16a34a;
+    --success-soft: #d1fae5;
+    --success-fg: #065f46;
+    --warning: #d97706;
+    --warning-soft: #fef3c7;
+    --warning-fg: #78350f;
+    --danger: #dc2626;
+    --danger-soft: #fee2e2;
+    --danger-fg: #7f1d1d;
+    --info-soft: #dbe1ff;
+    --info-fg: #182d63;
+    color-scheme: light;
+}
+
+.dark {
+    --background: #0b1120;
+    --surface: #111a2e;
+    --surface-2: #1a263d;
+    --line: #26344f;
+    --fg: #f1f5f9;
+    --muted: #aab6c9;
+    --subtle: #7f8da6;
+    --primary: #2563eb;
+    --primary-hover: #3b82f6;
+    --accent: #7cb0ff;
+    --success: #22c55e;
+    --success-soft: #0d3326;
+    --success-fg: #86efac;
+    --warning: #f59e0b;
+    --warning-soft: #3a2a0a;
+    --warning-fg: #fcd34d;
+    --danger: #ef4444;
+    --danger-soft: #3d151b;
+    --danger-fg: #fca5a5;
+    --info-soft: #1c2b55;
+    --info-fg: #b9c8ff;
+    color-scheme: dark;
+}
+
+@theme inline {
+    --color-background: var(--background);
+    --color-surface: var(--surface);
+    --color-surface-2: var(--surface-2);
+    --color-line: var(--line);
+    --color-fg: var(--fg);
+    --color-muted: var(--muted);
+    --color-subtle: var(--subtle);
+    --color-primary: var(--primary);
+    --color-primary-hover: var(--primary-hover);
+    --color-accent: var(--accent);
+    --color-success: var(--success);
+    --color-success-soft: var(--success-soft);
+    --color-success-fg: var(--success-fg);
+    --color-warning: var(--warning);
+    --color-warning-soft: var(--warning-soft);
+    --color-warning-fg: var(--warning-fg);
+    --color-danger: var(--danger);
+    --color-danger-soft: var(--danger-soft);
+    --color-danger-fg: var(--danger-fg);
+    --color-info-soft: var(--info-soft);
+    --color-info-fg: var(--info-fg);
+
+    --font-sans: var(--font-latin), var(--font-arabic), ui-sans-serif, system-ui, sans-serif;
+    --font-mono: var(--font-code), var(--font-arabic), ui-monospace, monospace;
+}
+
+html[lang='ar'] body {
+    font-family: var(--font-arabic), var(--font-latin), ui-sans-serif, sans-serif;
+}
+
+@layer base {
+    * {
+        border-color: var(--line);
+    }
+    body {
+        background: var(--background);
+        color: var(--fg);
+    }
+}
+
+/* Printing: only the open document (invoice, labels) goes to paper, always on white. */
+@media print {
+    :root,
+    .dark {
+        --surface: #ffffff;
+        --surface-2: #ffffff;
+        --background: #ffffff;
+        --line: #cbd5e1;
+        --fg: #000000;
+        --muted: #1e293b;
+        --subtle: #334155;
+    }
+    .no-print {
+        display: none !important;
+    }
+    body:has(.print-area) > *:not(:has(.print-area)):not(.print-area) {
+        display: none !important;
+    }
+    .print-area {
+        position: static !important;
+        max-height: none !important;
+        width: 100% !important;
+        max-width: none !important;
+        overflow: visible !important;
+        border: 0 !important;
+        box-shadow: none !important;
+    }
+    .print-area > div {
+        overflow: visible !important;
+    }
+}

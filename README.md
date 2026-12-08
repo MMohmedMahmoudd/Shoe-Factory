@@ -1,0 +1,78 @@
+# SoleFlow ERP
+
+Footwear factory ERP: shoe models and bills of materials, size-run planning, raw materials,
+production floor, quality control, finished goods, wholesale orders and piece-rate payroll.
+
+Next.js (App Router) · TypeScript · Tailwind · Supabase · Arabic and English · light and dark.
+All money is in Egyptian pounds.
+
+## Setup
+
+1. Create a project at [supabase.com](https://supabase.com).
+2. In the project's **SQL Editor**, run these files in order:
+   1. `supabase/migrations/20261208000001_schema.sql`
+   2. `supabase/migrations/20261208000002_functions.sql`
+   3. `supabase/migrations/20261208000003_security.sql`
+   4. `supabase/seed.sql` — optional demo data, only on an empty database
+3. Copy `.env.example` to `.env.local` and fill in the project URL and anon (publishable) key
+   from **Project Settings → API**. Never use the `service_role` key.
+4. Start the app:
+
+   ```bash
+   npm install
+   npm run dev
+   ```
+
+5. Open http://localhost:3000 and **create the first account — it becomes the administrator.**
+   Do this immediately after setup. Later accounts wait until an administrator activates them
+   in **Settings → Users**.
+
+If Supabase email confirmation is on (the default), confirm the email before signing in.
+
+## Roles
+
+Administrators and managers can do everything. Only administrators manage users.
+
+| Role       | Can change                                          |
+| ---------- | --------------------------------------------------- |
+| production | Models, BOM, colorways, size plans, batches, lines  |
+| quality    | Inspections                                         |
+| warehouse  | Materials, suppliers, stock, dispatch               |
+| sales      | Customers, orders, payments                         |
+| payroll    | Employees, daily output, payroll runs               |
+| viewer     | Nothing (read only; no payroll or payment data)     |
+
+## Business rules enforced by the database
+
+- Material and finished-goods balances never go below zero. Material stock changes only through
+  receipts, issues and batches, each leaving a movement record.
+- Launching a batch can issue its materials from the BOM; cancelling it during cutting returns them.
+- A batch is completed only after a passed finishing inspection; good pairs enter finished stock.
+- An order can be edited only while pending. Dispatch deducts finished stock.
+- Payments cannot exceed the order total including VAT.
+- A payroll run locks the days it pays, and each day keeps the piece rate it was recorded with.
+
+## Structure
+
+```
+src/
+├── app/        routes only; each page renders a feature
+├── features/   one folder per business area: components, hooks, services, types
+├── shared/     generic UI, hooks and helpers
+├── i18n/       the language is stored in a cookie, not in the URL
+└── messages/   <namespace>/{en,ar}.json
+supabase/       migrations, demo data, database tests
+```
+
+Data flows component → hook → `*.service.ts` → `*.api.ts` → Supabase.
+
+## Checks
+
+```bash
+npm run typecheck
+npm run lint
+npm run build
+npm run test:db   # migrations + business rules + row level security, in an in-memory Postgres
+```
+
+`design/` holds the original HTML mockups for reference.

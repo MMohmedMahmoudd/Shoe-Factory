@@ -1,0 +1,12 @@
+{
+    "appName": "سول فلو", "cancel": "إلغاء", "save": "حفظ", "close": "إغلاق", "add": "إضافة",
+    "edit": "تعديل", "delete": "حذف", "confirm": "تأكيد", "print": "طباعة",
+    "export": "تصدير CSV", "all": "الكل", "actions": "إجراءات", "status": "الحالة",
+    "active": "نشط", "inactive": "غير نشط", "notes": "ملاحظات", "nameEn": "الاسم (بالإنجليزية)",
+    "nameAr": "الاسم (بالعربية)", "required": "هذا الحقل مطلوب",
+    "invalidValue": "أدخل قيمة صحيحة", "loading": "جارٍ التحميل…",
+    "noResults": "لا توجد بيانات بعد", "loadError": "تعذر تحميل البيانات.",
+    "retry": "إعادة المحاولة", "saved": "تم الحفظ", "deleted": "تم الحذف",
+    "pairs": "{count, plural, one {زوج واحد} two {زوجان} few {# أزواج} many {# زوجًا} other {# زوج}}",
+    "size": "مقاس أوروبي", "total": "الإجمالي"
+}
