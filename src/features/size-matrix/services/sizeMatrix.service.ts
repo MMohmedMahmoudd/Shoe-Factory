@@ -1,4 +1,4 @@
-import { EU_SIZES, fromSizeMap, type SizeMap } from '@/shared/lib/sizes';
+import { ALL_SIZES, fromSizeMap, type SizeMap } from '@/shared/lib/sizes';
 import * as api from './sizeMatrix.api';
 import type {
     LaunchItem,
@@ -18,7 +18,7 @@ export async function getPlan(colorwayIds: string[]): Promise<Plan> {
 }
 
 export const samePlanRow = (a: SizeMap = {}, b: SizeMap = {}) =>
-    EU_SIZES.every((size) => (a[size] ?? 0) === (b[size] ?? 0));
+    ALL_SIZES.every((size) => (a[size] ?? 0) === (b[size] ?? 0));
 
 /** Writes the non-zero cells of each colorway and removes the ones that are now empty. */
 export async function savePlan(plan: Plan): Promise<void> {
@@ -30,7 +30,7 @@ export async function savePlan(plan: Plan): Promise<void> {
 
     await Promise.all(
         entries.map(([colorwayId, sizes]) => {
-            const empty = EU_SIZES.filter((size) => !sizes[size]);
+            const empty = ALL_SIZES.filter((size) => !sizes[size]);
             return empty.length ? api.deletePlanCells(colorwayId, empty) : null;
         }),
     );
@@ -56,23 +56,29 @@ export function toRatio(totals: SizeMap): SizeMap {
     return Object.fromEntries(cells.map((cell) => [cell.size, cell.pairs / divisor]));
 }
 
-export async function createTemplate(input: {
+export async function saveTemplate(input: {
+    id?: string;
     nameEn: string;
     nameAr: string;
     ratios: SizeMap;
 }): Promise<void> {
-    const { id } = await api.insertTemplate({ name_en: input.nameEn, name_ar: input.nameAr });
+    const names = { name_en: input.nameEn, name_ar: input.nameAr };
+    const id = input.id ?? (await api.insertTemplate(names)).id;
+    const items = fromSizeMap(input.ratios).map((cell) => ({
+        template_id: id,
+        size: cell.size,
+        ratio: cell.pairs,
+    }));
+
     try {
-        await api.insertTemplateItems(
-            fromSizeMap(input.ratios).map((cell) => ({
-                template_id: id,
-                size: cell.size,
-                ratio: cell.pairs,
-            })),
-        );
+        if (input.id) await api.updateTemplate(id, names);
+        // Write the new sizes first, so a template is never left without any.
+        await api.upsertTemplateItems(items);
+        const unused = ALL_SIZES.filter((size) => !input.ratios[size]);
+        await api.deleteTemplateItems(id, unused);
     } catch (error) {
-        // Do not leave a template without sizes behind.
-        await api.deleteTemplate(id);
+        // Do not leave a new template without sizes behind.
+        if (!input.id) await api.deleteTemplate(id);
         throw error;
     }
 }

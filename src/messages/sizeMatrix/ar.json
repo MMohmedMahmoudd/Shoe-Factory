@@ -2,7 +2,7 @@
     "title": "جدول المقاسات والألوان",
     "description": "خطط الأزواج لكل لون ومقاس أوروبي ثم أطلق تشغيلات القص",
     "templates": "قوالب سلاسل المقاسات",
-    "templatesDescription": "تطبيق القالب يملأ كل لون بنسبة الكرتونة × عدد الكراتين",
+    "templatesDescription": "تطبيق القالب يملأ الألوان المختارة بنسبة الكرتونة × عدد الكراتين",
     "cartonsPerColorway": "كراتين لكل لون",
     "apply": "تطبيق",
     "noTemplates": "لا توجد قوالب بعد",
@@ -32,5 +32,15 @@
         "leadName": "مسؤول الخط",
         "issueMaterials": "صرف الخامات من المخزن حسب قائمة المكونات"
     },
-    "priority": { "normal": "عادية", "urgent": "عاجلة" }
+    "priority": {
+        "normal": "عادية",
+        "urgent": "عاجلة"
+    },
+    "newTemplate": "قالب جديد",
+    "editTemplate": "تعديل القالب",
+    "pairsInCarton": "عدد الأزواج من كل مقاس في الكرتونة",
+    "cartonMismatch": "الكرتونة مضبوطة على {cartonSize} زوج",
+    "applyTo": "تطبيق على",
+    "allColorways": "كل الألوان",
+    "addToExisting": "إضافة إلى الكميات الحالية"
 }

@@ -2,7 +2,7 @@
     "title": "Size-run & colorway matrix",
     "description": "Plan pairs per colorway and EU size, then launch cutting batches",
     "templates": "Size-run templates",
-    "templatesDescription": "Applying a template fills every colorway with its carton ratio × the number of cartons",
+    "templatesDescription": "Applying a template fills the chosen colorways with its carton ratio × the number of cartons",
     "cartonsPerColorway": "Cartons per colorway",
     "apply": "Apply",
     "noTemplates": "No templates yet",
@@ -32,5 +32,15 @@
         "leadName": "Line lead",
         "issueMaterials": "Issue materials from stock according to the bill of materials"
     },
-    "priority": { "normal": "Normal", "urgent": "Urgent" }
+    "priority": {
+        "normal": "Normal",
+        "urgent": "Urgent"
+    },
+    "newTemplate": "New template",
+    "editTemplate": "Edit template",
+    "pairsInCarton": "Pairs of each size in one carton",
+    "cartonMismatch": "a carton is set to {cartonSize} pairs",
+    "applyTo": "Apply to",
+    "allColorways": "All colorways",
+    "addToExisting": "Add to current quantities"
 }

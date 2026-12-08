@@ -29,5 +29,12 @@
     "size": "مقاس أوروبي",
     "total": "الإجمالي",
     "selectColors": "اختر الألوان…",
-    "noColors": "لا يوجد لون مطابق"
+    "noColors": "لا يوجد لون مطابق",
+    "sizeGroupsLabel": "فئات المقاسات",
+    "sizeGroups": {
+        "baby": "بيبى",
+        "girls": "بناتى",
+        "women": "حريمى",
+        "men": "رجالى"
+    }
 }

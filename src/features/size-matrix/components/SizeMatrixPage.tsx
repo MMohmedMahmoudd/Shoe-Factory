@@ -10,18 +10,21 @@ import Badge from '@/shared/components/Badge';
 import Button from '@/shared/components/Button';
 import { Card, CardHeader, PageHeader } from '@/shared/components/Card';
 import { controlClass, Select } from '@/shared/components/Field';
+import SizeGroupToggle from '@/shared/components/SizeGroupToggle';
 import { EmptyState, QueryGate } from '@/shared/components/States';
 import { Table, TBody, Td, Th, THead } from '@/shared/components/Table';
 import { useAction } from '@/shared/hooks/useAction';
 import { useFormat } from '@/shared/hooks/useFormat';
 import { useLocalized } from '@/shared/hooks/useLocalized';
-import { EU_SIZES, toWholeNumber, totalPairs, type SizeMap } from '@/shared/lib/sizes';
+import { useSizeGroups } from '@/shared/hooks/useSizeGroups';
+import { ALL_SIZES, toWholeNumber, totalPairs, type SizeMap } from '@/shared/lib/sizes';
 import { cn } from '@/shared/lib/utils';
 import { usePlan, useTemplates } from '../hooks/useSizeMatrix';
 import { samePlanRow, savePlan, toRatio } from '../services/sizeMatrix.service';
 import type { Plan } from '../types/sizeMatrix.types';
 import LaunchModal from './LaunchModal';
-import TemplatesCard, { SaveTemplateModal } from './TemplatesCard';
+import TemplateFormModal from './TemplateFormModal';
+import TemplatesCard from './TemplatesCard';
 
 export default function SizeMatrixPage() {
     const t = useTranslations('sizeMatrix');
@@ -82,8 +85,9 @@ export default function SizeMatrixPage() {
         });
     };
 
+    const groups = useSizeGroups(Object.values(plan));
     const columnTotals: SizeMap = Object.fromEntries(
-        EU_SIZES.map((size) => [
+        ALL_SIZES.map((size) => [
             size,
             colorways.reduce((sum, colorway) => sum + (plan[colorway.id][size] ?? 0), 0),
         ]),
@@ -123,20 +127,24 @@ export default function SizeMatrixPage() {
                         <TemplatesCard
                             templates={templates.data ?? []}
                             canEdit={canEdit}
-                            canApply={colorways.length > 0}
-                            onApply={(ratios, cartons) =>
+                            colorways={colorways.map((colorway) => ({
+                                id: colorway.id,
+                                label: localized(colorway),
+                            }))}
+                            onApply={(ratios, cartons, colorwayIds, add) =>
                                 setDraft((current) => ({
                                     ...current,
                                     ...Object.fromEntries(
-                                        colorways.map((colorway) => [
-                                            colorway.id,
-                                            Object.fromEntries(
-                                                Object.entries(ratios).map(([size, ratio]) => [
-                                                    size,
-                                                    ratio * cartons,
-                                                ]),
-                                            ),
-                                        ]),
+                                        colorwayIds.map((id) => {
+                                            const row: SizeMap = add
+                                                ? { ...(current[id] ?? saved.data?.[id]) }
+                                                : {};
+                                            for (const [size, ratio] of Object.entries(ratios)) {
+                                                row[Number(size)] =
+                                                    (row[Number(size)] ?? 0) + ratio * cartons;
+                                            }
+                                            return [id, row];
+                                        }),
                                     ),
                                 }))
                             }
@@ -185,6 +193,14 @@ export default function SizeMatrixPage() {
                                 </div>
                             </CardHeader>
 
+                            <div className="border-b border-line px-5 py-3">
+                                <SizeGroupToggle
+                                    selected={groups.selected}
+                                    filled={groups.filled}
+                                    onToggle={groups.toggle}
+                                />
+                            </div>
+
                             {colorways.length === 0 ? (
                                 <EmptyState message={t('noColorways')} />
                             ) : (
@@ -192,7 +208,7 @@ export default function SizeMatrixPage() {
                                     <Table>
                                         <THead>
                                             <Th>{t('fields.colorway')}</Th>
-                                            {EU_SIZES.map((size) => (
+                                            {groups.sizes.map((size) => (
                                                 <Th
                                                     key={size}
                                                     className="px-1 text-center font-mono"
@@ -218,7 +234,7 @@ export default function SizeMatrixPage() {
                                                             <bdi>{localized(colorway)}</bdi>
                                                         </span>
                                                     </Td>
-                                                    {EU_SIZES.map((size) => (
+                                                    {groups.sizes.map((size) => (
                                                         <Td key={size} className="px-1 text-center">
                                                             <input
                                                                 type="number"
@@ -260,7 +276,7 @@ export default function SizeMatrixPage() {
                                         <tfoot>
                                             <tr className="border-t border-line bg-surface-2">
                                                 <Th scope="row">{tc('total')}</Th>
-                                                {EU_SIZES.map((size) => (
+                                                {groups.sizes.map((size) => (
                                                     <Td
                                                         key={size}
                                                         className="px-1 text-center font-semibold tabular-nums"
@@ -282,8 +298,9 @@ export default function SizeMatrixPage() {
             </QueryGate>
 
             {savingTemplate && (
-                <SaveTemplateModal
-                    ratios={toRatio(columnTotals)}
+                <TemplateFormModal
+                    template={null}
+                    initialRatios={toRatio(columnTotals)}
                     onClose={() => setSavingTemplate(false)}
                 />
             )}

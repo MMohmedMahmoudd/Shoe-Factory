@@ -29,5 +29,12 @@
     "size": "EU size",
     "total": "Total",
     "selectColors": "Select colors…",
-    "noColors": "No matching color"
+    "noColors": "No matching color",
+    "sizeGroupsLabel": "Size groups",
+    "sizeGroups": {
+        "baby": "Baby",
+        "girls": "Girls",
+        "women": "Women",
+        "men": "Men"
+    }
 }

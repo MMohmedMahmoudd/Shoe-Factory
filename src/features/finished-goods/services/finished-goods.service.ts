@@ -1,5 +1,11 @@
 import type { ShoeModel } from '@/features/models';
-import { EU_SIZES, totalPairs, type SizeMap } from '@/shared/lib/sizes';
+import {
+    DEFAULT_GROUPS,
+    groupsWithPairs,
+    sizesOfGroups,
+    totalPairs,
+    type SizeMap,
+} from '@/shared/lib/sizes';
 import * as api from './finished-goods.api';
 import type { FinishedStock, StockItem } from '../types/finished-goods.types';
 
@@ -21,10 +27,10 @@ export function toStockItems(models: ShoeModel[], stock: FinishedStock): StockIt
     );
 }
 
-/** The standard size run, widened by any other size that has a balance. */
+/** The sizes of every group that has a balance. */
 export function sizesWith(...maps: SizeMap[]): number[] {
-    const extra = maps.flatMap((map) => Object.keys(map).map(Number));
-    return [...new Set<number>([...EU_SIZES, ...extra])].sort((a, b) => a - b);
+    const groups = groupsWithPairs(maps);
+    return sizesOfGroups(groups.length ? groups : DEFAULT_GROUPS);
 }
 
 /** Writes the counted balances; a size that used to have stock and is now empty is sent as 0. */
@@ -35,7 +41,7 @@ export async function saveStockCount(input: {
 }): Promise<void> {
     await api.setFinishedStockRpc({
         p_colorway_id: input.colorwayId,
-        p_sizes: sizesWith(input.counted, input.previous)
+        p_sizes: [...new Set(Object.keys({ ...input.previous, ...input.counted }).map(Number))]
             .filter((size) => input.counted[size] > 0 || size in input.previous)
             .map((size) => ({ size, pairs: input.counted[size] ?? 0 })),
     });

@@ -8,7 +8,7 @@ import SizeInputs from '@/shared/components/SizeInputs';
 import { useAction } from '@/shared/hooks/useAction';
 import { useLocalized } from '@/shared/hooks/useLocalized';
 import { totalPairs, type SizeMap } from '@/shared/lib/sizes';
-import { saveStockCount, sizesWith } from '../services/finished-goods.service';
+import { saveStockCount } from '../services/finished-goods.service';
 import type { StockItem } from '../types/finished-goods.types';
 
 /** Replaces the balances of one colorway with what was counted on the shelf. */
@@ -54,7 +54,7 @@ export default function StockCountModal({
                         ))}
                     </Select>
                 </Field>
-                <SizeInputs value={counted} onChange={setCounted} sizes={sizesWith(previous)} />
+                <SizeInputs value={counted} onChange={setCounted} keep={previous} />
                 <p className="text-xs text-muted">
                     {t('countTotal', {
                         before: tc('pairs', { count: totalPairs(previous) }),

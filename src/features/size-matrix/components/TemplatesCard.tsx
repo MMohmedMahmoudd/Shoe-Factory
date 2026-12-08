@@ -1,69 +1,35 @@
 'use client';
 
-import React, { useState } from 'react';
-import { Trash2 } from 'lucide-react';
+import { useState } from 'react';
+import { Pencil, Plus, Trash2 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import Button from '@/shared/components/Button';
 import { Card, CardHeader } from '@/shared/components/Card';
-import Field, { Input } from '@/shared/components/Field';
-import Modal, { ConfirmModal, ModalActions } from '@/shared/components/Modal';
+import { Input, Select } from '@/shared/components/Field';
+import { ConfirmModal } from '@/shared/components/Modal';
 import { EmptyState } from '@/shared/components/States';
 import { useAction } from '@/shared/hooks/useAction';
 import { useLocalized } from '@/shared/hooks/useLocalized';
 import { fromSizeMap, toWholeNumber, totalPairs, type SizeMap } from '@/shared/lib/sizes';
-import { createTemplate, removeTemplate } from '../services/sizeMatrix.service';
+import { removeTemplate } from '../services/sizeMatrix.service';
 import type { SizeTemplate } from '../types/sizeMatrix.types';
+import TemplateFormModal from './TemplateFormModal';
 
 const ratioLabel = (ratios: SizeMap) =>
     fromSizeMap(ratios)
         .map((cell) => `${cell.size}:${cell.pairs}`)
         .join(' • ');
 
-export function SaveTemplateModal({ ratios, onClose }: { ratios: SizeMap; onClose: () => void }) {
-    const t = useTranslations('sizeMatrix');
-    const tc = useTranslations('common');
-    const save = useAction(createTemplate, t('templateSaved'), ['sizeTemplates']);
-
-    const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
-        event.preventDefault();
-        const form = new FormData(event.currentTarget);
-        const nameEn = String(form.get('nameEn')).trim();
-        const nameAr = String(form.get('nameAr')).trim();
-        if (nameEn && nameAr) save.mutate({ nameEn, nameAr, ratios }, { onSuccess: onClose });
-    };
-
-    return (
-        <Modal open onClose={onClose} title={t('saveTemplate')} size="sm">
-            <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-                <p dir="ltr" className="rounded-md bg-surface-2 p-3 font-mono text-xs">
-                    {ratioLabel(ratios)}
-                </p>
-                <Field label={tc('nameEn')}>
-                    <Input name="nameEn" required pattern=".*\S.*" dir="ltr" />
-                </Field>
-                <Field label={tc('nameAr')}>
-                    <Input name="nameAr" required pattern=".*\S.*" dir="rtl" />
-                </Field>
-                <ModalActions
-                    onCancel={onClose}
-                    submitLabel={tc('save')}
-                    isLoading={save.isPending}
-                />
-            </form>
-        </Modal>
-    );
-}
-
 export default function TemplatesCard({
     templates,
     canEdit,
-    canApply,
+    colorways,
     onApply,
 }: {
     templates: SizeTemplate[];
     canEdit: boolean;
-    canApply: boolean;
-    onApply: (ratios: SizeMap, cartons: number) => void;
+    colorways: { id: string; label: string }[];
+    onApply: (ratios: SizeMap, cartons: number, colorwayIds: string[], add: boolean) => void;
 }) {
     const t = useTranslations('sizeMatrix');
     const tc = useTranslations('common');
@@ -71,21 +37,54 @@ export default function TemplatesCard({
     const remove = useAction(removeTemplate, tc('deleted'), ['sizeTemplates']);
     const [cartons, setCartons] = useState(10);
     const [deleting, setDeleting] = useState<SizeTemplate | null>(null);
+    const [form, setForm] = useState<SizeTemplate | null>(); // undefined: closed, null: new
+    const [target, setTarget] = useState(''); // '' is every colorway
+    const [add, setAdd] = useState(false);
+    // A target from another model falls back to every colorway.
+    const chosen = colorways.some((item) => item.id === target) ? target : '';
+    const targetIds = chosen ? [chosen] : colorways.map((item) => item.id);
 
     return (
         <Card>
             <CardHeader title={t('templates')} description={t('templatesDescription')}>
                 {canEdit && (
-                    <label className="flex items-center gap-2 text-xs font-semibold">
-                        {t('cartonsPerColorway')}
-                        <Input
-                            type="number"
-                            min={1}
-                            value={cartons || ''}
-                            onChange={(event) => setCartons(toWholeNumber(event.target.value))}
-                            className="h-8 w-24"
-                        />
-                    </label>
+                    <div className="flex flex-wrap items-center gap-3">
+                        <label className="flex items-center gap-2 text-xs font-semibold">
+                            {t('cartonsPerColorway')}
+                            <Input
+                                type="number"
+                                min={1}
+                                value={cartons || ''}
+                                onChange={(event) => setCartons(toWholeNumber(event.target.value))}
+                                className="h-8 w-20"
+                            />
+                        </label>
+                        <Select
+                            aria-label={t('applyTo')}
+                            value={chosen}
+                            onChange={(event) => setTarget(event.target.value)}
+                            className="h-8 w-44 text-xs"
+                        >
+                            <option value="">{t('allColorways')}</option>
+                            {colorways.map((item) => (
+                                <option key={item.id} value={item.id}>
+                                    {item.label}
+                                </option>
+                            ))}
+                        </Select>
+                        <label className="flex items-center gap-2 text-xs">
+                            <input
+                                type="checkbox"
+                                checked={add}
+                                onChange={(event) => setAdd(event.target.checked)}
+                            />
+                            {t('addToExisting')}
+                        </label>
+                        <Button variant="secondary" size="sm" onClick={() => setForm(null)}>
+                            <Plus className="size-4" />
+                            {t('newTemplate')}
+                        </Button>
+                    </div>
                 )}
             </CardHeader>
 
@@ -110,10 +109,21 @@ export default function TemplatesCard({
                                 <Button
                                     variant="secondary"
                                     size="sm"
-                                    disabled={!canApply || cartons < 1}
-                                    onClick={() => onApply(template.ratios, cartons)}
+                                    disabled={!targetIds.length || cartons < 1}
+                                    onClick={() =>
+                                        onApply(template.ratios, cartons, targetIds, add)
+                                    }
                                 >
                                     {t('apply')}
+                                </Button>
+                                <Button
+                                    variant="ghost"
+                                    size="sm"
+                                    className="ms-auto"
+                                    aria-label={`${tc('edit')} — ${localized(template)}`}
+                                    onClick={() => setForm(template)}
+                                >
+                                    <Pencil className="size-4" />
                                 </Button>
                                 <Button
                                     variant="ghost"
@@ -129,6 +139,9 @@ export default function TemplatesCard({
                 ))}
             </ul>
 
+            {form !== undefined && (
+                <TemplateFormModal template={form} onClose={() => setForm(undefined)} />
+            )}
             <ConfirmModal
                 open={Boolean(deleting)}
                 onClose={() => setDeleting(null)}

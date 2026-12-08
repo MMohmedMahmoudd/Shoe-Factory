@@ -77,27 +77,6 @@ select c.id, s.size, s.pairs
   cross join (values (39, 96), (40, 144), (41, 216), (42, 280), (43, 240), (44, 168), (45, 96))
     as s (size, pairs);
 
-insert into public.size_templates (name_en, name_ar) values
-    ('Men''s 12-pair carton', 'كرتونة رجالي 12 زوج'),
-    ('Women''s 12-pair carton', 'كرتونة حريمي 12 زوج'),
-    ('Athletic 18-pair run', 'سلسلة رياضية 18 زوج');
-
-insert into public.size_template_items (template_id, size, ratio)
-select t.id, i.size, i.ratio
-  from (values
-    ('Men''s 12-pair carton', 40, 1), ('Men''s 12-pair carton', 41, 2),
-    ('Men''s 12-pair carton', 42, 3), ('Men''s 12-pair carton', 43, 3),
-    ('Men''s 12-pair carton', 44, 2), ('Men''s 12-pair carton', 45, 1),
-    ('Women''s 12-pair carton', 36, 1), ('Women''s 12-pair carton', 37, 2),
-    ('Women''s 12-pair carton', 38, 3), ('Women''s 12-pair carton', 39, 3),
-    ('Women''s 12-pair carton', 40, 2), ('Women''s 12-pair carton', 41, 1),
-    ('Athletic 18-pair run', 38, 1), ('Athletic 18-pair run', 39, 2),
-    ('Athletic 18-pair run', 40, 3), ('Athletic 18-pair run', 41, 3),
-    ('Athletic 18-pair run', 42, 3), ('Athletic 18-pair run', 43, 3),
-    ('Athletic 18-pair run', 44, 2), ('Athletic 18-pair run', 45, 1)
-  ) as i (template, size, ratio)
-  join public.size_templates t on t.name_en = i.template;
-
 insert into public.customers (name, city, contact_name, phone, payment_terms) values
     ('Nile Footwear Group', 'Cairo', 'Mona Samir', '+20 100 000 0001', 'net_30'),
     ('Delta Outdoor Retail', 'Mansoura', 'Karim Fathy', '+20 100 000 0002', 'net_15'),

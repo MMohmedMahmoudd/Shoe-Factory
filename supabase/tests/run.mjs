@@ -222,4 +222,13 @@ await test('payroll runs lock paid days and keep the rate of the day', async () 
     await rejects('select create_payroll_run(current_date - 30, current_date)', [], /nothing_to_pay/);
 });
 
+await test('sizes run from 16 to 48', async () => {
+    await asOwner();
+    const { colorway } = await ids();
+    const insert = 'insert into size_plan_cells (colorway_id, size, pairs) values ($1, $2, 1)';
+    await db.query(insert, [colorway, 16]);
+    await rejects(insert, [colorway, 15], /size_check/);
+    await rejects(insert, [colorway, 49], /size_check/);
+});
+
 console.log(`${passed} database tests passed`);

@@ -32,8 +32,22 @@ export const fetchTemplates = () =>
 export const insertTemplate = (row: { name_en: string; name_ar: string }) =>
     unwrap<{ id: string }>(supabase().from('size_templates').insert(row).select('id').single());
 
-export const insertTemplateItems = (rows: { template_id: string; size: number; ratio: number }[]) =>
-    unwrap<null>(supabase().from('size_template_items').insert(rows));
+export const updateTemplate = (id: string, row: { name_en: string; name_ar: string }) =>
+    unwrap<null>(supabase().from('size_templates').update(row).eq('id', id));
+
+export const upsertTemplateItems = (rows: { template_id: string; size: number; ratio: number }[]) =>
+    unwrap<null>(
+        supabase().from('size_template_items').upsert(rows, { onConflict: 'template_id,size' }),
+    );
+
+export const deleteTemplateItems = (templateId: string, sizes: number[]) =>
+    unwrap<null>(
+        supabase()
+            .from('size_template_items')
+            .delete()
+            .eq('template_id', templateId)
+            .in('size', sizes),
+    );
 
 export const deleteTemplate = (id: string) =>
     unwrap<null>(supabase().from('size_templates').delete().eq('id', id));
