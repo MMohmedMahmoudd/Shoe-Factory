@@ -1,0 +1,575 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Finished Goods Inventory &amp; Barcode Labels — SoleFlow ERP</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="ddd563717712e13b===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-blue': '#2563EB',
+        'on-brand-blue': '#FFFFFF',
+        'sidebar-bg': '#0F172A',
+        'on-sidebar': '#F8FAFC',
+        'sidebar-muted': '#94A3B8',
+        'sidebar-surface': '#1E293B',
+        'border-subtle': '#E2E8F0',
+        'canvas-bg': '#F8FAFC',
+        'success': '#16A34A',
+        'on-success': '#272727',
+        'success-container': '#D1FAE5',
+        'on-success-container': '#065F46',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'danger': '#DC2626',
+        'on-danger': '#FFFFFF',
+        'danger-container': '#FEE2E2',
+        'on-danger-container': '#7F1D1D',
+        'light-primary': '#004AC6',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2563EB',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#495C95',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#DBE1FF',
+        'light-on-secondary-container': '#182D63',
+        'light-tertiary': '#943700',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDBCD',
+        'light-on-tertiary-container': '#581E00',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8FAFC',
+        'light-on-background': '#0F172A',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#E2E8F0',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F8FAFC',
+        'light-surface-container': '#F1F5F9',
+        'light-surface-container-high': '#E2E8F0',
+        'light-surface-container-highest': '#CBD5E1',
+        'light-on-surface': '#0F172A',
+        'light-surface-variant': '#E2E8F0',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#CBD5E1',
+        'light-inverse-surface': '#0F172A',
+        'light-inverse-on-surface': '#F8FAFC',
+        'light-inverse-primary': '#B4C5FF',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#B4C5FF',
+        'dark-on-primary': '#002A78',
+        'dark-primary-container': '#2563EB',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#B4C5FF',
+        'dark-on-secondary': '#182D63',
+        'dark-secondary-container': '#33467E',
+        'dark-on-secondary-container': '#DBE1FF',
+        'dark-tertiary': '#FFB596',
+        'dark-on-tertiary': '#581E00',
+        'dark-tertiary-container': '#7D2D00',
+        'dark-on-tertiary-container': '#FFDBCD',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0F172A',
+        'dark-on-background': '#F8FAFC',
+        'dark-surface': '#1E293B',
+        'dark-surface-dim': '#0F172A',
+        'dark-surface-bright': '#334155',
+        'dark-surface-container-lowest': '#0F172A',
+        'dark-surface-container-low': '#1E293B',
+        'dark-surface-container': '#273549',
+        'dark-surface-container-high': '#334155',
+        'dark-surface-container-highest': '#475569',
+        'dark-on-surface': '#F8FAFC',
+        'dark-surface-variant': '#334155',
+        'dark-on-surface-variant': '#CBD5E1',
+        'dark-outline': '#94A3B8',
+        'dark-outline-variant': '#475569',
+        'dark-inverse-surface': '#F8FAFC',
+        'dark-inverse-on-surface': '#0F172A',
+        'dark-inverse-primary': '#004AC6',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-md-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '180ms',
+        'surface-exit': '120ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-canvas-bg text-light-on-surface font-body antialiased">
+
+  <div class="min-h-screen flex w-full">
+    <!-- Persistent Left Collapsible Sidebar (240px, #0F172A) -->
+    <aside id="app-sidebar" class="w-60 shrink-0 min-h-screen bg-sidebar-bg text-on-sidebar flex flex-col justify-between border-r border-sidebar-surface transition-colors duration-state-change">
+      <div class="flex flex-col">
+        <!-- Brand Header -->
+        <div class="h-16 px-4 flex items-center justify-between border-b border-sidebar-surface">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div class="w-8 h-8 rounded bg-brand-blue text-on-brand-blue flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-title-md">conveyor_belt</span>
+            </div>
+            <div class="flex items-baseline gap-1.5 min-w-0">
+              <span class="font-headline text-headline-md text-on-sidebar tracking-tight" data-design-text-token="headline-md">SoleFlow</span>
+              <span class="font-mono text-mono-sm text-sidebar-muted" data-design-text-token="mono-sm">ERP</span>
+            </div>
+          </div>
+          <button id="sidebar-toggle" type="button" aria-label="Collapse sidebar" class="w-7 h-7 rounded flex items-center justify-center text-sidebar-muted hover:text-on-sidebar hover:bg-sidebar-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md">chevron_left</span>
+          </button>
+        </div>
+
+        <!-- Grouped Navigation Links -->
+        <nav aria-label="Primary Factory Navigation" class="p-3 flex flex-col gap-5">
+          <div class="flex flex-col gap-1">
+            <span class="px-3 py-1 font-label text-label-sm text-sidebar-muted uppercase tracking-wider" data-design-text-token="label-sm">Operations</span>
+            <a href="../executive-factory-dashboard/ExecutiveFactoryDashboard.html" class="flex items-center gap-3 px-3 py-2 rounded text-sidebar-muted hover:text-on-sidebar hover:bg-sidebar-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+              <span class="font-body text-body-md" data-design-text-token="body-md">Dashboard</span>
+            </a>
+            <a href="../shoe-models-bom-builder/ShoeModelsBomBuilder.html" class="flex items-center gap-3 px-3 py-2 rounded text-sidebar-muted hover:text-on-sidebar hover:bg-sidebar-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">category</span>
+              <span class="font-body text-body-md" data-design-text-token="body-md">Models &amp; BOM</span>
+            </a>
+            <a href="../raw-materials-inventory/RawMaterialsInventory.html" class="flex items-center gap-3 px-3 py-2 rounded text-sidebar-muted hover:text-on-sidebar hover:bg-sidebar-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">inventory_2</span>
+              <span class="font-body text-body-md" data-design-text-token="body-md">Raw Materials</span>
+            </a>
+            <a href="../production-lines/ProductionLines.html" class="flex items-center gap-3 px-3 py-2 rounded text-sidebar-muted hover:text-on-sidebar hover:bg-sidebar-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">precision_manufacturing</span>
+              <span class="font-body text-body-md" data-design-text-token="body-md">Production Lines</span>
+            </a>
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <span class="px-3 py-1 font-label text-label-sm text-sidebar-muted uppercase tracking-wider" data-design-text-token="label-sm">Fulfillment &amp; Admin</span>
+            <a href="#" aria-current="page" class="flex items-center gap-3 px-3 py-2 rounded bg-brand-blue text-on-brand-blue transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">package_2</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Finished Goods</span>
+            </a>
+            <a href="../wholesale-orders/WholesaleOrders.html" class="flex items-center gap-3 px-3 py-2 rounded text-sidebar-muted hover:text-on-sidebar hover:bg-sidebar-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">local_shipping</span>
+              <span class="font-body text-body-md" data-design-text-token="body-md">Wholesale Orders</span>
+            </a>
+            <a href="../workers-payroll/WorkersPayroll.html" class="flex items-center gap-3 px-3 py-2 rounded text-sidebar-muted hover:text-on-sidebar hover:bg-sidebar-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">groups</span>
+              <span class="font-body text-body-md" data-design-text-token="body-md">Workers &amp; Payroll</span>
+            </a>
+            <a href="#" class="flex items-center gap-3 px-3 py-2 rounded text-sidebar-muted hover:text-on-sidebar hover:bg-sidebar-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">bar_chart</span>
+              <span class="font-body text-body-md" data-design-text-token="body-md">Reports</span>
+            </a>
+          </div>
+        </nav>
+      </div>
+
+      <!-- Bottom User Profile Badge -->
+      <div class="p-3 border-t border-sidebar-surface">
+        <div class="flex items-center gap-3 px-2 py-2 rounded bg-sidebar-surface">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBwNWDLXLKd1is8gYnYnGI-Qcr9dFXlG4gjwolJIl3WxjCO5sCMo6JniAGp_6PGPMlAZAo6eNlpXVjbpkFChS_7PL3h8scKyDzmxtnrU3M9L3omepBzHEuLGpqlOn3-O_oageByWjkhwnc5qgv-STUCkyIR-6T7dVCzjR1JSMkAlvaYREYvH2certx_a5KJqrUryv72jFfGBC5OmH6et4t-uO79bJLUp6fIHtcUdPoWYKvfsQnVeLXzPQ" alt="Marcus Vance" class="w-9 h-9 rounded-full object-cover shrink-0 border border-sidebar-muted" data-stitch-original-src="2198a4a3d9c557e3===../../images/avatar_manager.jpg">
+          <div class="min-w-0 flex-1">
+            <p class="font-title text-title-sm text-on-sidebar truncate" data-design-text-token="title-sm">Marcus Vance</p>
+            <p class="font-body text-body-sm text-sidebar-muted truncate" data-design-text-token="body-sm">Admin / Floor Manager</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <!-- Persistent Top Bar (64px, #FFFFFF, bottom border #E2E8F0) -->
+      <header class="h-16 shrink-0 bg-light-surface border-b border-border-subtle px-6 flex items-center justify-between gap-4">
+        <!-- Global Search Input -->
+        <div class="w-full max-w-md">
+          <!-- COMPONENT: searchbar-standard -->
+          <form data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" class="relative flex items-center w-full">
+            <span class="material-symbols-outlined text-title-md text-light-outline absolute left-3 pointer-events-none" aria-hidden="true">search</span>
+            <input id="global-search" type="search" aria-label="Search by SKU, Batch ID, or Client" placeholder="Search by SKU, Batch ID, or Client..." class="w-full pl-9 pr-3 py-2 rounded bg-light-surface-container-low border border-border-subtle font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:outline-none focus:bg-light-surface focus:border-brand-blue focus:ring-1 focus:ring-brand-blue transition-colors duration-state-change">
+          </form>
+        </div>
+
+        <!-- Global Actions -->
+        <div class="flex items-center gap-3 shrink-0">
+          <!-- COMPONENT: button-with-icon -->
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-4 py-2 rounded bg-brand-blue text-on-brand-blue hover:bg-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">New Production Batch</span>
+          </button>
+
+          <!-- Low-Stock Alert Bell -->
+          <div class="relative">
+            <!-- COMPONENT: button-icon -->
+            <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Low-stock alerts (5 active)" class="relative inline-flex items-center justify-center w-9 h-9 rounded bg-light-surface border border-border-subtle text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-title-md">notifications</span>
+            </button>
+            <!-- COMPONENT: badge-dot -->
+            <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-hidden="true" class="absolute -top-0.5 -right-0.5 inline-block w-2.5 h-2.5 rounded-full bg-danger ring-2 ring-light-surface"></span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Finished Goods Content -->
+      <main class="flex-1 p-6 flex flex-col gap-6 min-w-0">
+        <!-- Page Header -->
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div class="flex flex-col gap-0.5">
+            <h1 class="font-headline text-headline-lg text-light-on-surface text-balance" data-design-text-token="headline-lg">Finished Goods Inventory &amp; Barcode Labels</h1>
+            <p class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">Cartonized stock ready for B2B wholesale dispatch • Warehouse Bay 02</p>
+          </div>
+
+          <button id="print-barcodes-btn" type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded bg-brand-blue text-on-brand-blue hover:bg-light-primary font-label text-label-lg transition-colors duration-state-change shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">qr_code_2</span>
+            <span data-design-text-token="label-lg">Print Carton &amp; Box Barcodes</span>
+          </button>
+        </div>
+
+        <!-- Top Controls Bar -->
+        <section aria-label="Inventory Controls" class="bg-light-surface border border-border-subtle rounded-md px-4 py-3 flex flex-wrap items-center justify-between gap-4">
+          <div class="flex flex-wrap items-center gap-3 flex-1">
+            <!-- Search by SKU/Barcode -->
+            <div class="relative w-full max-w-xs">
+              <span class="material-symbols-outlined text-title-md text-light-outline absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">barcode_scanner</span>
+              <input id="sku-barcode-search" type="search" aria-label="Search by SKU or Barcode" placeholder="Search by SKU or Barcode..." class="w-full pl-9 pr-3 py-1.5 rounded bg-light-surface-container-low border border-border-subtle font-body text-body-sm text-light-on-surface placeholder:text-light-outline focus:border-brand-blue focus:ring-1 focus:ring-brand-blue">
+            </div>
+
+            <!-- Warehouse Rack/Bin Filter -->
+            <div class="flex items-center gap-2">
+              <label for="rack-filter" class="font-label text-label-sm text-light-on-surface-variant whitespace-nowrap" data-design-text-token="label-sm">Rack / Bin</label>
+              <select id="rack-filter" class="py-1.5 pl-3 pr-8 rounded border border-border-subtle bg-light-surface-container-low font-body text-body-sm text-light-on-surface focus:border-brand-blue focus:ring-1 focus:ring-brand-blue">
+                <option value="all">All Racks &amp; Bins</option>
+                <option value="Rack A">Rack A (Athletic)</option>
+                <option value="Rack B">Rack B (Boots)</option>
+                <option value="Rack C">Rack C (Casual)</option>
+                <option value="Rack D">Rack D (Outdoor)</option>
+              </select>
+            </div>
+          </div>
+
+          <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">412 Cartons • 4,944 Pairs Available</span>
+        </section>
+
+        <!-- Expandable Inventory Table -->
+        <section aria-label="Finished Goods Inventory Table" class="bg-light-surface border border-border-subtle rounded-md overflow-hidden">
+          <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full bg-light-surface rounded-md overflow-x-auto">
+            <table class="w-full min-w-max text-left border-collapse">
+              <thead>
+                <tr class="bg-light-surface-container-low border-b border-border-subtle">
+                  <th scope="col" class="w-10 px-3 py-3"><span class="sr-only">Expand</span></th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-sm text-light-on-surface-variant"><span data-design-text-token="label-sm">Model SKU</span></th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-sm text-light-on-surface-variant"><span data-design-text-token="label-sm">Model Name</span></th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-sm text-light-on-surface-variant"><span data-design-text-token="label-sm">Colorway</span></th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-sm text-light-on-surface-variant"><span data-design-text-token="label-sm">Rack / Bin</span></th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-sm text-light-on-surface-variant text-right"><span data-design-text-token="label-sm">Total Cartons</span></th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-sm text-light-on-surface-variant text-right"><span data-design-text-token="label-sm">Total Pairs Available</span></th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-sm text-light-on-surface-variant text-right"><span data-design-text-token="label-sm">Wholesale Price</span></th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-border-subtle">
+                <!-- Parent Row 1 (Expanded by default) -->
+                <tr data-rack="Rack A" class="parent-row bg-light-surface hover:bg-light-surface-container-low cursor-pointer">
+                  <td class="px-3 py-3 text-center">
+                    <button type="button" aria-expanded="true" class="expand-btn w-6 h-6 rounded hover:bg-light-surface-container flex items-center justify-center text-light-on-surface-variant" aria-label="Toggle size breakdown">
+                      <span class="material-symbols-outlined text-title-sm">expand_more</span>
+                    </button>
+                  </td>
+                  <td class="px-4 py-3 font-mono text-mono-sm text-brand-blue tabular-nums" data-design-text-token="mono-sm">SF-RUN-204</td>
+                  <td class="px-4 py-3">
+                    <div class="flex items-center gap-2.5">
+                      <img src="https://lh3.googleusercontent.com/aida/ALJJyrCZXQTzscdHqoOAT-VbpJkIgHIVBpeSjR4nFPYGubWpAG3__Qx-Fqj4QzARuX_1owBIruI8XZ2ZDbR87Kh_L7PiuSe2Y_qfVbDjsQDSQZRZmKmRtfpqjbavDhZMELu8OD_I4LRoTwwdbwC31rn7_Lwp8weSHbyCRQTVhatZAFJLdfRgqs1zgMyoRm-N5wUEAWOvzYkJ7h5u87dP2ISVIQfq37xspgoWitUc2HLVK0jcLs2Sez5OOVHdTjPacewY" alt="Apex Knit Runner" class="w-8 h-8 rounded object-cover border border-border-subtle shrink-0" data-stitch-original-src="136a846532d0bfb9===../../images/shoe_sneaker_runner.jpg">
+                      <span class="font-title text-title-sm text-light-on-surface" data-design-text-token="title-sm">Apex Knit Runner</span>
+                    </div>
+                  </td>
+                  <td class="px-4 py-3 font-body text-body-sm text-light-on-surface" data-design-text-token="body-sm">Triple White</td>
+                  <td class="px-4 py-3 font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">Rack A-04</td>
+                  <td class="px-4 py-3 font-mono text-mono-sm text-light-on-surface text-right tabular-nums" data-design-text-token="mono-sm">120</td>
+                  <td class="px-4 py-3 font-mono text-mono-sm text-light-on-surface text-right tabular-nums" data-design-text-token="mono-sm">1,440</td>
+                  <td class="px-4 py-3 font-mono text-mono-sm text-light-on-surface text-right tabular-nums" data-design-text-token="mono-sm">$42.00</td>
+                </tr>
+                <!-- Size Breakdown Sub-table 1 -->
+                <tr class="sub-row bg-light-surface-container-low">
+                  <td colspan="8" class="px-6 py-3">
+                    <div class="bg-light-surface border border-border-subtle rounded p-3 flex flex-col gap-2">
+                      <div class="flex items-center justify-between">
+                        <span class="font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider" data-design-text-token="label-sm">Size Breakdown (EU 39–45 Pairs Available)</span>
+                        <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">EAN-13: 8901425002041</span>
+                      </div>
+                      <div class="grid grid-cols-7 gap-2 text-center">
+                        <div class="p-2 rounded bg-light-surface-container-low border border-border-subtle">
+                          <span class="block font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">EU 39</span>
+                          <span class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">120</span>
+                        </div>
+                        <div class="p-2 rounded bg-light-surface-container-low border border-border-subtle">
+                          <span class="block font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">EU 40</span>
+                          <span class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">180</span>
+                        </div>
+                        <div class="p-2 rounded bg-light-surface-container-low border border-border-subtle">
+                          <span class="block font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">EU 41</span>
+                          <span class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">240</span>
+                        </div>
+                        <div class="p-2 rounded bg-light-surface-container-low border border-border-subtle">
+                          <span class="block font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">EU 42</span>
+                          <span class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">320</span>
+                        </div>
+                        <div class="p-2 rounded bg-light-surface-container-low border border-border-subtle">
+                          <span class="block font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">EU 43</span>
+                          <span class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">280</span>
+                        </div>
+                        <div class="p-2 rounded bg-light-surface-container-low border border-border-subtle">
+                          <span class="block font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">EU 44</span>
+                          <span class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">200</span>
+                        </div>
+                        <div class="p-2 rounded bg-light-surface-container-low border border-border-subtle">
+                          <span class="block font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">EU 45</span>
+                          <span class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">100</span>
+                        </div>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- Parent Row 2 -->
+                <tr data-rack="Rack B" class="parent-row bg-light-surface hover:bg-light-surface-container-low cursor-pointer">
+                  <td class="px-3 py-3 text-center">
+                    <button type="button" aria-expanded="false" class="expand-btn w-6 h-6 rounded hover:bg-light-surface-container flex items-center justify-center text-light-on-surface-variant" aria-label="Toggle size breakdown">
+                      <span class="material-symbols-outlined text-title-sm">chevron_right</span>
+                    </button>
+                  </td>
+                  <td class="px-4 py-3 font-mono text-mono-sm text-brand-blue tabular-nums" data-design-text-token="mono-sm">SF-BOT-108</td>
+                  <td class="px-4 py-3">
+                    <div class="flex items-center gap-2.5">
+                      <img src="https://lh3.googleusercontent.com/aida/ALJJyrBXzG8h7zuWpn2HX4vthYLEhs36IIxxC72oKRRPjpqiZu64xSJCQxv84nDP9EKqONwfxjNKyj88413MQADJciIlUKxeOwB4skUHULTmAbMDiZ4uy7HWzYpBiVGHWaN_hEqr93MpKv8lEvZcdeeirOJX2t8e55cacc-3mlnWiXJFhUsEgFUhKVXbDWNdlF4u6vm-8hKmGJUBv1s484NrRmcGGcpoDZ27Uc1S46xwDwKR4WKc21vBopVhTg" alt="Summit Heritage Boot" class="w-8 h-8 rounded object-cover border border-border-subtle shrink-0" data-stitch-original-src="baf1f6b5da9ac267===../../images/shoe_work_boot.jpg">
+                      <span class="font-title text-title-sm text-light-on-surface" data-design-text-token="title-sm">Summit Heritage Boot</span>
+                    </div>
+                  </td>
+                  <td class="px-4 py-3 font-body text-body-sm text-light-on-surface" data-design-text-token="body-sm">Chestnut Tan</td>
+                  <td class="px-4 py-3 font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">Rack B-11</td>
+                  <td class="px-4 py-3 font-mono text-mono-sm text-light-on-surface text-right tabular-nums" data-design-text-token="mono-sm">88</td>
+                  <td class="px-4 py-3 font-mono text-mono-sm text-light-on-surface text-right tabular-nums" data-design-text-token="mono-sm">1,056</td>
+                  <td class="px-4 py-3 font-mono text-mono-sm text-light-on-surface text-right tabular-nums" data-design-text-token="mono-sm">$68.50</td>
+                </tr>
+                <tr class="sub-row hidden bg-light-surface-container-low">
+                  <td colspan="8" class="px-6 py-3">
+                    <div class="bg-light-surface border border-border-subtle rounded p-3 flex flex-col gap-2">
+                      <div class="flex items-center justify-between">
+                        <span class="font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider" data-design-text-token="label-sm">Size Breakdown (EU 39–45 Pairs Available)</span>
+                        <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">EAN-13: 8901425001082</span>
+                      </div>
+                      <div class="grid grid-cols-7 gap-2 text-center">
+                        <div class="p-2 rounded bg-light-surface-container-low border border-border-subtle"><span class="block font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">EU 39</span><span class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">84</span></div>
+                        <div class="p-2 rounded bg-light-surface-container-low border border-border-subtle"><span class="block font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">EU 40</span><span class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">132</span></div>
+                        <div class="p-2 rounded bg-light-surface-container-low border border-border-subtle"><span class="block font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">EU 41</span><span class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">192</span></div>
+                        <div class="p-2 rounded bg-light-surface-container-low border border-border-subtle"><span class="block font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">EU 42</span><span class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">240</span></div>
+                        <div class="p-2 rounded bg-light-surface-container-low border border-border-subtle"><span class="block font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">EU 43</span><span class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">204</span></div>
+                        <div class="p-2 rounded bg-light-surface-container-low border border-border-subtle"><span class="block font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">EU 44</span><span class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">120</span></div>
+                        <div class="p-2 rounded bg-light-surface-container-low border border-border-subtle"><span class="block font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">EU 45</span><span class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">84</span></div>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- Parent Row 3 -->
+                <tr data-rack="Rack C" class="parent-row bg-light-surface hover:bg-light-surface-container-low cursor-pointer">
+                  <td class="px-3 py-3 text-center">
+                    <button type="button" aria-expanded="false" class="expand-btn w-6 h-6 rounded hover:bg-light-surface-container flex items-center justify-center text-light-on-surface-variant" aria-label="Toggle size breakdown">
+                      <span class="material-symbols-outlined text-title-sm">chevron_right</span>
+                    </button>
+                  </td>
+                  <td class="px-4 py-3 font-mono text-mono-sm text-brand-blue tabular-nums" data-design-text-token="mono-sm">SF-LOA-312</td>
+                  <td class="px-4 py-3">
+                    <div class="flex items-center gap-2.5">
+                      <img src="https://lh3.googleusercontent.com/aida/ALJJyrAfrfr29zJiq_xE_QFh79UPTChJmaTbg9FEy1kORDtnWYF5BWn_XK28e8HXGVuO7glQruKHLMGSJ78hVmijhV8mknd66OXrFDVGviiL2r_Uwg4ZKlnHysM05r2xoiVFYSgXOV6UMwDhDMOUssFl6Z1UOdBFx1JqoKlSbihuOiIe3y-NsLJ6_3HrtfH3HbjfVwUS4n-znt_UEckdA15uVrR8kQEZWqtYEl6QhDvIPbBGCiA3EkEQeRdoPm2Yei0" alt="Metro Suede Loafer" class="w-8 h-8 rounded object-cover border border-border-subtle shrink-0" data-stitch-original-src="63202c9995f16cc3===../../images/shoe_casual_loafer.jpg">
+                      <span class="font-title text-title-sm text-light-on-surface" data-design-text-token="title-sm">Metro Suede Loafer</span>
+                    </div>
+                  </td>
+                  <td class="px-4 py-3 font-body text-body-sm text-light-on-surface" data-design-text-token="body-sm">Navy / Gum</td>
+                  <td class="px-4 py-3 font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">Rack C-02</td>
+                  <td class="px-4 py-3 font-mono text-mono-sm text-light-on-surface text-right tabular-nums" data-design-text-token="mono-sm">110</td>
+                  <td class="px-4 py-3 font-mono text-mono-sm text-light-on-surface text-right tabular-nums" data-design-text-token="mono-sm">1,320</td>
+                  <td class="px-4 py-3 font-mono text-mono-sm text-light-on-surface text-right tabular-nums" data-design-text-token="mono-sm">$38.00</td>
+                </tr>
+                <tr class="sub-row hidden bg-light-surface-container-low">
+                  <td colspan="8" class="px-6 py-3">
+                    <div class="bg-light-surface border border-border-subtle rounded p-3 flex flex-col gap-2">
+                      <div class="flex items-center justify-between">
+                        <span class="font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider" data-design-text-token="label-sm">Size Breakdown (EU 39–45 Pairs Available)</span>
+                        <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">EAN-13: 8901425003123</span>
+                      </div>
+                      <div class="grid grid-cols-7 gap-2 text-center">
+                        <div class="p-2 rounded bg-light-surface-container-low border border-border-subtle"><span class="block font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">EU 39</span><span class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">110</span></div>
+                        <div class="p-2 rounded bg-light-surface-container-low border border-border-subtle"><span class="block font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">EU 40</span><span class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">165</span></div>
+                        <div class="p-2 rounded bg-light-surface-container-low border border-border-subtle"><span class="block font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">EU 41</span><span class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">220</span></div>
+                        <div class="p-2 rounded bg-light-surface-container-low border border-border-subtle"><span class="block font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">EU 42</span><span class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">275</span></div>
+                        <div class="p-2 rounded bg-light-surface-container-low border border-border-subtle"><span class="block font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">EU 43</span><span class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">240</span></div>
+                        <div class="p-2 rounded bg-light-surface-container-low border border-border-subtle"><span class="block font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">EU 44</span><span class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">190</span></div>
+                        <div class="p-2 rounded bg-light-surface-container-low border border-border-subtle"><span class="block font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">EU 45</span><span class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">120</span></div>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- Parent Row 4 -->
+                <tr data-rack="Rack D" class="parent-row bg-light-surface hover:bg-light-surface-container-low cursor-pointer">
+                  <td class="px-3 py-3 text-center">
+                    <button type="button" aria-expanded="false" class="expand-btn w-6 h-6 rounded hover:bg-light-surface-container flex items-center justify-center text-light-on-surface-variant" aria-label="Toggle size breakdown">
+                      <span class="material-symbols-outlined text-title-sm">chevron_right</span>
+                    </button>
+                  </td>
+                  <td class="px-4 py-3 font-mono text-mono-sm text-brand-blue tabular-nums" data-design-text-token="mono-sm">SF-TRL-405</td>
+                  <td class="px-4 py-3">
+                    <div class="flex items-center gap-2.5">
+                      <img src="https://lh3.googleusercontent.com/aida/ALJJyrDEwj_zdUMJG80yrXebMl6bLOASHWFl3VbsKP8l4tbxUZfoOY9xIpih9uQgRCqR5TPa6gm5uX0G09cub4MaZqoNRVhXX1oIclp8xg4a91DmcC_6g88fC5DDqYNBStSORgdIjod1IQhd3W0wPRzEuHlC2kxgSahW5AFCjdJdyeRYjE8DYre6ybRs7-5QvN1Wsrf3Rb3WsRvL8U9EU-RYLYbZRz-rx-gCp6d7gMZIagV0wTrjFSDzDg9eAOF3" alt="Ridge Trail Hiker" class="w-8 h-8 rounded object-cover border border-border-subtle shrink-0" data-stitch-original-src="7835968078fbc0b7===../../images/shoe_trail_hiker.jpg">
+                      <span class="font-title text-title-sm text-light-on-surface" data-design-text-token="title-sm">Ridge Trail Hiker</span>
+                    </div>
+                  </td>
+                  <td class="px-4 py-3 font-body text-body-sm text-light-on-surface" data-design-text-token="body-sm">Olive / Gum</td>
+                  <td class="px-4 py-3 font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">Rack D-08</td>
+                  <td class="px-4 py-3 font-mono text-mono-sm text-light-on-surface text-right tabular-nums" data-design-text-token="mono-sm">94</td>
+                  <td class="px-4 py-3 font-mono text-mono-sm text-light-on-surface text-right tabular-nums" data-design-text-token="mono-sm">1,128</td>
+                  <td class="px-4 py-3 font-mono text-mono-sm text-light-on-surface text-right tabular-nums" data-design-text-token="mono-sm">$54.00</td>
+                </tr>
+                <tr class="sub-row hidden bg-light-surface-container-low">
+                  <td colspan="8" class="px-6 py-3">
+                    <div class="bg-light-surface border border-border-subtle rounded p-3 flex flex-col gap-2">
+                      <div class="flex items-center justify-between">
+                        <span class="font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider" data-design-text-token="label-sm">Size Breakdown (EU 39–45 Pairs Available)</span>
+                        <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">EAN-13: 8901425004052</span>
+                      </div>
+                      <div class="grid grid-cols-7 gap-2 text-center">
+                        <div class="p-2 rounded bg-light-surface-container-low border border-border-subtle"><span class="block font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">EU 39</span><span class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">96</span></div>
+                        <div class="p-2 rounded bg-light-surface-container-low border border-border-subtle"><span class="block font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">EU 40</span><span class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">144</span></div>
+                        <div class="p-2 rounded bg-light-surface-container-low border border-border-subtle"><span class="block font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">EU 41</span><span class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">216</span></div>
+                        <div class="p-2 rounded bg-light-surface-container-low border border-border-subtle"><span class="block font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">EU 42</span><span class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">240</span></div>
+                        <div class="p-2 rounded bg-light-surface-container-low border border-border-subtle"><span class="block font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">EU 43</span><span class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">192</span></div>
+                        <div class="p-2 rounded bg-light-surface-container-low border border-border-subtle"><span class="block font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">EU 44</span><span class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">144</span></div>
+                        <div class="p-2 rounded bg-light-surface-container-low border border-border-subtle"><span class="block font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">EU 45</span><span class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">96</span></div>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const sidebar = document.getElementById('app-sidebar');
+      const toggleBtn = document.getElementById('sidebar-toggle');
+      if (sidebar && toggleBtn) {
+        toggleBtn.addEventListener('click', () => {
+          const isCollapsed = sidebar.classList.toggle('w-20');
+          sidebar.classList.toggle('w-60', !isCollapsed);
+          const icon = toggleBtn.querySelector('.material-symbols-outlined');
+          if (icon) icon.textContent = isCollapsed ? 'chevron_right' : 'chevron_left';
+        });
+      }
+
+      document.querySelectorAll('.parent-row').forEach((row) => {
+        row.addEventListener('click', () => {
+          const subRow = row.nextElementSibling;
+          const btn = row.querySelector('.expand-btn');
+          const icon = btn?.querySelector('.material-symbols-outlined');
+          if (subRow && subRow.classList.contains('sub-row')) {
+            const isHidden = subRow.classList.toggle('hidden');
+            if (btn) btn.setAttribute('aria-expanded', String(!isHidden));
+            if (icon) icon.textContent = isHidden ? 'chevron_right' : 'expand_more';
+          }
+        });
+      });
+
+      const rackSelect = document.getElementById('rack-filter');
+      const skuSearch = document.getElementById('sku-barcode-search');
+
+      function filterRows() {
+        const rack = rackSelect?.value || 'all';
+        const q = (skuSearch?.value || '').trim().toLowerCase();
+        document.querySelectorAll('.parent-row').forEach((row) => {
+          const rRack = row.getAttribute('data-rack') || '';
+          const subRow = row.nextElementSibling;
+          const text = (row.textContent + (subRow?.textContent || '')).toLowerCase();
+          const show = (rack === 'all' || rRack === rack) && (!q || text.includes(q));
+          row.classList.toggle('hidden', !show);
+          if (!show && subRow) subRow.classList.add('hidden');
+        });
+      }
+
+      rackSelect?.addEventListener('change', filterRows);
+      skuSearch?.addEventListener('input', filterRows);
+    })();
+  </script>
+
+
+</body></html>

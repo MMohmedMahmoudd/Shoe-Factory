@@ -1,0 +1,542 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Size-Run &amp; Colorway Matrix — SoleFlow ERP</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="ddd563717712e13b===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-blue': '#2563EB',
+        'on-brand-blue': '#FFFFFF',
+        'sidebar-bg': '#0F172A',
+        'on-sidebar': '#F8FAFC',
+        'sidebar-muted': '#94A3B8',
+        'sidebar-surface': '#1E293B',
+        'border-subtle': '#E2E8F0',
+        'canvas-bg': '#F8FAFC',
+        'success': '#16A34A',
+        'on-success': '#272727',
+        'success-container': '#D1FAE5',
+        'on-success-container': '#065F46',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'danger': '#DC2626',
+        'on-danger': '#FFFFFF',
+        'danger-container': '#FEE2E2',
+        'on-danger-container': '#7F1D1D',
+        'light-primary': '#004AC6',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2563EB',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#495C95',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#DBE1FF',
+        'light-on-secondary-container': '#182D63',
+        'light-tertiary': '#943700',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDBCD',
+        'light-on-tertiary-container': '#581E00',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8FAFC',
+        'light-on-background': '#0F172A',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#E2E8F0',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F8FAFC',
+        'light-surface-container': '#F1F5F9',
+        'light-surface-container-high': '#E2E8F0',
+        'light-surface-container-highest': '#CBD5E1',
+        'light-on-surface': '#0F172A',
+        'light-surface-variant': '#E2E8F0',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#CBD5E1',
+        'light-inverse-surface': '#0F172A',
+        'light-inverse-on-surface': '#F8FAFC',
+        'light-inverse-primary': '#B4C5FF',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#B4C5FF',
+        'dark-on-primary': '#002A78',
+        'dark-primary-container': '#2563EB',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#B4C5FF',
+        'dark-on-secondary': '#182D63',
+        'dark-secondary-container': '#33467E',
+        'dark-on-secondary-container': '#DBE1FF',
+        'dark-tertiary': '#FFB596',
+        'dark-on-tertiary': '#581E00',
+        'dark-tertiary-container': '#7D2D00',
+        'dark-on-tertiary-container': '#FFDBCD',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0F172A',
+        'dark-on-background': '#F8FAFC',
+        'dark-surface': '#1E293B',
+        'dark-surface-dim': '#0F172A',
+        'dark-surface-bright': '#334155',
+        'dark-surface-container-lowest': '#0F172A',
+        'dark-surface-container-low': '#1E293B',
+        'dark-surface-container': '#273549',
+        'dark-surface-container-high': '#334155',
+        'dark-surface-container-highest': '#475569',
+        'dark-on-surface': '#F8FAFC',
+        'dark-surface-variant': '#334155',
+        'dark-on-surface-variant': '#CBD5E1',
+        'dark-outline': '#94A3B8',
+        'dark-outline-variant': '#475569',
+        'dark-inverse-surface': '#F8FAFC',
+        'dark-inverse-on-surface': '#0F172A',
+        'dark-inverse-primary': '#004AC6',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-md-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '180ms',
+        'surface-exit': '120ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-canvas-bg text-light-on-surface font-body antialiased">
+
+  <div class="min-h-screen flex w-full">
+    <!-- Persistent Left Collapsible Sidebar (240px, #0F172A) -->
+    <aside id="app-sidebar" class="w-60 shrink-0 min-h-screen bg-sidebar-bg text-on-sidebar flex flex-col justify-between border-r border-sidebar-surface transition-colors duration-state-change">
+      <div class="flex flex-col">
+        <!-- Brand Header -->
+        <div class="h-16 px-4 flex items-center justify-between border-b border-sidebar-surface">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div class="w-8 h-8 rounded bg-brand-blue text-on-brand-blue flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-title-md">conveyor_belt</span>
+            </div>
+            <div class="flex items-baseline gap-1.5 min-w-0">
+              <span class="font-headline text-headline-md text-on-sidebar tracking-tight" data-design-text-token="headline-md">SoleFlow</span>
+              <span class="font-mono text-mono-sm text-sidebar-muted" data-design-text-token="mono-sm">ERP</span>
+            </div>
+          </div>
+          <button id="sidebar-toggle" type="button" aria-label="Collapse sidebar" class="w-7 h-7 rounded flex items-center justify-center text-sidebar-muted hover:text-on-sidebar hover:bg-sidebar-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md">chevron_left</span>
+          </button>
+        </div>
+
+        <!-- Grouped Navigation Links -->
+        <nav aria-label="Primary Factory Navigation" class="p-3 flex flex-col gap-5">
+          <div class="flex flex-col gap-1">
+            <span class="px-3 py-1 font-label text-label-sm text-sidebar-muted uppercase tracking-wider" data-design-text-token="label-sm">Operations</span>
+            <a href="../executive-factory-dashboard/ExecutiveFactoryDashboard.html" class="flex items-center gap-3 px-3 py-2 rounded text-sidebar-muted hover:text-on-sidebar hover:bg-sidebar-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+              <span class="font-body text-body-md" data-design-text-token="body-md">Dashboard</span>
+            </a>
+            <a href="../shoe-models-bom-builder/ShoeModelsBomBuilder.html" class="flex items-center gap-3 px-3 py-2 rounded text-sidebar-muted hover:text-on-sidebar hover:bg-sidebar-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">category</span>
+              <span class="font-body text-body-md" data-design-text-token="body-md">Models &amp; BOM</span>
+            </a>
+            <a href="../raw-materials-inventory/RawMaterialsInventory.html" class="flex items-center gap-3 px-3 py-2 rounded text-sidebar-muted hover:text-on-sidebar hover:bg-sidebar-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">inventory_2</span>
+              <span class="font-body text-body-md" data-design-text-token="body-md">Raw Materials</span>
+            </a>
+            <a href="#" aria-current="page" class="flex items-center gap-3 px-3 py-2 rounded bg-brand-blue text-on-brand-blue transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">precision_manufacturing</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Production Lines</span>
+            </a>
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <span class="px-3 py-1 font-label text-label-sm text-sidebar-muted uppercase tracking-wider" data-design-text-token="label-sm">Fulfillment &amp; Admin</span>
+            <a href="#" class="flex items-center gap-3 px-3 py-2 rounded text-sidebar-muted hover:text-on-sidebar hover:bg-sidebar-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">package_2</span>
+              <span class="font-body text-body-md" data-design-text-token="body-md">Finished Goods</span>
+            </a>
+            <a href="#" class="flex items-center gap-3 px-3 py-2 rounded text-sidebar-muted hover:text-on-sidebar hover:bg-sidebar-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">local_shipping</span>
+              <span class="font-body text-body-md" data-design-text-token="body-md">Wholesale Orders</span>
+            </a>
+            <a href="#" class="flex items-center gap-3 px-3 py-2 rounded text-sidebar-muted hover:text-on-sidebar hover:bg-sidebar-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">groups</span>
+              <span class="font-body text-body-md" data-design-text-token="body-md">Workers &amp; Payroll</span>
+            </a>
+            <a href="#" class="flex items-center gap-3 px-3 py-2 rounded text-sidebar-muted hover:text-on-sidebar hover:bg-sidebar-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">bar_chart</span>
+              <span class="font-body text-body-md" data-design-text-token="body-md">Reports</span>
+            </a>
+          </div>
+        </nav>
+      </div>
+
+      <!-- Bottom User Profile Badge -->
+      <div class="p-3 border-t border-sidebar-surface">
+        <div class="flex items-center gap-3 px-2 py-2 rounded bg-sidebar-surface">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBwNWDLXLKd1is8gYnYnGI-Qcr9dFXlG4gjwolJIl3WxjCO5sCMo6JniAGp_6PGPMlAZAo6eNlpXVjbpkFChS_7PL3h8scKyDzmxtnrU3M9L3omepBzHEuLGpqlOn3-O_oageByWjkhwnc5qgv-STUCkyIR-6T7dVCzjR1JSMkAlvaYREYvH2certx_a5KJqrUryv72jFfGBC5OmH6et4t-uO79bJLUp6fIHtcUdPoWYKvfsQnVeLXzPQ" alt="Marcus Vance" class="w-9 h-9 rounded-full object-cover shrink-0 border border-sidebar-muted" data-stitch-original-src="2198a4a3d9c557e3===../../images/avatar_manager.jpg">
+          <div class="min-w-0 flex-1">
+            <p class="font-title text-title-sm text-on-sidebar truncate" data-design-text-token="title-sm">Marcus Vance</p>
+            <p class="font-body text-body-sm text-sidebar-muted truncate" data-design-text-token="body-sm">Admin / Floor Manager</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <!-- Persistent Top Bar (64px, #FFFFFF, bottom border #E2E8F0) -->
+      <header class="h-16 shrink-0 bg-light-surface border-b border-border-subtle px-6 flex items-center justify-between gap-4">
+        <!-- Global Search Input -->
+        <div class="w-full max-w-md">
+          <!-- COMPONENT: searchbar-standard -->
+          <form data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" class="relative flex items-center w-full">
+            <span class="material-symbols-outlined text-title-md text-light-outline absolute left-3 pointer-events-none" aria-hidden="true">search</span>
+            <input id="global-search" type="search" aria-label="Search by SKU, Batch ID, or Client" placeholder="Search by SKU, Batch ID, or Client..." class="w-full pl-9 pr-3 py-2 rounded bg-light-surface-container-low border border-border-subtle font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:outline-none focus:bg-light-surface focus:border-brand-blue focus:ring-1 focus:ring-brand-blue transition-colors duration-state-change">
+          </form>
+        </div>
+
+        <!-- Global Actions -->
+        <div class="flex items-center gap-3 shrink-0">
+          <!-- COMPONENT: button-with-icon -->
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-4 py-2 rounded bg-brand-blue text-on-brand-blue hover:bg-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">New Production Batch</span>
+          </button>
+
+          <!-- Low-Stock Alert Bell -->
+          <div class="relative">
+            <!-- COMPONENT: button-icon -->
+            <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Low-stock alerts (5 active)" class="relative inline-flex items-center justify-center w-9 h-9 rounded bg-light-surface border border-border-subtle text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-title-md">notifications</span>
+            </button>
+            <!-- COMPONENT: badge-dot -->
+            <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-hidden="true" class="absolute -top-0.5 -right-0.5 inline-block w-2.5 h-2.5 rounded-full bg-danger ring-2 ring-light-surface"></span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Size-Run & Colorway Content -->
+      <main class="flex-1 p-6 flex flex-col gap-6">
+        <!-- Page Header -->
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div class="flex flex-col gap-0.5">
+            <h1 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Size-Run &amp; Colorway Matrix Configuration</h1>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Standardized EU size assortments and colorway allocations for batch cutting orders</p>
+          </div>
+          <div class="flex items-center gap-3">
+            <!-- COMPONENT: button-secondary -->
+            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-4 py-2 rounded bg-light-surface border border-border-subtle text-light-on-surface hover:bg-light-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change">
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Save Preset</span>
+            </button>
+            <!-- COMPONENT: button-primary -->
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-4 py-2 rounded bg-brand-blue text-on-brand-blue hover:bg-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change">
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Apply Matrix to Batch</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Card 1: Size Run Templates -->
+        <section aria-label="Size Run Templates" class="bg-light-surface border border-border-subtle rounded-md p-5 flex flex-col gap-4">
+          <header class="flex items-center justify-between gap-4">
+            <div class="flex flex-col gap-0.5">
+              <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Size Run Templates</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Select a preset carton ratio to populate the colorway grid below</p>
+            </div>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">EU Sizing Standard</span>
+          </header>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-stretch">
+            <!-- Template 1 (Selected) -->
+            <button type="button" data-template="mens-12" class="template-card h-full text-left bg-light-surface border border-brand-blue ring-1 ring-brand-blue rounded-md p-4 flex flex-col justify-between gap-3 transition-colors duration-state-change">
+              <div class="flex items-center justify-between gap-2 w-full">
+                <span class="font-title text-title-sm text-light-on-surface truncate" data-design-text-token="title-sm">Men&#39;s Standard 12-Pair Carton</span>
+                <span class="shrink-0 inline-flex items-center px-2 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm" data-design-text-token="label-sm">Active</span>
+              </div>
+              <p class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums text-balance" data-design-text-token="mono-sm">40:1 • 41:2 • 42:3 • 43:3 • 44:2 • 45:1</p>
+            </button>
+
+            <!-- Template 2 -->
+            <button type="button" data-template="womens-12" class="template-card h-full text-left bg-light-surface border border-border-subtle hover:bg-light-surface-container-low rounded-md p-4 flex flex-col justify-between gap-3 transition-colors duration-state-change">
+              <div class="flex items-center justify-between gap-2 w-full">
+                <span class="font-title text-title-sm text-light-on-surface truncate" data-design-text-token="title-sm">Women&#39;s Standard 12-Pair Carton</span>
+                <span class="shrink-0 font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">12 pairs</span>
+              </div>
+              <p class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums text-balance" data-design-text-token="mono-sm">36:1 • 37:2 • 38:3 • 39:3 • 40:2 • 41:1</p>
+            </button>
+
+            <!-- Template 3 -->
+            <button type="button" data-template="extended-18" class="template-card h-full text-left bg-light-surface border border-border-subtle hover:bg-light-surface-container-low rounded-md p-4 flex flex-col justify-between gap-3 transition-colors duration-state-change">
+              <div class="flex items-center justify-between gap-2 w-full">
+                <span class="font-title text-title-sm text-light-on-surface truncate" data-design-text-token="title-sm">Extended Athletic Run 18-Pair</span>
+                <span class="shrink-0 font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">18 pairs</span>
+              </div>
+              <p class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums text-balance" data-design-text-token="mono-sm">38:1 • 39:2 • 40:3 • 41:3 • 42:3 • 43:3 • 44:2 • 45:1</p>
+            </button>
+          </div>
+        </section>
+
+        <!-- Card 2: Interactive Size-Matrix Grid -->
+        <section aria-label="Interactive Size-Matrix Grid" class="bg-light-surface border border-border-subtle rounded-md overflow-hidden flex flex-col">
+          <header class="px-5 py-4 border-b border-border-subtle flex flex-wrap items-center justify-between gap-4">
+            <div class="flex flex-col gap-0.5">
+              <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Colorway × EU Size Allocation Grid</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Edit pair quantities directly per colorway and EU size; row and column totals update automatically</p>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="font-mono text-mono-sm text-light-on-surface-variant px-2.5 py-1 rounded bg-light-surface-container-low border border-border-subtle" data-design-text-token="mono-sm">Model: SF-RUN-204</span>
+              <button type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-light-surface border border-border-subtle font-label text-label-md text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-sm" aria-hidden="true">add</span>
+                <span data-design-text-token="label-md">Add Colorway</span>
+              </button>
+            </div>
+          </header>
+
+          <!-- COMPONENT: table-standard -->
+          <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full bg-light-surface rounded-md overflow-x-auto">
+            <table id="matrix-table" class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-light-surface-container-low border-b border-border-subtle">
+                  <th scope="col" class="px-4 py-3 font-label text-label-sm text-light-on-surface-variant w-56">
+                    <span data-design-text-token="label-sm">Colorway</span>
+                  </th>
+                  <th scope="col" class="px-2 py-3 font-mono text-mono-sm text-light-on-surface-variant text-center">
+                    <span data-design-text-token="mono-sm">EU 38</span>
+                  </th>
+                  <th scope="col" class="px-2 py-3 font-mono text-mono-sm text-light-on-surface-variant text-center">
+                    <span data-design-text-token="mono-sm">EU 39</span>
+                  </th>
+                  <th scope="col" class="px-2 py-3 font-mono text-mono-sm text-light-on-surface-variant text-center">
+                    <span data-design-text-token="mono-sm">EU 40</span>
+                  </th>
+                  <th scope="col" class="px-2 py-3 font-mono text-mono-sm text-light-on-surface-variant text-center">
+                    <span data-design-text-token="mono-sm">EU 41</span>
+                  </th>
+                  <th scope="col" class="px-2 py-3 font-mono text-mono-sm text-light-on-surface-variant text-center">
+                    <span data-design-text-token="mono-sm">EU 42</span>
+                  </th>
+                  <th scope="col" class="px-2 py-3 font-mono text-mono-sm text-light-on-surface-variant text-center">
+                    <span data-design-text-token="mono-sm">EU 43</span>
+                  </th>
+                  <th scope="col" class="px-2 py-3 font-mono text-mono-sm text-light-on-surface-variant text-center">
+                    <span data-design-text-token="mono-sm">EU 44</span>
+                  </th>
+                  <th scope="col" class="px-2 py-3 font-mono text-mono-sm text-light-on-surface-variant text-center">
+                    <span data-design-text-token="mono-sm">EU 45</span>
+                  </th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-sm text-light-on-surface text-right bg-light-surface-container">
+                    <span data-design-text-token="label-sm">Row Total</span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-border-subtle">
+                <!-- Row 1: Triple White -->
+                <tr class="matrix-row hover:bg-light-surface-container-low transition-colors duration-state-change">
+                  <td class="px-4 py-3">
+                    <div class="flex items-center gap-2.5">
+                      <span class="w-4 h-4 rounded-full bg-light-surface border border-light-outline shrink-0"></span>
+                      <span class="font-title text-title-sm text-light-on-surface" data-design-text-token="title-sm">Triple White</span>
+                    </div>
+                  </td>
+                  <td class="px-2 py-2.5 text-center"><input type="number" min="0" value="0" aria-label="Triple White EU 38" class="matrix-input w-16 text-center py-1 rounded border border-border-subtle bg-light-surface font-mono text-mono-md text-light-on-surface tabular-nums focus:border-brand-blue focus:ring-1 focus:ring-brand-blue"></td>
+                  <td class="px-2 py-2.5 text-center"><input type="number" min="0" value="0" aria-label="Triple White EU 39" class="matrix-input w-16 text-center py-1 rounded border border-border-subtle bg-light-surface font-mono text-mono-md text-light-on-surface tabular-nums focus:border-brand-blue focus:ring-1 focus:ring-brand-blue"></td>
+                  <td class="px-2 py-2.5 text-center"><input type="number" min="0" value="40" aria-label="Triple White EU 40" class="matrix-input w-16 text-center py-1 rounded border border-border-subtle bg-light-surface font-mono text-mono-md text-light-on-surface tabular-nums focus:border-brand-blue focus:ring-1 focus:ring-brand-blue"></td>
+                  <td class="px-2 py-2.5 text-center"><input type="number" min="0" value="80" aria-label="Triple White EU 41" class="matrix-input w-16 text-center py-1 rounded border border-border-subtle bg-light-surface font-mono text-mono-md text-light-on-surface tabular-nums focus:border-brand-blue focus:ring-1 focus:ring-brand-blue"></td>
+                  <td class="px-2 py-2.5 text-center"><input type="number" min="0" value="120" aria-label="Triple White EU 42" class="matrix-input w-16 text-center py-1 rounded border border-border-subtle bg-light-surface font-mono text-mono-md text-light-on-surface tabular-nums focus:border-brand-blue focus:ring-1 focus:ring-brand-blue"></td>
+                  <td class="px-2 py-2.5 text-center"><input type="number" min="0" value="120" aria-label="Triple White EU 43" class="matrix-input w-16 text-center py-1 rounded border border-border-subtle bg-light-surface font-mono text-mono-md text-light-on-surface tabular-nums focus:border-brand-blue focus:ring-1 focus:ring-brand-blue"></td>
+                  <td class="px-2 py-2.5 text-center"><input type="number" min="0" value="80" aria-label="Triple White EU 44" class="matrix-input w-16 text-center py-1 rounded border border-border-subtle bg-light-surface font-mono text-mono-md text-light-on-surface tabular-nums focus:border-brand-blue focus:ring-1 focus:ring-brand-blue"></td>
+                  <td class="px-2 py-2.5 text-center"><input type="number" min="0" value="40" aria-label="Triple White EU 45" class="matrix-input w-16 text-center py-1 rounded border border-border-subtle bg-light-surface font-mono text-mono-md text-light-on-surface tabular-nums focus:border-brand-blue focus:ring-1 focus:ring-brand-blue"></td>
+                  <td class="px-4 py-3 text-right bg-light-surface-container-low font-mono text-mono-md font-bold text-light-on-surface tabular-nums row-total" data-design-text-token="mono-md">480</td>
+                </tr>
+
+                <!-- Row 2: Core Black -->
+                <tr class="matrix-row hover:bg-light-surface-container-low transition-colors duration-state-change">
+                  <td class="px-4 py-3">
+                    <div class="flex items-center gap-2.5">
+                      <span class="w-4 h-4 rounded-full bg-sidebar-bg border border-sidebar-bg shrink-0"></span>
+                      <span class="font-title text-title-sm text-light-on-surface" data-design-text-token="title-sm">Core Black</span>
+                    </div>
+                  </td>
+                  <td class="px-2 py-2.5 text-center"><input type="number" min="0" value="0" aria-label="Core Black EU 38" class="matrix-input w-16 text-center py-1 rounded border border-border-subtle bg-light-surface font-mono text-mono-md text-light-on-surface tabular-nums focus:border-brand-blue focus:ring-1 focus:ring-brand-blue"></td>
+                  <td class="px-2 py-2.5 text-center"><input type="number" min="0" value="0" aria-label="Core Black EU 39" class="matrix-input w-16 text-center py-1 rounded border border-border-subtle bg-light-surface font-mono text-mono-md text-light-on-surface tabular-nums focus:border-brand-blue focus:ring-1 focus:ring-brand-blue"></td>
+                  <td class="px-2 py-2.5 text-center"><input type="number" min="0" value="30" aria-label="Core Black EU 40" class="matrix-input w-16 text-center py-1 rounded border border-border-subtle bg-light-surface font-mono text-mono-md text-light-on-surface tabular-nums focus:border-brand-blue focus:ring-1 focus:ring-brand-blue"></td>
+                  <td class="px-2 py-2.5 text-center"><input type="number" min="0" value="60" aria-label="Core Black EU 41" class="matrix-input w-16 text-center py-1 rounded border border-border-subtle bg-light-surface font-mono text-mono-md text-light-on-surface tabular-nums focus:border-brand-blue focus:ring-1 focus:ring-brand-blue"></td>
+                  <td class="px-2 py-2.5 text-center"><input type="number" min="0" value="90" aria-label="Core Black EU 42" class="matrix-input w-16 text-center py-1 rounded border border-border-subtle bg-light-surface font-mono text-mono-md text-light-on-surface tabular-nums focus:border-brand-blue focus:ring-1 focus:ring-brand-blue"></td>
+                  <td class="px-2 py-2.5 text-center"><input type="number" min="0" value="90" aria-label="Core Black EU 43" class="matrix-input w-16 text-center py-1 rounded border border-border-subtle bg-light-surface font-mono text-mono-md text-light-on-surface tabular-nums focus:border-brand-blue focus:ring-1 focus:ring-brand-blue"></td>
+                  <td class="px-2 py-2.5 text-center"><input type="number" min="0" value="60" aria-label="Core Black EU 44" class="matrix-input w-16 text-center py-1 rounded border border-border-subtle bg-light-surface font-mono text-mono-md text-light-on-surface tabular-nums focus:border-brand-blue focus:ring-1 focus:ring-brand-blue"></td>
+                  <td class="px-2 py-2.5 text-center"><input type="number" min="0" value="30" aria-label="Core Black EU 45" class="matrix-input w-16 text-center py-1 rounded border border-border-subtle bg-light-surface font-mono text-mono-md text-light-on-surface tabular-nums focus:border-brand-blue focus:ring-1 focus:ring-brand-blue"></td>
+                  <td class="px-4 py-3 text-right bg-light-surface-container-low font-mono text-mono-md font-bold text-light-on-surface tabular-nums row-total" data-design-text-token="mono-md">360</td>
+                </tr>
+
+                <!-- Row 3: Navy / Gum -->
+                <tr class="matrix-row hover:bg-light-surface-container-low transition-colors duration-state-change">
+                  <td class="px-4 py-3">
+                    <div class="flex items-center gap-2.5">
+                      <span class="w-4 h-4 rounded-full bg-light-primary border border-light-primary shrink-0"></span>
+                      <span class="font-title text-title-sm text-light-on-surface" data-design-text-token="title-sm">Navy / Gum</span>
+                    </div>
+                  </td>
+                  <td class="px-2 py-2.5 text-center"><input type="number" min="0" value="0" aria-label="Navy / Gum EU 38" class="matrix-input w-16 text-center py-1 rounded border border-border-subtle bg-light-surface font-mono text-mono-md text-light-on-surface tabular-nums focus:border-brand-blue focus:ring-1 focus:ring-brand-blue"></td>
+                  <td class="px-2 py-2.5 text-center"><input type="number" min="0" value="0" aria-label="Navy / Gum EU 39" class="matrix-input w-16 text-center py-1 rounded border border-border-subtle bg-light-surface font-mono text-mono-md text-light-on-surface tabular-nums focus:border-brand-blue focus:ring-1 focus:ring-brand-blue"></td>
+                  <td class="px-2 py-2.5 text-center"><input type="number" min="0" value="30" aria-label="Navy / Gum EU 40" class="matrix-input w-16 text-center py-1 rounded border border-border-subtle bg-light-surface font-mono text-mono-md text-light-on-surface tabular-nums focus:border-brand-blue focus:ring-1 focus:ring-brand-blue"></td>
+                  <td class="px-2 py-2.5 text-center"><input type="number" min="0" value="60" aria-label="Navy / Gum EU 41" class="matrix-input w-16 text-center py-1 rounded border border-border-subtle bg-light-surface font-mono text-mono-md text-light-on-surface tabular-nums focus:border-brand-blue focus:ring-1 focus:ring-brand-blue"></td>
+                  <td class="px-2 py-2.5 text-center"><input type="number" min="0" value="90" aria-label="Navy / Gum EU 42" class="matrix-input w-16 text-center py-1 rounded border border-border-subtle bg-light-surface font-mono text-mono-md text-light-on-surface tabular-nums focus:border-brand-blue focus:ring-1 focus:ring-brand-blue"></td>
+                  <td class="px-2 py-2.5 text-center"><input type="number" min="0" value="90" aria-label="Navy / Gum EU 43" class="matrix-input w-16 text-center py-1 rounded border border-border-subtle bg-light-surface font-mono text-mono-md text-light-on-surface tabular-nums focus:border-brand-blue focus:ring-1 focus:ring-brand-blue"></td>
+                  <td class="px-2 py-2.5 text-center"><input type="number" min="0" value="60" aria-label="Navy / Gum EU 44" class="matrix-input w-16 text-center py-1 rounded border border-border-subtle bg-light-surface font-mono text-mono-md text-light-on-surface tabular-nums focus:border-brand-blue focus:ring-1 focus:ring-brand-blue"></td>
+                  <td class="px-2 py-2.5 text-center"><input type="number" min="0" value="30" aria-label="Navy / Gum EU 45" class="matrix-input w-16 text-center py-1 rounded border border-border-subtle bg-light-surface font-mono text-mono-md text-light-on-surface tabular-nums focus:border-brand-blue focus:ring-1 focus:ring-brand-blue"></td>
+                  <td class="px-4 py-3 text-right bg-light-surface-container-low font-mono text-mono-md font-bold text-light-on-surface tabular-nums row-total" data-design-text-token="mono-md">360</td>
+                </tr>
+              </tbody>
+              <tfoot>
+                <tr class="bg-light-surface-container border-t border-border-subtle">
+                  <th scope="row" class="px-4 py-3 font-label text-label-md text-light-on-surface">
+                    <span data-design-text-token="label-md">Column Total</span>
+                  </th>
+                  <td class="px-2 py-3 text-center font-mono text-mono-md font-bold text-light-on-surface tabular-nums col-total" data-design-text-token="mono-md">0</td>
+                  <td class="px-2 py-3 text-center font-mono text-mono-md font-bold text-light-on-surface tabular-nums col-total" data-design-text-token="mono-md">0</td>
+                  <td class="px-2 py-3 text-center font-mono text-mono-md font-bold text-light-on-surface tabular-nums col-total" data-design-text-token="mono-md">100</td>
+                  <td class="px-2 py-3 text-center font-mono text-mono-md font-bold text-light-on-surface tabular-nums col-total" data-design-text-token="mono-md">200</td>
+                  <td class="px-2 py-3 text-center font-mono text-mono-md font-bold text-light-on-surface tabular-nums col-total" data-design-text-token="mono-md">300</td>
+                  <td class="px-2 py-3 text-center font-mono text-mono-md font-bold text-light-on-surface tabular-nums col-total" data-design-text-token="mono-md">300</td>
+                  <td class="px-2 py-3 text-center font-mono text-mono-md font-bold text-light-on-surface tabular-nums col-total" data-design-text-token="mono-md">200</td>
+                  <td class="px-2 py-3 text-center font-mono text-mono-md font-bold text-light-on-surface tabular-nums col-total" data-design-text-token="mono-md">100</td>
+                  <td id="grand-total" class="px-4 py-3 text-right font-mono text-mono-md font-bold text-light-on-surface tabular-nums bg-light-surface-container-high" data-design-text-token="mono-md">1,200</td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    const sidebar = document.getElementById('app-sidebar');
+    const toggleBtn = document.getElementById('sidebar-toggle');
+    if (sidebar && toggleBtn) {
+      toggleBtn.addEventListener('click', () => {
+        const isCollapsed = sidebar.classList.contains('w-20');
+        sidebar.classList.toggle('w-60', isCollapsed);
+        sidebar.classList.toggle('w-20', !isCollapsed);
+      });
+    }
+
+    function recalculateMatrix() {
+      const rows = document.querySelectorAll('.matrix-row');
+      const colTotals = [0, 0, 0, 0, 0, 0, 0, 0];
+      let grandTotal = 0;
+
+      rows.forEach((row) => {
+        const inputs = row.querySelectorAll('.matrix-input');
+        let rowSum = 0;
+        inputs.forEach((inp, idx) => {
+          const val = Math.max(0, parseInt(inp.value, 10) || 0);
+          rowSum += val;
+          colTotals[idx] += val;
+        });
+        row.querySelector('.row-total').textContent = rowSum.toLocaleString();
+        grandTotal += rowSum;
+      });
+
+      document.querySelectorAll('.col-total').forEach((cell, idx) => {
+        cell.textContent = colTotals[idx].toLocaleString();
+      });
+      document.getElementById('grand-total').textContent = grandTotal.toLocaleString();
+    }
+
+    document.querySelectorAll('.matrix-input').forEach((inp) => {
+      inp.addEventListener('input', recalculateMatrix);
+    });
+
+    const templates = {
+      'mens-12': [0, 0, 1, 2, 3, 3, 2, 1],
+      'womens-12': [3, 3, 2, 1, 0, 0, 0, 0],
+      'extended-18': [1, 2, 3, 3, 3, 3, 2, 1]
+    };
+
+    document.querySelectorAll('.template-card').forEach((card) => {
+      card.addEventListener('click', () => {
+        document.querySelectorAll('.template-card').forEach((c) => {
+          const active = c === card;
+          c.classList.toggle('border-brand-blue', active);
+          c.classList.toggle('ring-1', active);
+          c.classList.toggle('ring-brand-blue', active);
+          c.classList.toggle('border-border-subtle', !active);
+        });
+
+        const ratios = templates[card.dataset.template];
+        const multipliers = [40, 30, 30];
+        document.querySelectorAll('.matrix-row').forEach((row, rIdx) => {
+          row.querySelectorAll('.matrix-input').forEach((inp, cIdx) => {
+            inp.value = ratios[cIdx] * multipliers[rIdx];
+          });
+        });
+        recalculateMatrix();
+      });
+    });
+  </script>
+
+
+</body></html>

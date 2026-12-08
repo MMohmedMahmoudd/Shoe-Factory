@@ -1,0 +1,49 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-brand-blue: #2563EB;
+  --color-on-brand-blue: #FFFFFF;
+  --color-sidebar-bg: #0F172A;
+  --color-on-sidebar: #F8FAFC;
+  --color-sidebar-muted: #94A3B8;
+  --color-sidebar-surface: #1E293B;
+  --color-border-subtle: #E2E8F0;
+  --color-canvas-bg: #F8FAFC;
+  --color-success: #16A34A;
+  --color-success-container: #D1FAE5;
+  --color-on-success-container: #065F46;
+  --color-warning: #D97706;
+  --color-warning-container: #FEF3C7;
+  --color-on-warning-container: #78350F;
+  --color-danger: #DC2626;
+  --color-danger-container: #FEE2E2;
+  --color-on-danger-container: #7F1D1D;
+  --color-light-primary: #004AC6;
+  --color-light-secondary: #495C95;
+  --color-light-secondary-container: #DBE1FF;
+  --color-on-secondary-container: #182D63;
+  --color-light-tertiary: #943700;
+  --color-surface-container-low: #F8FAFC;
+  --color-surface-container: #F1F5F9;
+  --color-surface-container-high: #E2E8F0;
+  --color-on-surface: #0F172A;
+  --color-on-surface-variant: #475569;
+  --color-outline: #64748B;
+
+  --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-red-hat-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  body {
+    background-color: #F8FAFC;
+    color: #0F172A;
+    font-family: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}
