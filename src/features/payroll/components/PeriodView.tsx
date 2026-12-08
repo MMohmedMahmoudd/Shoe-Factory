@@ -30,7 +30,7 @@ export default function PeriodView({
     const [confirming, setConfirming] = useState(false);
     const logs = useProductionLogs(period.start, period.end);
     const runs = usePayrollRuns();
-    const close = useAction(closePayrollRun, t('runClosed'));
+    const close = useAction(closePayrollRun, t('runClosed'), ['production-logs', 'payroll-runs']);
 
     const validRange = period.start <= period.end;
     const totals = totalsByEmployee(logs.data ?? []);

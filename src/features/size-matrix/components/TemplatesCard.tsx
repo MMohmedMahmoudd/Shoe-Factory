@@ -22,7 +22,7 @@ const ratioLabel = (ratios: SizeMap) =>
 export function SaveTemplateModal({ ratios, onClose }: { ratios: SizeMap; onClose: () => void }) {
     const t = useTranslations('sizeMatrix');
     const tc = useTranslations('common');
-    const save = useAction(createTemplate, t('templateSaved'));
+    const save = useAction(createTemplate, t('templateSaved'), ['sizeTemplates']);
 
     const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
         event.preventDefault();
@@ -68,7 +68,7 @@ export default function TemplatesCard({
     const t = useTranslations('sizeMatrix');
     const tc = useTranslations('common');
     const localized = useLocalized();
-    const remove = useAction(removeTemplate, tc('deleted'));
+    const remove = useAction(removeTemplate, tc('deleted'), ['sizeTemplates']);
     const [cartons, setCartons] = useState(10);
     const [deleting, setDeleting] = useState<SizeTemplate | null>(null);
 
@@ -133,7 +133,8 @@ export default function TemplatesCard({
                 open={Boolean(deleting)}
                 onClose={() => setDeleting(null)}
                 onConfirm={() => {
-                    if (deleting) remove.mutate(deleting.id, { onSettled: () => setDeleting(null) });
+                    if (deleting)
+                        remove.mutate(deleting.id, { onSettled: () => setDeleting(null) });
                 }}
                 title={tc('delete')}
                 message={t('deleteTemplateConfirm', {

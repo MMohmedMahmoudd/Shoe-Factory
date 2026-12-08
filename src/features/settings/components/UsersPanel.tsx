@@ -18,7 +18,7 @@ function UserRow({ user, isSelf }: { user: Profile; isSelf: boolean }) {
     const tc = useTranslations('common');
     const [name, setName] = useState(user.fullName);
     const [role, setRole] = useState<Role>(user.role);
-    const save = useAction(saveUser, tc('saved'));
+    const save = useAction(saveUser, tc('saved'), ['users', 'session']);
     const dirty = name.trim() !== user.fullName || role !== user.role;
     const draft = { ...user, fullName: name.trim(), role };
 

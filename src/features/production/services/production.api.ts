@@ -12,7 +12,7 @@ export const fetchBatches = () =>
             )
             .order('status')
             .order('created_at', { ascending: false })
-            .limit(500),
+            .limit(300),
     );
 
 export const createBatchRpc = (args: {

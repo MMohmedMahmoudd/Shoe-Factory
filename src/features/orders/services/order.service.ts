@@ -27,6 +27,7 @@ const mapCustomer = (row: CustomerRow): Customer => ({
 
 export async function getOrders(): Promise<Order[]> {
     const rows = await api.fetchOrders();
+    rows.sort((a, b) => b.created_at.localeCompare(a.created_at));
     return rows.map((row) => ({
         id: row.id,
         code: row.code,
@@ -60,7 +61,12 @@ export async function getOrders(): Promise<Order[]> {
 }
 
 export async function getPayments(): Promise<Payment[]> {
-    const rows = await api.fetchPayments();
+    const rows = (await api.fetchPayments())
+        .flatMap((order) => order.order_payments)
+        .sort(
+            (a, b) =>
+                a.paid_on.localeCompare(b.paid_on) || a.created_at.localeCompare(b.created_at),
+        );
     return rows.map((row) => ({
         id: row.id,
         orderId: row.order_id,

@@ -21,7 +21,13 @@ export async function getAlerts() {
                 stock_qty: number;
                 reorder_level: number;
             }[]
-        >(supabase().from('materials').select('*').eq('is_active', true).order('code')),
+        >(
+            supabase()
+                .from('materials')
+                .select('code, name_en, name_ar, unit, stock_qty, reorder_level')
+                .eq('is_active', true)
+                .order('code'),
+        ),
         unwrap<{ code: string; due_date: string }[]>(
             supabase()
                 .from('production_batches')
@@ -59,24 +65,42 @@ export async function search(query: string, locale: string): Promise<SearchHit[]
     if (term.length < 2) return [];
     const like = `%${term}%`;
     const name = locale === 'ar' ? 'name_ar' : 'name_en';
-    const byName = (code: string) => `${code}.ilike.${like},name_en.ilike.${like},name_ar.ilike.${like}`;
+    const byName = (code: string) =>
+        `${code}.ilike.${like},name_en.ilike.${like},name_ar.ilike.${like}`;
 
     const [models, materials, batches, orders] = await Promise.all([
         unwrap<Record<string, string>[]>(
-            supabase().from('shoe_models').select('sku, name_en, name_ar').or(byName('sku')).limit(4),
+            supabase()
+                .from('shoe_models')
+                .select('sku, name_en, name_ar')
+                .or(byName('sku'))
+                .limit(4),
         ),
         unwrap<Record<string, string>[]>(
-            supabase().from('materials').select('code, name_en, name_ar').or(byName('code')).limit(4),
+            supabase()
+                .from('materials')
+                .select('code, name_en, name_ar')
+                .or(byName('code'))
+                .limit(4),
         ),
         unwrap<{ code: string }[]>(
             supabase().from('production_batches').select('code').ilike('code', like).limit(4),
         ),
         unwrap<{ code: string; customers: { name: string } }[]>(
-            supabase().from('sales_orders').select('code, customers(name)').ilike('code', like).limit(4),
+            supabase()
+                .from('sales_orders')
+                .select('code, customers(name)')
+                .ilike('code', like)
+                .limit(4),
         ),
     ]);
 
-    const hit = (kind: SearchHit['kind'], path: string, code: string, label: string): SearchHit => ({
+    const hit = (
+        kind: SearchHit['kind'],
+        path: string,
+        code: string,
+        label: string,
+    ): SearchHit => ({
         kind,
         code,
         label,

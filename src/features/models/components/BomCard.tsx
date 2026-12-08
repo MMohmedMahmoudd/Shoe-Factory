@@ -23,10 +23,9 @@ import BomItemModal from './BomItemModal';
 function QuantityInput({ item, label }: { item: BomItem; label: string }) {
     const tc = useTranslations('common');
     const [value, setValue] = useState(String(item.qtyPerPair));
-    const save = useAction(
-        (quantity: number) => setBomQuantity(item.id, quantity),
-        tc('saved'),
-    );
+    const save = useAction((quantity: number) => setBomQuantity(item.id, quantity), tc('saved'), [
+        'models',
+    ]);
 
     const commit = () => {
         const quantity = Number(value);
@@ -60,7 +59,7 @@ export default function BomCard({ model, canEdit }: { model: ShoeModel; canEdit:
     const format = useFormat();
     const localized = useLocalized();
     const materials = useMaterials();
-    const remove = useAction(removeBomItem, tc('deleted'));
+    const remove = useAction(removeBomItem, tc('deleted'), ['models']);
     const [adding, setAdding] = useState(false);
 
     const materialName = (item: BomItem) =>
@@ -110,7 +109,11 @@ export default function BomCard({ model, canEdit }: { model: ShoeModel; canEdit:
                         {tc('export')}
                     </Button>
                     {canEdit && (
-                        <Button size="sm" onClick={() => setAdding(true)} disabled={!materials.data}>
+                        <Button
+                            size="sm"
+                            onClick={() => setAdding(true)}
+                            disabled={!materials.data}
+                        >
                             <Plus className="size-4" />
                             {t('addBomItem')}
                         </Button>

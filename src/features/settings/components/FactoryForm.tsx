@@ -46,7 +46,7 @@ export default function FactoryForm({
         resolver: zodResolver(factorySchema),
         defaultValues: settings,
     });
-    const save = useAction(saveSettings, tc('saved'));
+    const save = useAction(saveSettings, tc('saved'), ['settings']);
     const error = (name: Name) => {
         const issue = formState.errors[name];
         if (!issue) return undefined;

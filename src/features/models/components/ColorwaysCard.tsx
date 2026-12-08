@@ -13,12 +13,13 @@ import { useLocalized } from '@/shared/hooks/useLocalized';
 import { removeColorway } from '../services/model.service';
 import type { Colorway, ShoeModel } from '../types/model.types';
 import ColorwayFormModal from './ColorwayFormModal';
+import { CATALOG } from '@/shared/lib/queries';
 
 export default function ColorwaysCard({ model, canEdit }: { model: ShoeModel; canEdit: boolean }) {
     const t = useTranslations('models');
     const tc = useTranslations('common');
     const localized = useLocalized();
-    const remove = useAction(removeColorway, tc('deleted'));
+    const remove = useAction(removeColorway, tc('deleted'), CATALOG);
     const [form, setForm] = useState<Colorway | null>(); // undefined: closed, null: new
     const [deleting, setDeleting] = useState<Colorway | null>(null);
 
@@ -92,7 +93,8 @@ export default function ColorwaysCard({ model, canEdit }: { model: ShoeModel; ca
                 open={Boolean(deleting)}
                 onClose={() => setDeleting(null)}
                 onConfirm={() => {
-                    if (deleting) remove.mutate(deleting.id, { onSettled: () => setDeleting(null) });
+                    if (deleting)
+                        remove.mutate(deleting.id, { onSettled: () => setDeleting(null) });
                 }}
                 title={tc('delete')}
                 message={t('deleteColorwayConfirm', {

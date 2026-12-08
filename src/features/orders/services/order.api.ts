@@ -2,6 +2,9 @@ import { supabase, unwrap } from '@/shared/lib/supabase/client';
 import type { SizeQuantity } from '@/shared/lib/sizes';
 import type { CustomerRow, OrderRow, PaymentRow } from '../types/order.types';
 
+// Open statuses sort first in the enum, so the limit only ever drops old closed orders.
+const ORDER_LIMIT = 300;
+
 export const fetchOrders = () =>
     unwrap<OrderRow[]>(
         supabase()
@@ -9,12 +12,20 @@ export const fetchOrders = () =>
             .select(
                 '*, customers(*), order_lines(id, colorway_id, unit_price, order_line_sizes(size, pairs), colorways(name_en, name_ar, swatch_hex, shoe_models(sku, name_en, name_ar, image_url)))',
             )
-            .order('created_at', { ascending: false }),
+            .order('status')
+            .order('created_at', { ascending: false })
+            .limit(ORDER_LIMIT),
     );
 
+/** Payments of the same orders as fetchOrders. */
 export const fetchPayments = () =>
-    unwrap<PaymentRow[]>(
-        supabase().from('order_payments').select('*').order('paid_on').order('created_at'),
+    unwrap<{ order_payments: PaymentRow[] }[]>(
+        supabase()
+            .from('sales_orders')
+            .select('order_payments(*)')
+            .order('status')
+            .order('created_at', { ascending: false })
+            .limit(ORDER_LIMIT),
     );
 
 export const saveOrderRpc = (args: {

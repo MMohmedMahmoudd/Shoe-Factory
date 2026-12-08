@@ -7,6 +7,7 @@ import Modal, { ModalActions } from '@/shared/components/Modal';
 import SizeInputs from '@/shared/components/SizeInputs';
 import { useAction } from '@/shared/hooks/useAction';
 import { useFormat } from '@/shared/hooks/useFormat';
+import { BATCHES } from '@/shared/lib/queries';
 import { fromSizeMap, toSizeMap, totalPairs, type SizeMap } from '@/shared/lib/sizes';
 import { completeBatch } from '../services/production.service';
 import type { Batch } from '../types/production.types';
@@ -21,7 +22,7 @@ export default function CompleteBatchModal({
 }) {
     const t = useTranslations('production.completeForm');
     const format = useFormat();
-    const complete = useAction(completeBatch, t('done'));
+    const complete = useAction(completeBatch, t('done'), [...BATCHES, 'finished-stock']);
     const planned = toSizeMap(batch.sizes);
     const [good, setGood] = useState<SizeMap>(planned);
 
@@ -38,12 +39,23 @@ export default function CompleteBatchModal({
     };
 
     return (
-        <Modal open onClose={onClose} title={t('title', { code: batch.code })} description={t('hint')}>
+        <Modal
+            open
+            onClose={onClose}
+            title={t('title', { code: batch.code })}
+            description={t('hint')}
+        >
             <form onSubmit={handleSubmit} className="flex flex-col gap-4">
                 {!passed && (
-                    <p role="alert" className="rounded-md bg-warning-soft p-3 text-xs text-warning-fg">
+                    <p
+                        role="alert"
+                        className="rounded-md bg-warning-soft p-3 text-xs text-warning-fg"
+                    >
                         {t('qcRequired')}{' '}
-                        <Link href={`/quality-control?batch=${batch.id}`} className="font-semibold underline">
+                        <Link
+                            href={`/quality-control?batch=${batch.id}`}
+                            className="font-semibold underline"
+                        >
                             {t('goToQc')}
                         </Link>
                     </p>

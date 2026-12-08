@@ -43,7 +43,12 @@ export default function OrdersPage() {
     const settings = useSettings();
     // Payments are readable by exactly the roles that can sell.
     const payments = usePayments(canSell);
-    const move = useAction(setOrderStatus, t('statusChanged'));
+    const move = useAction(setOrderStatus, t('statusChanged'), [
+        'orders',
+        'payments',
+        'overview',
+        'finished-stock',
+    ]);
 
     const [search, setSearch] = useUrlSearch();
     const [tab, setTab] = useState<'all' | OrderStatus>('all');
@@ -106,7 +111,14 @@ export default function OrdersPage() {
             </PageHeader>
 
             <QueryGate
-                queries={[orders, customers, models, stock, settings, ...(canSell ? [payments] : [])]}
+                queries={[
+                    orders,
+                    customers,
+                    models,
+                    stock,
+                    settings,
+                    ...(canSell ? [payments] : []),
+                ]}
             >
                 <div className={cn('grid gap-4 sm:grid-cols-3', canSell && 'lg:grid-cols-4')}>
                     <StatCard label={t('openOrders')} value={format.number(open.length)} />

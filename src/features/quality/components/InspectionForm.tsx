@@ -15,6 +15,7 @@ import { EmptyState } from '@/shared/components/States';
 import { useAction } from '@/shared/hooks/useAction';
 import { useFormat } from '@/shared/hooks/useFormat';
 import { useLocalized } from '@/shared/hooks/useLocalized';
+import { BATCHES } from '@/shared/lib/queries';
 import { toWholeNumber } from '@/shared/lib/sizes';
 import { predictStatus, recordInspection } from '../services/quality.service';
 import { DEFECT_TYPES, type DefectType } from '../types/quality.types';
@@ -35,7 +36,7 @@ function InspectionFields({
     const t = useTranslations('quality');
     const tStage = useTranslations('production.stages');
     const format = useFormat();
-    const record = useAction(recordInspection, t('recorded'));
+    const record = useAction(recordInspection, t('recorded'), [...BATCHES, 'inspections']);
 
     const [stage, setStage] = useState<Stage>(batch.stage);
     const [inspected, setInspected] = useState(batch.totalPairs);
@@ -76,7 +77,10 @@ function InspectionFields({
         <form onSubmit={handleSubmit} className="flex flex-col gap-4">
             <div className="grid gap-3 sm:grid-cols-2">
                 <Field label={t('fields.stage')}>
-                    <Select value={stage} onChange={(event) => setStage(event.target.value as Stage)}>
+                    <Select
+                        value={stage}
+                        onChange={(event) => setStage(event.target.value as Stage)}
+                    >
                         {STAGES.map((value) => (
                             <option key={value} value={value}>
                                 {tStage(value)}
@@ -108,7 +112,10 @@ function InspectionFields({
                 </legend>
                 <div className="divide-y divide-line rounded-md border border-line">
                     {DEFECT_TYPES.map((type) => (
-                        <div key={type} className="flex items-center justify-between gap-2 px-3 py-2">
+                        <div
+                            key={type}
+                            className="flex items-center justify-between gap-2 px-3 py-2"
+                        >
                             <span className="text-sm">{t(`defectTypes.${type}`)}</span>
                             <div dir="ltr" className="flex items-center gap-1.5">
                                 <Button
@@ -165,7 +172,9 @@ function InspectionFields({
 
             <p className="flex items-center justify-between gap-2 text-xs text-muted">
                 <span>{invalid ? t('invalidCounts') : t('expectedResult')}</span>
-                {!invalid && <Badge tone={QC_TONES[prediction]}>{t(`statuses.${prediction}`)}</Badge>}
+                {!invalid && (
+                    <Badge tone={QC_TONES[prediction]}>{t(`statuses.${prediction}`)}</Badge>
+                )}
             </p>
 
             <Button
@@ -209,7 +218,10 @@ export default function InspectionForm({
             ) : (
                 <div className="flex flex-col gap-4 p-5">
                     <Field label={t('fields.batch')}>
-                        <Select value={batch.id} onChange={(event) => setChosenId(event.target.value)}>
+                        <Select
+                            value={batch.id}
+                            onChange={(event) => setChosenId(event.target.value)}
+                        >
                             {batches.map((b) => (
                                 <option key={b.id} value={b.id}>
                                     {b.code} —{' '}

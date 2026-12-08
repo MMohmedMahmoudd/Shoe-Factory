@@ -16,6 +16,7 @@ import { useAction } from '@/shared/hooks/useAction';
 import { useFormat } from '@/shared/hooks/useFormat';
 import { useLocalized } from '@/shared/hooks/useLocalized';
 import { useUrlSearch } from '@/shared/hooks/useUrlSearch';
+import { MATERIAL_STOCK } from '@/shared/lib/queries';
 import { cn } from '@/shared/lib/utils';
 import { useMaterials, useSuppliers } from '../hooks/useMaterials';
 import { removeMaterial, stockStatus, type StockStatus } from '../services/material.service';
@@ -35,7 +36,7 @@ export default function MaterialsPage() {
     const canEdit = useCan('warehouse');
     const materials = useMaterials();
     const suppliers = useSuppliers();
-    const remove = useAction(removeMaterial, tc('deleted'));
+    const remove = useAction(removeMaterial, tc('deleted'), [...MATERIAL_STOCK, 'models']);
 
     const [search, setSearch] = useUrlSearch();
     const [category, setCategory] = useState<'all' | MaterialCategory>('all');
@@ -156,13 +157,19 @@ export default function MaterialsPage() {
                                                 </button>
                                             </Td>
                                             <Td>
-                                                <p className="font-semibold">{localized(material)}</p>
+                                                <p className="font-semibold">
+                                                    {localized(material)}
+                                                </p>
                                                 <p className="text-xs text-muted">
                                                     {material.variant}{' '}
-                                                    {!material.isActive && <Badge>{tc('inactive')}</Badge>}
+                                                    {!material.isActive && (
+                                                        <Badge>{tc('inactive')}</Badge>
+                                                    )}
                                                 </p>
                                             </Td>
-                                            <Td className="text-xs">{material.supplierName || '—'}</Td>
+                                            <Td className="text-xs">
+                                                {material.supplierName || '—'}
+                                            </Td>
                                             <Td className="text-end whitespace-nowrap tabular-nums">
                                                 {format.number(material.stockQty)} {unit}
                                             </Td>
@@ -170,7 +177,9 @@ export default function MaterialsPage() {
                                                 {format.number(material.reorderLevel)} {unit}
                                             </Td>
                                             <Td>
-                                                <Badge tone={TONES[status]}>{t(`stockStatus.${status}`)}</Badge>
+                                                <Badge tone={TONES[status]}>
+                                                    {t(`stockStatus.${status}`)}
+                                                </Badge>
                                             </Td>
                                             <Td className="text-end whitespace-nowrap tabular-nums">
                                                 {format.money(material.lastPrice)}
@@ -219,7 +228,9 @@ export default function MaterialsPage() {
                         </Table>
                         {visible.length === 0 && <EmptyState />}
                     </Card>
-                    {selected && <MovementLog material={selected} onClose={() => setSelectedId('')} />}
+                    {selected && (
+                        <MovementLog material={selected} onClose={() => setSelectedId('')} />
+                    )}
                 </div>
             </QueryGate>
 
@@ -249,7 +260,8 @@ export default function MaterialsPage() {
                 open={Boolean(deleting)}
                 onClose={() => setDeleting(null)}
                 onConfirm={() => {
-                    if (deleting) remove.mutate(deleting.id, { onSettled: () => setDeleting(null) });
+                    if (deleting)
+                        remove.mutate(deleting.id, { onSettled: () => setDeleting(null) });
                 }}
                 title={tc('delete')}
                 message={t('deleteConfirm', { name: deleting ? localized(deleting) : '' })}

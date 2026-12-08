@@ -37,12 +37,18 @@ export default function EmployeeFormModal({
     const save = useAction(
         (values: EmployeeInput) => saveEmployee(values, employee?.id),
         tc('saved'),
+        ['employees'],
     );
     const error = (name: keyof EmployeeInput) =>
         formState.errors[name] ? tc('invalidValue') : undefined;
 
     return (
-        <Modal open onClose={onClose} title={t(employee ? 'editEmployee' : 'newEmployee')} size="lg">
+        <Modal
+            open
+            onClose={onClose}
+            title={t(employee ? 'editEmployee' : 'newEmployee')}
+            size="lg"
+        >
             <form
                 noValidate
                 onSubmit={handleSubmit((values) => save.mutate(values, { onSuccess: onClose }))}

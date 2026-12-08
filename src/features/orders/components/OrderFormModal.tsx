@@ -37,7 +37,7 @@ export default function OrderFormModal({
     const tc = useTranslations('common');
     const format = useFormat();
     const localized = useLocalized();
-    const save = useAction(saveOrder, tc('saved'));
+    const save = useAction(saveOrder, tc('saved'), ['orders', 'payments', 'overview']);
 
     const [customerId, setCustomerId] = useState(order?.customer.id ?? '');
     const [deliveryDate, setDeliveryDate] = useState(

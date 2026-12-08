@@ -21,7 +21,7 @@ export default function PaymentModal({
 }) {
     const t = useTranslations('orders');
     const format = useFormat();
-    const record = useAction(recordPayment, t('paymentRecorded'));
+    const record = useAction(recordPayment, t('paymentRecorded'), ['payments']);
 
     const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
         event.preventDefault();

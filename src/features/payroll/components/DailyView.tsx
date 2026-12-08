@@ -37,7 +37,7 @@ function LogRow({
         note: log?.note ?? '',
     };
     const [draft, setDraft] = useState(initial);
-    const save = useAction(saveLog, t('daySaved'));
+    const save = useAction(saveLog, t('daySaved'), ['production-logs']);
 
     const pairs = toWholeNumber(draft.pairs);
     const deduction = Math.max(0, Number(draft.deduction) || 0);

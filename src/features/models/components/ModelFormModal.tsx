@@ -9,6 +9,7 @@ import { useAction } from '@/shared/hooks/useAction';
 import { modelSchema } from '../schemas/model.schema';
 import { saveModel } from '../services/model.service';
 import { MODEL_CATEGORIES, type ModelInput, type ShoeModel } from '../types/model.types';
+import { CATALOG } from '@/shared/lib/queries';
 
 const EMPTY: ModelInput = {
     sku: '',
@@ -37,7 +38,11 @@ export default function ModelFormModal({
         resolver: zodResolver(modelSchema),
         defaultValues: model ?? EMPTY,
     });
-    const save = useAction((values: ModelInput) => saveModel(values, model?.id), tc('saved'));
+    const save = useAction(
+        (values: ModelInput) => saveModel(values, model?.id),
+        tc('saved'),
+        CATALOG,
+    );
     const error = (name: keyof ModelInput) =>
         formState.errors[name] ? tc('invalidValue') : undefined;
 

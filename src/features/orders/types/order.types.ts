@@ -119,4 +119,5 @@ export type PaymentRow = {
     method: PaymentMethod;
     reference: string;
     paid_on: string;
+    created_at: string;
 };

@@ -52,6 +52,15 @@ Administrators and managers can do everything. Only administrators manage users.
 - Payments cannot exceed the order total including VAT.
 - A payroll run locks the days it pays, and each day keeps the piece rate it was recorded with.
 
+## Keeping Supabase egress low
+
+- Data is cached for 5 minutes and is not refetched on tab switches. A page left open does not
+  update by itself; reload it to see other people's changes.
+- A write refetches only what it changes. The groups are in `src/shared/lib/queries.ts`; add a
+  new screen there when it reads a table that others write.
+- The orders and production screens load every open record and only the most recent closed ones
+  (300 rows).
+
 ## Structure
 
 ```

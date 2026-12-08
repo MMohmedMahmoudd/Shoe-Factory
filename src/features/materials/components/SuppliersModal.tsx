@@ -35,6 +35,7 @@ function SupplierForm({ supplier, onDone }: { supplier: Supplier | null; onDone:
     const save = useAction(
         (values: SupplierInput) => saveSupplier(values, supplier?.id),
         tc('saved'),
+        ['suppliers', 'materials'],
     );
 
     return (
@@ -84,7 +85,7 @@ export default function SuppliersModal({
     const tc = useTranslations('common');
     // undefined: showing the list; null: adding a new supplier.
     const [editing, setEditing] = useState<Supplier | null>();
-    const remove = useAction(removeSupplier, tc('deleted'));
+    const remove = useAction(removeSupplier, tc('deleted'), ['suppliers', 'materials']);
 
     return (
         <Modal open onClose={onClose} title={t('suppliers')} size="lg">

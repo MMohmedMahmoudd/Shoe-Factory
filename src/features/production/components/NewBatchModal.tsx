@@ -12,6 +12,7 @@ import { QueryGate } from '@/shared/components/States';
 import { useAction } from '@/shared/hooks/useAction';
 import { useFormat } from '@/shared/hooks/useFormat';
 import { useLocalized } from '@/shared/hooks/useLocalized';
+import { BATCHES, MATERIAL_STOCK } from '@/shared/lib/queries';
 import { addDays, isoDate } from '@/shared/lib/date';
 import { fromSizeMap, totalPairs, type SizeMap } from '@/shared/lib/sizes';
 import { cn } from '@/shared/lib/utils';
@@ -56,8 +57,7 @@ function MaterialPreview({ model, pairs }: { model: ShoeModel; pairs: number }) 
                         >
                             {t('requiredOfAvailable', {
                                 required: format.number(required),
-                                available:
-                                    available === undefined ? '…' : format.number(available),
+                                available: available === undefined ? '…' : format.number(available),
                                 unit: tUnit(item.unit),
                             })}
                         </span>
@@ -74,7 +74,7 @@ export default function NewBatchModal({ onClose }: { onClose: () => void }) {
     const localized = useLocalized();
     const models = useModels();
     const lines = useLines();
-    const create = useAction(createBatch, t('created'));
+    const create = useAction(createBatch, t('created'), [...BATCHES, ...MATERIAL_STOCK]);
 
     const [modelId, setModelId] = useState('');
     const [colorwayId, setColorwayId] = useState('');
@@ -113,7 +113,13 @@ export default function NewBatchModal({ onClose }: { onClose: () => void }) {
     };
 
     return (
-        <Modal open onClose={onClose} title={t('newBatch')} description={t('newBatchHint')} size="lg">
+        <Modal
+            open
+            onClose={onClose}
+            title={t('newBatch')}
+            description={t('newBatchHint')}
+            size="lg"
+        >
             <QueryGate queries={[models, lines]}>
                 <form onSubmit={handleSubmit} className="flex flex-col gap-4">
                     {!model && <p className="text-sm text-warning-fg">{t('form.noModels')}</p>}

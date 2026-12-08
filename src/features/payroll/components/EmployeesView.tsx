@@ -29,6 +29,7 @@ export default function EmployeesView({
         (employee: Employee) =>
             saveEmployee({ ...employee, isActive: !employee.isActive }, employee.id),
         tc('saved'),
+        ['employees'],
     );
     const visible = employees.filter(matchesFilters);
 
@@ -91,7 +92,9 @@ export default function EmployeesView({
                                     <Button
                                         variant="ghost"
                                         size="sm"
-                                        aria-label={t(employee.isActive ? 'deactivate' : 'activate')}
+                                        aria-label={t(
+                                            employee.isActive ? 'deactivate' : 'activate',
+                                        )}
                                         title={t(employee.isActive ? 'deactivate' : 'activate')}
                                         disabled={toggle.isPending}
                                         onClick={() => toggle.mutate(employee)}

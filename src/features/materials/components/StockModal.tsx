@@ -8,6 +8,7 @@ import { useAction } from '@/shared/hooks/useAction';
 import { useLocalized } from '@/shared/hooks/useLocalized';
 import { adjustStock, receiveStock } from '../services/material.service';
 import type { Material } from '../types/material.types';
+import { MATERIAL_STOCK } from '@/shared/lib/queries';
 
 export type StockMode = 'receive' | 'adjust';
 
@@ -30,8 +31,8 @@ export default function StockModal({
     const [type, setType] = useState<'issue' | 'return' | 'adjustment'>('issue');
     const [price, setPrice] = useState(String(find(materialId)?.lastPrice ?? ''));
 
-    const receive = useAction(receiveStock, t('received'));
-    const adjust = useAction(adjustStock, t('adjusted'));
+    const receive = useAction(receiveStock, t('received'), [...MATERIAL_STOCK, 'models']);
+    const adjust = useAction(adjustStock, t('adjusted'), MATERIAL_STOCK);
 
     const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
         event.preventDefault();
@@ -53,7 +54,11 @@ export default function StockModal({
     const selected = find(materialId);
 
     return (
-        <Modal open onClose={onClose} title={t(mode === 'receive' ? 'receiveStock' : 'adjustStock')}>
+        <Modal
+            open
+            onClose={onClose}
+            title={t(mode === 'receive' ? 'receiveStock' : 'adjustStock')}
+        >
             <form onSubmit={handleSubmit} className="grid gap-4 sm:grid-cols-2">
                 <Field label={t('fields.material')} className="sm:col-span-2">
                     <Select
@@ -84,7 +89,9 @@ export default function StockModal({
                 )}
                 <Field
                     label={`${t('fields.quantity')}${selected ? ` (${t(`units.${selected.unit}`)})` : ''}`}
-                    hint={mode === 'adjust' && type === 'adjustment' ? t('adjustmentHint') : undefined}
+                    hint={
+                        mode === 'adjust' && type === 'adjustment' ? t('adjustmentHint') : undefined
+                    }
                 >
                     <Input
                         name="quantity"

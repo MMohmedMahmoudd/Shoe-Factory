@@ -16,6 +16,7 @@ import { useAction } from '@/shared/hooks/useAction';
 import { useFormat } from '@/shared/hooks/useFormat';
 import { useLocalized } from '@/shared/hooks/useLocalized';
 import { useUrlSearch } from '@/shared/hooks/useUrlSearch';
+import { CATALOG } from '@/shared/lib/queries';
 import { cn } from '@/shared/lib/utils';
 import { useModels } from '../hooks/useModels';
 import { removeModel } from '../services/model.service';
@@ -31,7 +32,7 @@ export default function ModelsPage() {
     const localized = useLocalized();
     const canEdit = useCan('production');
     const models = useModels();
-    const remove = useAction(removeModel, tc('deleted'));
+    const remove = useAction(removeModel, tc('deleted'), CATALOG);
 
     const [search, setSearch] = useUrlSearch();
     const [category, setCategory] = useState<'all' | ModelCategory>('all');
@@ -239,7 +240,8 @@ export default function ModelsPage() {
                 open={Boolean(deleting)}
                 onClose={() => setDeleting(null)}
                 onConfirm={() => {
-                    if (deleting) remove.mutate(deleting.id, { onSettled: () => setDeleting(null) });
+                    if (deleting)
+                        remove.mutate(deleting.id, { onSettled: () => setDeleting(null) });
                 }}
                 title={tc('delete')}
                 message={t('deleteConfirm', { name: deleting ? localized(deleting) : '' })}

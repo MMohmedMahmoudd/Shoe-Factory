@@ -37,6 +37,7 @@ function CustomerForm({ customer, onDone }: { customer: Customer | null; onDone:
     const save = useAction(
         (values: CustomerInput) => saveCustomer(values, customer?.id),
         tc('saved'),
+        ['customers', 'orders', 'overview'],
     );
 
     return (
@@ -101,7 +102,7 @@ export default function CustomersModal({
     const tc = useTranslations('common');
     // undefined: showing the list; null: adding a new customer.
     const [editing, setEditing] = useState<Customer | null>();
-    const remove = useAction(removeCustomer, tc('deleted'));
+    const remove = useAction(removeCustomer, tc('deleted'), ['customers', 'orders', 'overview']);
 
     return (
         <Modal open onClose={onClose} title={t('customers')} size="lg">

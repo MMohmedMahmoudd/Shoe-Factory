@@ -12,16 +12,19 @@ import {
     MATERIAL_CATEGORIES,
     MATERIAL_UNITS,
     type Material,
+    type MaterialCategory,
+    type MaterialUnit,
     type Supplier,
 } from '../types/material.types';
+import { MATERIAL_STOCK } from '@/shared/lib/queries';
 
 const EMPTY = {
     code: '',
     nameEn: '',
     nameAr: '',
     variant: '',
-    category: MATERIAL_CATEGORIES[0],
-    unit: MATERIAL_UNITS[0],
+    category: MATERIAL_CATEGORIES[0] as MaterialCategory,
+    unit: MATERIAL_UNITS[0] as MaterialUnit,
     supplierId: '',
     reorderLevel: 0,
     lastPrice: 0,
@@ -47,12 +50,18 @@ export default function MaterialFormModal({
     const save = useAction(
         (values: Parameters<typeof saveMaterial>[0]) => saveMaterial(values, material?.id),
         tc('saved'),
+        [...MATERIAL_STOCK, 'models'],
     );
     const error = (name: keyof typeof EMPTY) =>
         formState.errors[name] ? tc('invalidValue') : undefined;
 
     return (
-        <Modal open onClose={onClose} title={t(material ? 'editMaterial' : 'newMaterial')} size="lg">
+        <Modal
+            open
+            onClose={onClose}
+            title={t(material ? 'editMaterial' : 'newMaterial')}
+            size="lg"
+        >
             <form
                 noValidate
                 onSubmit={handleSubmit((values) => save.mutate(values, { onSuccess: onClose }))}

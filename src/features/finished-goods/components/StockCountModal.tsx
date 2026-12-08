@@ -27,7 +27,7 @@ export default function StockCountModal({
     const find = (id: string) => items.find((item) => item.colorway.id === id);
     const [colorwayId, setColorwayId] = useState(initialId || items[0]?.colorway.id || '');
     const [counted, setCounted] = useState<SizeMap>(find(colorwayId)?.sizes ?? {});
-    const save = useAction(saveStockCount, t('countSaved'));
+    const save = useAction(saveStockCount, t('countSaved'), ['finished-stock']);
     const previous = find(colorwayId)?.sizes ?? {};
 
     const handleSubmit = (event: React.FormEvent) => {
@@ -54,11 +54,7 @@ export default function StockCountModal({
                         ))}
                     </Select>
                 </Field>
-                <SizeInputs
-                    value={counted}
-                    onChange={setCounted}
-                    sizes={sizesWith(previous)}
-                />
+                <SizeInputs value={counted} onChange={setCounted} sizes={sizesWith(previous)} />
                 <p className="text-xs text-muted">
                     {t('countTotal', {
                         before: tc('pairs', { count: totalPairs(previous) }),

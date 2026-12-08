@@ -16,6 +16,7 @@ import { QueryGate } from '@/shared/components/States';
 import { useLocalized } from '@/shared/hooks/useLocalized';
 import { addDays, isoDate } from '@/shared/lib/date';
 import { toErrorKey } from '@/shared/lib/errors';
+import { BATCHES, MATERIAL_STOCK, type QueryName } from '@/shared/lib/queries';
 import { fromSizeMap, totalPairs } from '@/shared/lib/sizes';
 import { launchBatches } from '../services/sizeMatrix.service';
 import type { LaunchItem, LaunchOptions, LaunchResult, Plan } from '../types/sizeMatrix.types';
@@ -62,7 +63,10 @@ export default function LaunchModal({
                 ...next,
             ]);
             onLaunched(next.filter((r) => r.error === null).map((r) => r.colorwayId));
-            await queryClient.invalidateQueries();
+            const affected: QueryName[] = [...BATCHES, ...MATERIAL_STOCK, 'sizePlan'];
+            await Promise.all(
+                affected.map((name) => queryClient.invalidateQueries({ queryKey: [name] })),
+            );
             if (next.every((result) => result.error === null)) {
                 toast.success(t('launched'));
                 router.push('/production');
@@ -107,12 +111,17 @@ export default function LaunchModal({
                                                 />
                                             )}
                                             {failure && (
-                                                <XCircle className="size-4 text-danger" aria-hidden />
+                                                <XCircle
+                                                    className="size-4 text-danger"
+                                                    aria-hidden
+                                                />
                                             )}
                                             {localized(colorway)}
                                         </span>
                                         <span className="text-muted">
-                                            {tc('pairs', { count: totalPairs(snapshot.plan[colorway.id]) })}
+                                            {tc('pairs', {
+                                                count: totalPairs(snapshot.plan[colorway.id]),
+                                            })}
                                         </span>
                                     </div>
                                     {failure && (

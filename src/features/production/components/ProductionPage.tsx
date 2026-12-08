@@ -26,6 +26,7 @@ import BatchDetailModal from './BatchDetailModal';
 import BatchTable from './BatchTable';
 import CompleteBatchModal from './CompleteBatchModal';
 import KanbanBoard from './KanbanBoard';
+import { BATCHES, MATERIAL_STOCK } from '@/shared/lib/queries';
 
 export default function ProductionPage() {
     const t = useTranslations('production');
@@ -34,7 +35,7 @@ export default function ProductionPage() {
     const localized = useLocalized();
     const batches = useBatches();
     const settings = useSettings();
-    const cancel = useAction(cancelBatch, t('cancelled'));
+    const cancel = useAction(cancelBatch, t('cancelled'), [...BATCHES, ...MATERIAL_STOCK]);
 
     const [view, setView] = useState<'kanban' | 'table'>('kanban');
     const [search, setSearch] = useUrlSearch();
@@ -69,7 +70,10 @@ export default function ProductionPage() {
     const lines = [...new Map(all.map((b) => [b.lineId, b.lineName]))];
     const models = [
         ...new Map(
-            all.map((b) => [b.modelId, { sku: b.sku, nameEn: b.modelNameEn, nameAr: b.modelNameAr }]),
+            all.map((b) => [
+                b.modelId,
+                { sku: b.sku, nameEn: b.modelNameEn, nameAr: b.modelNameAr },
+            ]),
         ),
     ];
     const detail = all.find((batch) => batch.id === detailId);

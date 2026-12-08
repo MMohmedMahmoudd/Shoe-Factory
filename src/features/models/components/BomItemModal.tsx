@@ -34,6 +34,7 @@ export default function BomItemModal({
     const add = useAction(
         (values: Omit<BomItemInput, 'modelId'>) => addBomItem({ ...values, modelId: model.id }),
         tc('saved'),
+        ['models'],
     );
     const materialId = useWatch({ control, name: 'materialId' });
     const material = materials.find((item) => item.id === materialId);
@@ -49,7 +50,9 @@ export default function BomItemModal({
                         label={t('fields.material')}
                         className="sm:col-span-2"
                         error={formState.errors.materialId && tc('required')}
-                        hint={material && t('priceHint', { price: format.money(material.lastPrice) })}
+                        hint={
+                            material && t('priceHint', { price: format.money(material.lastPrice) })
+                        }
                     >
                         <Select {...register('materialId')}>
                             <option value="">{t('chooseMaterial')}</option>
@@ -73,10 +76,19 @@ export default function BomItemModal({
                         label={`${t('fields.qtyPerPair')}${material ? ` (${tUnit(material.unit)})` : ''}`}
                         error={formState.errors.qtyPerPair && tc('invalidValue')}
                     >
-                        <Input type="number" step="0.0001" min={0.0001} {...register('qtyPerPair')} />
+                        <Input
+                            type="number"
+                            step="0.0001"
+                            min={0.0001}
+                            {...register('qtyPerPair')}
+                        />
                     </Field>
                 </div>
-                <ModalActions onCancel={onClose} submitLabel={tc('add')} isLoading={add.isPending} />
+                <ModalActions
+                    onCancel={onClose}
+                    submitLabel={tc('add')}
+                    isLoading={add.isPending}
+                />
             </form>
         </Modal>
     );

@@ -9,6 +9,7 @@ import { useAction } from '@/shared/hooks/useAction';
 import { colorwaySchema } from '../schemas/model.schema';
 import { saveColorway } from '../services/model.service';
 import type { Colorway, ColorwayInput } from '../types/model.types';
+import { CATALOG } from '@/shared/lib/queries';
 
 type Values = Omit<ColorwayInput, 'modelId'>;
 
@@ -39,9 +40,9 @@ export default function ColorwayFormModal({
     const save = useAction(
         (values: Values) => saveColorway({ ...values, modelId }, colorway?.id),
         tc('saved'),
+        CATALOG,
     );
-    const error = (name: keyof Values) =>
-        formState.errors[name] ? tc('invalidValue') : undefined;
+    const error = (name: keyof Values) => (formState.errors[name] ? tc('invalidValue') : undefined);
 
     return (
         <Modal open onClose={onClose} title={t(colorway ? 'editColorway' : 'newColorway')}>
@@ -67,7 +68,12 @@ export default function ColorwayFormModal({
                         error={formState.errors.ean13 && t('invalidEan')}
                         className="sm:col-span-2"
                     >
-                        <Input {...register('ean13')} inputMode="numeric" maxLength={13} dir="ltr" />
+                        <Input
+                            {...register('ean13')}
+                            inputMode="numeric"
+                            maxLength={13}
+                            dir="ltr"
+                        />
                     </Field>
                     <label className="flex items-center gap-2 text-sm">
                         <input type="checkbox" {...register('isActive')} />

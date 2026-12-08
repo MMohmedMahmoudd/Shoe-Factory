@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useQuery } from '@tanstack/react-query';
 import { useLocale, useTranslations } from 'next-intl';
@@ -12,10 +12,16 @@ export default function GlobalSearch() {
     const locale = useLocale();
     const [query, setQuery] = useState('');
     const [open, setOpen] = useState(false);
+    // One search when typing pauses, not one per letter.
+    const [term, setTerm] = useState('');
+    useEffect(() => {
+        const timer = setTimeout(() => setTerm(query.trim()), 350);
+        return () => clearTimeout(timer);
+    }, [query]);
     const results = useQuery({
-        queryKey: ['search', query, locale],
-        queryFn: () => search(query, locale),
-        enabled: query.trim().length >= 2,
+        queryKey: ['search', term, locale],
+        queryFn: () => search(term, locale),
+        enabled: term.length >= 2,
     });
 
     return (

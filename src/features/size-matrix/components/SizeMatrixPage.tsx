@@ -68,7 +68,7 @@ export default function SizeMatrixPage() {
         return () => window.removeEventListener('beforeunload', warn);
     }, [hasUnsaved]);
 
-    const save = useAction(savePlan, t('planSaved'));
+    const save = useAction(savePlan, t('planSaved'), ['sizePlan']);
     const handleSave = () => {
         const changes: Plan = Object.fromEntries(dirtyIds.map((id) => [id, draft[id]]));
         save.mutate(changes, {
@@ -193,7 +193,10 @@ export default function SizeMatrixPage() {
                                         <THead>
                                             <Th>{t('fields.colorway')}</Th>
                                             {EU_SIZES.map((size) => (
-                                                <Th key={size} className="px-1 text-center font-mono">
+                                                <Th
+                                                    key={size}
+                                                    className="px-1 text-center font-mono"
+                                                >
                                                     {size}
                                                 </Th>
                                             ))}

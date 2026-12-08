@@ -7,6 +7,7 @@ import Button, { buttonClass } from '@/shared/components/Button';
 import { useAction } from '@/shared/hooks/useAction';
 import { advanceBatch } from '../services/production.service';
 import type { Batch } from '../types/production.types';
+import { BATCHES } from '@/shared/lib/queries';
 
 export type BatchHandlers = {
     onDetails: (batch: Batch) => void;
@@ -22,7 +23,7 @@ export default function BatchActions({
     const canProduce = useCan('production');
     const canComplete = useCan('production', 'warehouse');
     const canInspect = useCan('quality');
-    const advance = useAction(advanceBatch, t('advanced'));
+    const advance = useAction(advanceBatch, t('advanced'), BATCHES);
     const isActive = batch.status === 'active';
     const isFinal = batch.stage === 'finishing';
 

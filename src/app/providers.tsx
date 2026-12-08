@@ -22,7 +22,19 @@ function ThemedToaster({ rtl }: { rtl: boolean }) {
 export default function Providers({ children }: { children: React.ReactNode }) {
     const locale = useLocale();
     const [queryClient] = useState(
-        () => new QueryClient({ defaultOptions: { queries: { staleTime: 30_000, retry: 1 } } }),
+        () =>
+            new QueryClient({
+                defaultOptions: {
+                    queries: {
+                        // Cached data is reused to keep Supabase egress low: writes refetch what
+                        // they change (see useAction), and tab switches download nothing.
+                        staleTime: 5 * 60_000,
+                        gcTime: 60 * 60_000,
+                        refetchOnWindowFocus: false,
+                        retry: 1,
+                    },
+                },
+            }),
     );
 
     // Switching language refreshes the messages without a page load; keep <html> in step.
@@ -32,7 +44,12 @@ export default function Providers({ children }: { children: React.ReactNode }) {
     }, [locale]);
 
     return (
-        <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
+        <ThemeProvider
+            attribute="class"
+            defaultTheme="system"
+            enableSystem
+            disableTransitionOnChange
+        >
             <QueryClientProvider client={queryClient}>
                 {children}
                 <ThemedToaster rtl={locale === 'ar'} />

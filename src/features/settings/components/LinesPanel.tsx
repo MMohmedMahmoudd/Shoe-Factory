@@ -29,6 +29,7 @@ function LineFormModal({ line, onClose }: { line: ProductionLine | null; onClose
     const save = useAction(
         (values: Omit<ProductionLine, 'id'>) => saveLine(values, line?.id),
         tc('saved'),
+        ['lines', 'batches', 'overview'],
     );
 
     return (
@@ -64,7 +65,7 @@ export default function LinesPanel() {
     const tc = useTranslations('common');
     const canEdit = useCan('production');
     const lines = useLines();
-    const remove = useAction(removeLine, tc('deleted'));
+    const remove = useAction(removeLine, tc('deleted'), ['lines', 'batches', 'overview']);
     const [form, setForm] = useState<ProductionLine | null>(); // undefined: closed, null: new
     const [deleting, setDeleting] = useState<ProductionLine | null>(null);
 
@@ -129,14 +130,13 @@ export default function LinesPanel() {
                     </Table>
                 )}
             </QueryGate>
-            {form !== undefined && (
-                <LineFormModal line={form} onClose={() => setForm(undefined)} />
-            )}
+            {form !== undefined && <LineFormModal line={form} onClose={() => setForm(undefined)} />}
             <ConfirmModal
                 open={Boolean(deleting)}
                 onClose={() => setDeleting(null)}
                 onConfirm={() => {
-                    if (deleting) remove.mutate(deleting.id, { onSettled: () => setDeleting(null) });
+                    if (deleting)
+                        remove.mutate(deleting.id, { onSettled: () => setDeleting(null) });
                 }}
                 title={tc('delete')}
                 message={t('deleteConfirm', { name: deleting?.name ?? '' })}
