@@ -32,7 +32,7 @@ export function isValidEan13(value: string): boolean {
 export const colorwaySchema = z.object({
     nameEn: required,
     nameAr: required,
-    swatchHex: z.string().regex(/^#[0-9A-Fa-f]{6}$/),
+    colors: z.array(z.string()).min(1),
     rackLocation: text,
     ean13: text.refine((value) => value === '' || isValidEan13(value)),
     isActive: z.boolean(),

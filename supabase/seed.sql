@@ -59,15 +59,16 @@ select sm.id, m.id, b.component::public.bom_component, b.qty
   join public.shoe_models sm on sm.sku = b.sku
   join public.materials m on m.code = b.code;
 
-insert into public.colorways (model_id, name_en, name_ar, swatch_hex, rack_location, ean13)
-select sm.id, c.name_en, c.name_ar, c.hex, c.rack, c.ean
+insert into public.colorways
+    (model_id, name_en, name_ar, swatch_hex, rack_location, ean13, colors)
+select sm.id, c.name_en, c.name_ar, c.hex, c.rack, c.ean, array[c.color]
   from (values
-    ('SF-RUN-204', 'Triple White', 'أبيض كامل', '#ffffff', 'A-04', '6221425002040'),
-    ('SF-RUN-204', 'Core Black', 'أسود', '#0f172a', 'A-05', '6221425002057'),
-    ('SF-BOT-112', 'Chestnut Tan', 'بني كستنائي', '#8b5a2b', 'B-11', '6221425001128'),
-    ('SF-CAS-309', 'Navy / Gum', 'كحلي / صمغي', '#1e3a8a', 'C-02', '6221425003092'),
-    ('SF-TRL-401', 'Olive / Gum', 'زيتي / صمغي', '#556b2f', 'D-08', '6221425004013')
-  ) as c (sku, name_en, name_ar, hex, rack, ean)
+    ('SF-RUN-204', 'Triple White', 'أبيض كامل', '#ffffff', 'A-04', '6221425002040', 'White'),
+    ('SF-RUN-204', 'Core Black', 'أسود', '#0f172a', 'A-05', '6221425002057', 'Black'),
+    ('SF-BOT-112', 'Chestnut Tan', 'بني كستنائي', '#8b5a2b', 'B-11', '6221425001128', 'Brown'),
+    ('SF-CAS-309', 'Navy / Gum', 'كحلي / صمغي', '#1e3a8a', 'C-02', '6221425003092', 'Navy'),
+    ('SF-TRL-401', 'Olive / Gum', 'زيتي / صمغي', '#556b2f', 'D-08', '6221425004013', 'Olive')
+  ) as c (sku, name_en, name_ar, hex, rack, ean, color)
   join public.shoe_models sm on sm.sku = c.sku;
 
 insert into public.finished_stock (colorway_id, size, pairs)

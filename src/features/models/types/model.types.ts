@@ -19,6 +19,8 @@ export type Colorway = {
     modelId: string;
     nameEn: string;
     nameAr: string;
+    /** Business color names, see shared/constants/colors. */
+    colors: string[];
     swatchHex: string;
     rackLocation: string;
     ean13: string;
@@ -65,7 +67,7 @@ export type ModelInput = Pick<
     | 'isActive'
 >;
 
-export type ColorwayInput = Omit<Colorway, 'id'>;
+export type ColorwayInput = Omit<Colorway, 'id' | 'swatchHex'>;
 
 export type BomItemInput = {
     modelId: string;
@@ -79,6 +81,7 @@ export type ColorwayRow = {
     model_id: string;
     name_en: string;
     name_ar: string;
+    colors: string[];
     swatch_hex: string;
     rack_location: string;
     ean13: string | null;

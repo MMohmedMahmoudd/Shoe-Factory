@@ -6,6 +6,7 @@ import { useTranslations } from 'next-intl';
 import Badge from '@/shared/components/Badge';
 import Button from '@/shared/components/Button';
 import { Card, CardHeader } from '@/shared/components/Card';
+import ColorSwatch from '@/shared/components/ColorSwatch';
 import { ConfirmModal } from '@/shared/components/Modal';
 import { EmptyState } from '@/shared/components/States';
 import { useAction } from '@/shared/hooks/useAction';
@@ -38,11 +39,19 @@ export default function ColorwaysCard({ model, canEdit }: { model: ShoeModel; ca
             <ul className="divide-y divide-line">
                 {model.colorways.map((colorway) => (
                     <li key={colorway.id} className="flex items-center gap-3 px-5 py-3">
-                        <span
-                            className="size-5 shrink-0 rounded-full border border-subtle"
-                            style={{ backgroundColor: colorway.swatchHex }}
-                            aria-hidden
-                        />
+                        {colorway.colors.length ? (
+                            <span className="flex shrink-0 -space-x-1.5" dir="ltr">
+                                {colorway.colors.map((name) => (
+                                    <ColorSwatch key={name} name={name} className="size-5" />
+                                ))}
+                            </span>
+                        ) : (
+                            <span
+                                className="size-5 shrink-0 rounded-full border border-subtle"
+                                style={{ backgroundColor: colorway.swatchHex }}
+                                aria-hidden
+                            />
+                        )}
                         <div className="min-w-0 flex-1">
                             <p className="text-sm font-semibold">
                                 {localized(colorway)}{' '}

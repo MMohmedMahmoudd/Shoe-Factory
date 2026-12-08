@@ -35,9 +35,9 @@
         "qtyPerPair": "الكمية للزوج",
         "unitPrice": "سعر الوحدة",
         "costPerPair": "التكلفة للزوج",
-        "swatch": "درجة اللون",
         "rackLocation": "مكان الرف",
-        "ean13": "باركود EAN-13"
+        "ean13": "باركود EAN-13",
+        "colors": "الألوان"
     },
     "categories": {
         "sneaker": "رياضي",
@@ -56,5 +56,6 @@
         "adhesive": "اللاصق",
         "hardware": "المعدنيات",
         "packaging": "التغليف"
-    }
+    },
+    "chooseColor": "اختر لونًا واحدًا على الأقل"
 }

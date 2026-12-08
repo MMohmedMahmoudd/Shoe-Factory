@@ -13,7 +13,8 @@ All money is in Egyptian pounds.
    1. `supabase/migrations/20261208000001_schema.sql`
    2. `supabase/migrations/20261208000002_functions.sql`
    3. `supabase/migrations/20261208000003_security.sql`
-   4. `supabase/seed.sql` — optional demo data, only on an empty database
+   4. `supabase/migrations/20261209000001_colorway_colors.sql`
+   5. `supabase/seed.sql` — optional demo data, only on an empty database
 3. Copy `.env.example` to `.env.local` and fill in the project URL and anon (publishable) key
    from **Project Settings → API**. Never use the `service_role` key.
 4. Start the app:

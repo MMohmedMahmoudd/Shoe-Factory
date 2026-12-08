@@ -35,9 +35,9 @@
         "qtyPerPair": "Qty / pair",
         "unitPrice": "Unit price",
         "costPerPair": "Cost / pair",
-        "swatch": "Swatch colour",
         "rackLocation": "Rack location",
-        "ean13": "EAN-13"
+        "ean13": "EAN-13",
+        "colors": "Colors"
     },
     "categories": {
         "sneaker": "Sneaker",
@@ -56,5 +56,6 @@
         "adhesive": "Adhesive",
         "hardware": "Hardware",
         "packaging": "Packaging"
-    }
+    },
+    "chooseColor": "Choose at least one color"
 }

@@ -1,3 +1,4 @@
+import { mainSwatch } from '@/shared/constants/colors';
 import * as api from './model.api';
 import type {
     BomItem,
@@ -38,6 +39,7 @@ export function mapModel(row: ModelRow): ShoeModel {
                 modelId: colorway.model_id,
                 nameEn: colorway.name_en,
                 nameAr: colorway.name_ar,
+                colors: colorway.colors,
                 swatchHex: colorway.swatch_hex,
                 rackLocation: colorway.rack_location,
                 ean13: colorway.ean13 ?? '',
@@ -96,7 +98,8 @@ export async function saveColorway(input: ColorwayInput, id?: string): Promise<v
             model_id: input.modelId,
             name_en: input.nameEn,
             name_ar: input.nameAr,
-            swatch_hex: input.swatchHex,
+            colors: input.colors,
+            swatch_hex: mainSwatch(input.colors),
             rack_location: input.rackLocation,
             ean13: input.ean13 || null,
             is_active: input.isActive,
