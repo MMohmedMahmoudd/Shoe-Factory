@@ -65,6 +65,18 @@ Administrators and managers can do everything. Only administrators manage users.
 - The orders and production screens load every open record and only the most recent closed ones
   (300 rows).
 
+## Deploying to Cloudflare Workers
+
+In the Worker's **Settings → Build**:
+
+- Build command: `npx opennextjs-cloudflare build`
+- Deploy command: `npx wrangler deploy`
+- Build variables: `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` (they are
+  compiled into the app, so runtime variables are not enough)
+
+The Worker name in `wrangler.jsonc` must match the one in the dashboard. In Supabase, set
+**Authentication → URL Configuration → Site URL** to the deployed address.
+
 ## Structure
 
 ```

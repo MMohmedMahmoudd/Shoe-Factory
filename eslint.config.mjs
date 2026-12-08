@@ -7,7 +7,7 @@ import eslintConfigPrettier from 'eslint-config-prettier';
 export default defineConfig([
     ...nextVitals,
     ...nextTs,
-    globalIgnores(['.next/**', 'next-env.d.ts', 'node_modules/**', 'design/**']),
+    globalIgnores(['.next/**', 'next-env.d.ts', 'node_modules/**', 'design/**', '.open-next/**', '.wrangler/**']),
     {
         plugins: { 'unused-imports': unusedImports },
         rules: {
