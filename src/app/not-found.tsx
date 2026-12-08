@@ -1,8 +1,10 @@
-import Link from 'next/link';
-import { getTranslations } from 'next-intl/server';
+'use client';
 
-export default async function NotFound() {
-    const t = await getTranslations('dashboard');
+import Link from 'next/link';
+import { useTranslations } from 'next-intl';
+
+export default function NotFound() {
+    const t = useTranslations('dashboard');
 
     return (
         <main className="grid min-h-screen place-items-center p-6 text-center">

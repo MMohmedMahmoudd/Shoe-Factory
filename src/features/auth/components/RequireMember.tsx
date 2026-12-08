@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect } from 'react';
 import { useTranslations } from 'next-intl';
 import Button from '@/shared/components/Button';
 import { ErrorState, LoadingState } from '@/shared/components/States';
@@ -13,8 +13,14 @@ function Gate({ children }: { children: React.ReactNode }) {
     const t = useTranslations('auth.pending');
     const session = useSession();
     const signOut = useSignOut();
+    const signedOut = session.data === null;
 
-    if (session.isPending) return <LoadingState />;
+    // The database refuses signed-out requests; this only sends the visitor to sign in.
+    useEffect(() => {
+        if (signedOut) window.location.replace('/login');
+    }, [signedOut]);
+
+    if (session.isPending || signedOut) return <LoadingState />;
     if (session.isError) return <ErrorState onRetry={() => session.refetch()} />;
 
     if (!session.data?.isActive) {

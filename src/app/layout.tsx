@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { IBM_Plex_Sans_Arabic, Plus_Jakarta_Sans, Red_Hat_Mono } from 'next/font/google';
-import { NextIntlClientProvider } from 'next-intl';
-import { getLocale, getTranslations } from 'next-intl/server';
+import { ThemeProvider } from 'next-themes';
+import LocaleProvider from '@/i18n/LocaleProvider';
 import './globals.css';
 import Providers from './providers';
 
@@ -13,30 +13,30 @@ const arabic = IBM_Plex_Sans_Arabic({
 });
 const code = Red_Hat_Mono({ subsets: ['latin'], variable: '--font-code' });
 
-export async function generateMetadata(): Promise<Metadata> {
-    const t = await getTranslations('common');
+export const metadata: Metadata = {
+    title: 'Abdelrahman Factory',
+    description: 'Footwear manufacturing: production, materials, quality, orders and payroll.',
+};
 
-    return {
-        title: t('appName'),
-        description: 'Footwear manufacturing: production, materials, quality, orders and payroll.',
-    };
-}
-
-export default async function RootLayout({ children }: { children: React.ReactNode }) {
-    const locale = await getLocale();
-
+export default function RootLayout({ children }: { children: React.ReactNode }) {
     return (
         <html
-            lang={locale}
-            dir={locale === 'ar' ? 'rtl' : 'ltr'}
+            lang="en"
             className={`${latin.variable} ${arabic.variable} ${code.variable}`}
-            // next-themes sets the theme class before React hydrates.
+            // The theme class, language and direction are set in the browser.
             suppressHydrationWarning
         >
             <body className="min-h-screen font-sans antialiased">
-                <NextIntlClientProvider>
-                    <Providers>{children}</Providers>
-                </NextIntlClientProvider>
+                <ThemeProvider
+                    attribute="class"
+                    defaultTheme="system"
+                    enableSystem
+                    disableTransitionOnChange
+                >
+                    <LocaleProvider>
+                        <Providers>{children}</Providers>
+                    </LocaleProvider>
+                </ThemeProvider>
             </body>
         </html>
     );

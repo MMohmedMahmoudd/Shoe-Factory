@@ -1,10 +1,11 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import Button from '@/shared/components/Button';
 import Field, { Input } from '@/shared/components/Field';
 import { isSupabaseConfigured } from '@/shared/lib/supabase/env';
+import { useSession } from '../hooks/useSession';
 import AuthLayout from '../layouts/AuthLayout';
 import { signInRequest, signUpRequest } from '../services/auth.api';
 import SetupNotice from './SetupNotice';
@@ -15,6 +16,11 @@ export default function LoginPage() {
     const [error, setError] = useState('');
     const [notice, setNotice] = useState('');
     const [isSubmitting, setSubmitting] = useState(false);
+    const signedIn = Boolean(useSession().data);
+
+    useEffect(() => {
+        if (signedIn) window.location.replace('/');
+    }, [signedIn]);
 
     if (!isSupabaseConfigured) return <SetupNotice />;
 

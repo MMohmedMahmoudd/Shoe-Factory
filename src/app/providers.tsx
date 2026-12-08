@@ -2,8 +2,8 @@
 
 import React, { useEffect, useState } from 'react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { useLocale } from 'next-intl';
-import { ThemeProvider, useTheme } from 'next-themes';
+import { useLocale, useTranslations } from 'next-intl';
+import { useTheme } from 'next-themes';
 import { Toaster } from 'sonner';
 
 function ThemedToaster({ rtl }: { rtl: boolean }) {
@@ -21,6 +21,7 @@ function ThemedToaster({ rtl }: { rtl: boolean }) {
 
 export default function Providers({ children }: { children: React.ReactNode }) {
     const locale = useLocale();
+    const appName = useTranslations('common')('appName');
     const [queryClient] = useState(
         () =>
             new QueryClient({
@@ -37,23 +38,17 @@ export default function Providers({ children }: { children: React.ReactNode }) {
             }),
     );
 
-    // Switching language refreshes the messages without a page load; keep <html> in step.
+    // Switching language swaps the messages without a page load; keep the document in step.
     useEffect(() => {
         document.documentElement.lang = locale;
         document.documentElement.dir = locale === 'ar' ? 'rtl' : 'ltr';
-    }, [locale]);
+        document.title = appName;
+    }, [locale, appName]);
 
     return (
-        <ThemeProvider
-            attribute="class"
-            defaultTheme="system"
-            enableSystem
-            disableTransitionOnChange
-        >
-            <QueryClientProvider client={queryClient}>
-                {children}
-                <ThemedToaster rtl={locale === 'ar'} />
-            </QueryClientProvider>
-        </ThemeProvider>
+        <QueryClientProvider client={queryClient}>
+            {children}
+            <ThemedToaster rtl={locale === 'ar'} />
+        </QueryClientProvider>
     );
 }
