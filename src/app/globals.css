@@ -32,15 +32,15 @@
 
 /* Dark theme = winter / Christmas: frosted, mostly transparent panels over a snowy night sky. */
 .dark {
-    --background: #040912;
-    --surface: rgb(18 34 62 / 0.34);
-    --surface-2: rgb(40 64 104 / 0.3);
-    --line: rgb(170 210 255 / 0.2);
+    --background: #070d17;
+    --surface: rgb(18 40 66 / 0.38);
+    --surface-2: rgb(28 52 84 / 0.45);
+    --line: rgb(190 225 245 / 0.16);
     --fg: #f4f9ff;
     --muted: #c3d6ec;
     --subtle: #94aecb;
-    --primary: #2f8fe0;
-    --primary-hover: #55a8f0;
+    --primary: #4fc8f0;
+    --primary-hover: #7ad9f7;
     --accent: #a5dcff;
     --elev-card: 0 4px 24px rgb(0 0 0 / 0.25), inset 0 1px 0 rgb(255 255 255 / 0.06);
     --elev-pop: 0 14px 36px -8px rgb(0 0 0 / 0.6);
@@ -56,58 +56,6 @@
     --info-soft: rgb(28 43 85 / 0.7);
     --info-fg: #b9d8ff;
     color-scheme: dark;
-}
-.dark .sky-glow-a {
-    background: radial-gradient(circle, rgb(220 38 38 / 0.3), transparent 65%);
-}
-.dark .sky-glow-b {
-    background: radial-gradient(circle, rgb(22 163 74 / 0.28), transparent 65%);
-}
-.xmas-lights {
-    position: absolute;
-    inset-inline: 0;
-    top: 0;
-    z-index: 1;
-    display: flex;
-    justify-content: space-around;
-    height: 14px;
-    border-top: 2px solid rgb(255 255 255 / 0.12);
-}
-.xmas-lights span {
-    width: 7px;
-    height: 10px;
-    margin-top: 2px;
-    border-radius: 50% 50% 55% 55%;
-    background: #ef4444;
-    box-shadow: 0 0 10px 2px currentColor;
-    color: #ef4444;
-    animation: xmas-blink 3s ease-in-out infinite;
-}
-.xmas-lights span:nth-child(4n + 2) {
-    background: #22c55e;
-    color: #22c55e;
-}
-.xmas-lights span:nth-child(4n + 3) {
-    background: #fbbf24;
-    color: #fbbf24;
-}
-.xmas-lights span:nth-child(4n) {
-    background: #60a5fa;
-    color: #60a5fa;
-}
-@keyframes xmas-blink {
-    0%,
-    100% {
-        opacity: 1;
-    }
-    50% {
-        opacity: 0.35;
-    }
-}
-@media (prefers-reduced-motion: reduce) {
-    .xmas-lights span {
-        animation: none;
-    }
 }
 
 @theme inline {
@@ -200,42 +148,61 @@
 .animate-page-in {
     animation: page-in 0.3s ease-out;
 }
-/* Night sky glows (dark mode): slow, smooth drift. */
-.sky-glow {
+/* Night sky (same style as InvenPOS): gradient sky, soft colour glow and drifting snow. */
+.night-sky {
     position: absolute;
-    border-radius: 9999px;
-    filter: blur(90px);
-    opacity: 0.5;
-    will-change: transform;
+    inset: 0;
+    overflow: hidden;
+    background: linear-gradient(180deg, hsl(218 55% 7%) 0%, hsl(205 50% 12%) 100%);
 }
-.sky-glow-a {
-    width: 55vw;
-    height: 55vw;
-    top: -18vw;
-    inset-inline-start: -12vw;
-    background: radial-gradient(circle, rgb(76 110 245 / 0.35), transparent 65%);
-    animation: sky-drift-a 38s ease-in-out infinite alternate;
+.night-sky__glow {
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(at 20% 15%, hsl(190 90% 60% / 0.16) 0px, transparent 50%),
+        radial-gradient(at 80% 10%, hsl(150 70% 55% / 0.1) 0px, transparent 50%),
+        radial-gradient(at 60% 85%, hsl(350 80% 60% / 0.1) 0px, transparent 50%);
 }
-.sky-glow-b {
-    width: 48vw;
-    height: 48vw;
-    bottom: -16vw;
-    inset-inline-end: -10vw;
-    background: radial-gradient(circle, rgb(139 92 246 / 0.28), transparent 65%);
-    animation: sky-drift-b 46s ease-in-out infinite alternate;
+.night-sky__snow {
+    position: absolute;
+    inset: 0;
+    background-repeat: repeat;
+    will-change: background-position;
 }
-@keyframes sky-drift-a {
+.night-sky__snow--far {
+    background-image:
+        radial-gradient(1.5px 1.5px at 20px 30px, #fff, transparent),
+        radial-gradient(1.5px 1.5px at 90px 110px, #fff, transparent),
+        radial-gradient(1px 1px at 160px 60px, #fff, transparent),
+        radial-gradient(1.5px 1.5px at 230px 160px, #fff, transparent),
+        radial-gradient(1px 1px at 60px 200px, #fff, transparent);
+    background-size: 260px 240px;
+    opacity: 0.55;
+    animation: snow-far 22s linear infinite;
+}
+.night-sky__snow--near {
+    background-image:
+        radial-gradient(3px 3px at 40px 50px, #fff, transparent),
+        radial-gradient(2.5px 2.5px at 180px 140px, #fff, transparent),
+        radial-gradient(3px 3px at 310px 20px, #fff, transparent),
+        radial-gradient(2px 2px at 120px 280px, #fff, transparent),
+        radial-gradient(2.5px 2.5px at 380px 230px, #fff, transparent);
+    background-size: 420px 320px;
+    opacity: 0.85;
+    animation: snow-near 12s linear infinite;
+}
+@keyframes snow-far {
     to {
-        transform: translate3d(12vw, 9vw, 0) scale(1.2);
+        background-position: -30px 240px;
     }
 }
-@keyframes sky-drift-b {
+@keyframes snow-near {
     to {
-        transform: translate3d(-10vw, -8vw, 0) scale(1.15);
+        background-position: 50px 320px;
     }
 }
 @media (prefers-reduced-motion: reduce) {
-    .sky-glow {
+    .night-sky__snow {
         animation: none;
     }
 }
