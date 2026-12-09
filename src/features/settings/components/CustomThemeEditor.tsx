@@ -1,7 +1,7 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import { Button } from '@/shared/components/Button';
+import Button from '@/shared/components/Button';
 import { SegmentedControl } from '@/shared/components/Controls';
 import { useThemePrefs } from '@/shared/hooks/useThemePrefs';
 import { type CustomTheme, DEFAULT_CUSTOM } from '@/shared/lib/customTheme';
