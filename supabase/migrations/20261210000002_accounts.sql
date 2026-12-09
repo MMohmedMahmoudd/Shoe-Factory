@@ -585,7 +585,7 @@ begin
     select coalesce(sum(l.rate_per_pair * l.pairs) / nullif(sum(l.pairs), 0), 0) into v_labour
       from public.production_logs l where l.work_date >= current_date - 90;
     return query
-    select m.id, m.code, m.name_ar,
+    select m.id, m.sku, m.name_ar,
            round(coalesce(sum(b.qty_per_pair * coalesce(mt.last_price, 0)), 0), 2),
            round(v_labour, 2),
            round(coalesce(sum(b.qty_per_pair * coalesce(mt.last_price, 0)), 0) + v_labour, 2),
@@ -597,7 +597,7 @@ begin
       left join public.materials mt on mt.id = b.material_id
      where m.is_active
      group by m.id
-     order by m.code;
+     order by m.sku;
 end $$;
 
 -- ---------------------------------------------------------------------------
