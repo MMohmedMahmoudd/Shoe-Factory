@@ -1,23 +1,20 @@
 'use client';
 
 import { useSyncExternalStore } from 'react';
-import { Monitor, Moon, Sun } from 'lucide-react';
+import { Monitor } from 'lucide-react';
 import { useTranslations } from 'next-intl';
-import { useTheme } from 'next-themes';
 import { Card, CardHeader } from '@/shared/components/Card';
 import { SegmentedControl } from '@/shared/components/Controls';
-
-const THEMES = [
-    { value: 'light', icon: Sun },
-    { value: 'dark', icon: Moon },
-    { value: 'system', icon: Monitor },
-] as const;
+import { ThemeSwatch } from '@/shared/components/Preferences';
+import { THEMES } from '@/shared/config/themes';
+import { useThemePrefs } from '@/shared/hooks/useThemePrefs';
+import CustomThemeEditor from './CustomThemeEditor';
 
 const noSubscription = () => () => {};
 
 export default function AppearancePanel() {
     const t = useTranslations('settings.appearance');
-    const { theme, setTheme } = useTheme();
+    const { theme, choose, custom } = useThemePrefs();
     // The stored theme is only known in the browser; false during server render and hydration.
     const hydrated = useSyncExternalStore(
         noSubscription,
@@ -31,21 +28,39 @@ export default function AppearancePanel() {
             <div className="flex flex-col gap-5 p-5">
                 <div className="flex flex-col gap-2">
                     <span className="text-xs font-semibold">{t('theme')}</span>
-                    <SegmentedControl
+                    <SegmentedControl<string>
                         label={t('theme')}
                         value={hydrated ? (theme ?? 'system') : ''}
-                        onChange={setTheme}
-                        options={THEMES.map(({ value, icon: Icon }) => ({
-                            value,
-                            label: (
-                                <>
-                                    <Icon className="size-3.5" aria-hidden />
-                                    {t(`themes.${value}`)}
-                                </>
-                            ),
-                        }))}
+                        onChange={choose}
+                        options={[
+                            ...THEMES.map(({ value, swatch }) => ({
+                                value: value as string,
+                                label: (
+                                    <>
+                                        <ThemeSwatch
+                                            swatch={
+                                                value === 'custom'
+                                                    ? [custom.background, custom.accent]
+                                                    : swatch
+                                            }
+                                        />
+                                        {t(`themes.${value}`)}
+                                    </>
+                                ),
+                            })),
+                            {
+                                value: 'system',
+                                label: (
+                                    <>
+                                        <Monitor className="size-3.5" aria-hidden />
+                                        {t('themes.system')}
+                                    </>
+                                ),
+                            },
+                        ]}
                     />
                 </div>
+                <CustomThemeEditor />
             </div>
         </Card>
     );

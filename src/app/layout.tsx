@@ -5,6 +5,7 @@ import ArabicProvider from '@/i18n/ArabicProvider';
 import './globals.css';
 import Providers from './providers';
 import NightSky from '@/shared/components/NightSky';
+import ThemeApplier from '@/shared/components/ThemeApplier';
 import { THEME_NAMES } from '@/shared/config/themes';
 
 const latin = Inter({ subsets: ['latin'], display: 'swap', variable: '--font-latin' });
@@ -39,6 +40,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                     disableTransitionOnChange
                 >
                     <ArabicProvider>
+                        <ThemeApplier />
                         <NightSky />
                         <Providers>{children}</Providers>
                     </ArabicProvider>

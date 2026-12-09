@@ -2,6 +2,7 @@
 
 import React, { Suspense, useState } from 'react';
 import { RequireMember } from '@/features/auth';
+import ThemeSync from '@/features/settings/components/ThemeSync';
 import { LoadingState } from '@/shared/components/States';
 import Header from '../components/Header';
 import Sidebar from '../components/Sidebar';
@@ -12,6 +13,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
 
     return (
         <RequireMember>
+            <ThemeSync />
             <div className="flex min-h-screen w-full print:block">
                 <Sidebar
                     collapsed={collapsed}

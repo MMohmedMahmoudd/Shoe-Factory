@@ -4,8 +4,8 @@ import { useSyncExternalStore } from 'react';
 import { Popover } from '@base-ui/react/popover';
 import { Check, Palette } from 'lucide-react';
 import { useTranslations } from 'next-intl';
-import { useTheme } from 'next-themes';
 import { THEMES } from '@/shared/config/themes';
+import { useThemePrefs } from '@/shared/hooks/useThemePrefs';
 
 export const iconButtonClass =
     'relative grid size-9 shrink-0 cursor-pointer place-items-center rounded-lg border border-line bg-surface text-muted shadow-(--shadow-card) transition-colors hover:bg-surface-2 hover:text-fg';
@@ -30,7 +30,7 @@ export function ThemeSwatch({ swatch }: { swatch: readonly [string, string] }) {
 export function ThemeToggle() {
     const t = useTranslations('dashboard');
     const tt = useTranslations('settings.appearance.themes');
-    const { theme, setTheme } = useTheme();
+    const { theme, choose } = useThemePrefs();
     // The stored theme is only known in the browser; false during server render and hydration.
     const hydrated = useSyncExternalStore(
         noSubscription,
@@ -55,7 +55,7 @@ export function ThemeToggle() {
                             <button
                                 key={value}
                                 type="button"
-                                onClick={() => setTheme(value)}
+                                onClick={() => choose(value)}
                                 className="flex w-full cursor-pointer items-center gap-2.5 rounded px-2.5 py-2 text-start text-sm hover:bg-surface-2"
                             >
                                 <ThemeSwatch swatch={swatch} />

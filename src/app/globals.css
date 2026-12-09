@@ -1,6 +1,6 @@
 @import 'tailwindcss';
 
-@custom-variant dark (&:where(.dark, .dark *, .gray, .gray *, .graphite, .graphite *, .slate, .slate *, .forest, .forest *));
+@custom-variant dark (&:where(.dark, .dark *, .gray, .gray *, .graphite, .graphite *, .slate, .slate *, .forest, .forest *, .custom-dark, .custom-dark *));
 
 /* Semantic colours: components use these names only, so both themes come from one place. */
 :root {
@@ -170,6 +170,26 @@
     color-scheme: dark;
 }
 
+/* Custom theme: colours come from inline variables set by ThemeApplier; this supplies the rest. */
+.custom-dark {
+    --elev-card: 0 1px 2px rgb(0 0 0 / 0.3);
+    --elev-pop: 0 14px 36px -8px rgb(0 0 0 / 0.6);
+    --success: #22c55e;
+    --success-soft: #0d3326;
+    --success-fg: #86efac;
+    --warning: #f59e0b;
+    --warning-soft: #3a2a0a;
+    --warning-fg: #fcd34d;
+    --danger: #ef4444;
+    --danger-soft: #3d151b;
+    --danger-fg: #fca5a5;
+    --info-soft: #1c2b55;
+    --info-fg: #b9c8ff;
+}
+.night-sky--clear {
+    background: transparent;
+}
+
 @theme inline {
     --color-background: var(--background);
     --color-surface: var(--surface);
@@ -322,6 +342,16 @@
 
 /* Printing: only the open document (invoice, labels) goes to paper, always on white. */
 @media print {
+    html.custom,
+    html.custom-dark {
+        --surface: #ffffff !important;
+        --surface-2: #ffffff !important;
+        --background: #ffffff !important;
+        --line: #cbd5e1 !important;
+        --fg: #000000 !important;
+        --muted: #1e293b !important;
+        --subtle: #334155 !important;
+    }
     :root,
     .dark,
     .gray,
