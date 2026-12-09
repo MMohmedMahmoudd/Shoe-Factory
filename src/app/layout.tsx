@@ -4,6 +4,7 @@ import { ThemeProvider } from 'next-themes';
 import ArabicProvider from '@/i18n/ArabicProvider';
 import './globals.css';
 import Providers from './providers';
+import NightSky from '@/shared/components/NightSky';
 
 const latin = Inter({ subsets: ['latin'], display: 'swap', variable: '--font-latin' });
 const arabic = IBM_Plex_Sans_Arabic({
@@ -36,6 +37,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                     disableTransitionOnChange
                 >
                     <ArabicProvider>
+                        <NightSky />
                         <Providers>{children}</Providers>
                     </ArabicProvider>
                 </ThemeProvider>

@@ -30,31 +30,84 @@
     color-scheme: light;
 }
 
+/* Dark theme = winter / Christmas: frosted, mostly transparent panels over a snowy night sky. */
 .dark {
-    --background: #0a0f1c;
-    --surface: #111827;
-    --surface-2: #18223a;
-    --line: #243049;
-    --fg: #f1f5f9;
-    --muted: #aab6c9;
-    --subtle: #7f8da6;
-    --primary: #4c6ef5;
-    --primary-hover: #6b87ff;
-    --accent: #91a7ff;
-    --elev-card: 0 1px 2px rgb(0 0 0 / 0.3);
+    --background: #040912;
+    --surface: rgb(18 34 62 / 0.34);
+    --surface-2: rgb(40 64 104 / 0.3);
+    --line: rgb(170 210 255 / 0.2);
+    --fg: #f4f9ff;
+    --muted: #c3d6ec;
+    --subtle: #94aecb;
+    --primary: #2f8fe0;
+    --primary-hover: #55a8f0;
+    --accent: #a5dcff;
+    --elev-card: 0 4px 24px rgb(0 0 0 / 0.25), inset 0 1px 0 rgb(255 255 255 / 0.06);
     --elev-pop: 0 14px 36px -8px rgb(0 0 0 / 0.6);
-    --success: #22c55e;
-    --success-soft: #0d3326;
+    --success: #34d399;
+    --success-soft: rgb(13 51 38 / 0.7);
     --success-fg: #86efac;
     --warning: #f59e0b;
-    --warning-soft: #3a2a0a;
+    --warning-soft: rgb(58 42 10 / 0.7);
     --warning-fg: #fcd34d;
     --danger: #ef4444;
-    --danger-soft: #3d151b;
+    --danger-soft: rgb(61 21 27 / 0.7);
     --danger-fg: #fca5a5;
-    --info-soft: #1c2b55;
-    --info-fg: #b9c8ff;
+    --info-soft: rgb(28 43 85 / 0.7);
+    --info-fg: #b9d8ff;
     color-scheme: dark;
+}
+.dark .sky-glow-a {
+    background: radial-gradient(circle, rgb(220 38 38 / 0.3), transparent 65%);
+}
+.dark .sky-glow-b {
+    background: radial-gradient(circle, rgb(22 163 74 / 0.28), transparent 65%);
+}
+.xmas-lights {
+    position: absolute;
+    inset-inline: 0;
+    top: 0;
+    z-index: 1;
+    display: flex;
+    justify-content: space-around;
+    height: 14px;
+    border-top: 2px solid rgb(255 255 255 / 0.12);
+}
+.xmas-lights span {
+    width: 7px;
+    height: 10px;
+    margin-top: 2px;
+    border-radius: 50% 50% 55% 55%;
+    background: #ef4444;
+    box-shadow: 0 0 10px 2px currentColor;
+    color: #ef4444;
+    animation: xmas-blink 3s ease-in-out infinite;
+}
+.xmas-lights span:nth-child(4n + 2) {
+    background: #22c55e;
+    color: #22c55e;
+}
+.xmas-lights span:nth-child(4n + 3) {
+    background: #fbbf24;
+    color: #fbbf24;
+}
+.xmas-lights span:nth-child(4n) {
+    background: #60a5fa;
+    color: #60a5fa;
+}
+@keyframes xmas-blink {
+    0%,
+    100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.35;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .xmas-lights span {
+        animation: none;
+    }
 }
 
 @theme inline {
@@ -147,6 +200,46 @@
 .animate-page-in {
     animation: page-in 0.3s ease-out;
 }
+/* Night sky glows (dark mode): slow, smooth drift. */
+.sky-glow {
+    position: absolute;
+    border-radius: 9999px;
+    filter: blur(90px);
+    opacity: 0.5;
+    will-change: transform;
+}
+.sky-glow-a {
+    width: 55vw;
+    height: 55vw;
+    top: -18vw;
+    inset-inline-start: -12vw;
+    background: radial-gradient(circle, rgb(76 110 245 / 0.35), transparent 65%);
+    animation: sky-drift-a 38s ease-in-out infinite alternate;
+}
+.sky-glow-b {
+    width: 48vw;
+    height: 48vw;
+    bottom: -16vw;
+    inset-inline-end: -10vw;
+    background: radial-gradient(circle, rgb(139 92 246 / 0.28), transparent 65%);
+    animation: sky-drift-b 46s ease-in-out infinite alternate;
+}
+@keyframes sky-drift-a {
+    to {
+        transform: translate3d(12vw, 9vw, 0) scale(1.2);
+    }
+}
+@keyframes sky-drift-b {
+    to {
+        transform: translate3d(-10vw, -8vw, 0) scale(1.15);
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .sky-glow {
+        animation: none;
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
     .animate-fade-in,
     .animate-rise-in,

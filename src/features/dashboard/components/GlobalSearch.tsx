@@ -39,7 +39,7 @@ export default function GlobalSearch() {
                 className="max-w-none"
             />
             {open && results.data && (
-                <div className="absolute inset-x-0 top-full z-50 mt-1.5 divide-y divide-line overflow-hidden rounded-md border border-line bg-surface shadow-lg">
+                <div className="absolute inset-x-0 top-full z-50 mt-1.5 divide-y divide-line overflow-hidden rounded-md border border-line bg-surface shadow-lg backdrop-blur-xl">
                     {results.data.length === 0 && (
                         <p className="px-3 py-3 text-xs text-muted">{t('noMatches')}</p>
                     )}

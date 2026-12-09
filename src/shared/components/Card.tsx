@@ -3,7 +3,7 @@ import { cn } from '@/shared/lib/utils';
 
 export const Card = ({ className, ...props }: React.ComponentProps<'section'>) => (
     <section
-        className={cn('overflow-hidden rounded-xl border border-line bg-surface shadow-(--shadow-card)', className)}
+        className={cn('overflow-hidden rounded-xl border border-line bg-surface shadow-(--shadow-card) dark:backdrop-blur-md', className)}
         {...props}
     />
 );
@@ -60,7 +60,7 @@ export function StatCard({
     icon?: React.ReactNode;
 }) {
     return (
-        <article className="flex h-full flex-col justify-between gap-3 rounded-xl border border-line bg-surface p-5 shadow-(--shadow-card) transition-shadow hover:shadow-(--shadow-pop)">
+        <article className="flex h-full flex-col justify-between gap-3 rounded-xl border border-line bg-surface p-5 shadow-(--shadow-card) transition-shadow dark:backdrop-blur-md hover:shadow-(--shadow-pop)">
             <header className="flex items-center justify-between gap-2 text-subtle">
                 <h2 className="text-xs font-semibold text-muted">
                     {label}

@@ -33,7 +33,7 @@ export default function Modal({
                 <Dialog.Popup
                     className={cn(
                         'print-area fixed inset-0 z-50 m-auto flex h-fit max-h-[90vh] w-[calc(100%-2rem)]',
-                        'animate-rise-in flex-col overflow-hidden rounded-2xl border border-line bg-surface text-fg shadow-(--shadow-pop) outline-none',
+                        'animate-rise-in flex-col overflow-hidden rounded-2xl border border-line bg-surface text-fg backdrop-blur-xl shadow-(--shadow-pop) outline-none',
                         SIZES[size],
                     )}
                 >
