@@ -32,7 +32,7 @@ export default function AlertsMenu() {
             </Popover.Trigger>
             <Popover.Portal>
                 <Popover.Positioner sideOffset={8} align="end" className="z-50">
-                    <Popover.Popup className="w-80 overflow-hidden rounded-md border border-line bg-surface text-fg shadow-xl backdrop-blur-xl outline-none">
+                    <Popover.Popup className="w-80 overflow-hidden rounded-md border border-line bg-popover text-fg shadow-xl backdrop-blur-xl outline-none">
                         <Popover.Title className="border-b border-line bg-surface-2 px-4 py-3 text-xs font-semibold">
                             {t('title')}
                         </Popover.Title>

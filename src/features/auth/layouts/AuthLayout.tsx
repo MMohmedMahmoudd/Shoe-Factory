@@ -12,7 +12,7 @@ export default function AuthLayout({
     children?: React.ReactNode;
 }) {
     return (
-        <main className="relative flex min-h-screen flex-col items-center justify-center gap-6 overflow-hidden bg-[radial-gradient(60rem_40rem_at_50%_-10%,color-mix(in_srgb,var(--primary)_14%,transparent),transparent)] p-4">
+        <main className="relative flex min-h-screen flex-col items-center justify-center gap-6 overflow-hidden p-4">
             <div className="absolute end-4 top-4 flex gap-2">
                 <ThemeToggle />
             </div>

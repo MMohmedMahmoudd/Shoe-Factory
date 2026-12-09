@@ -40,7 +40,7 @@ export default function Sidebar({
             <aside
                 className={cn(
                     'no-print fixed inset-y-0 start-0 z-50 flex w-60 shrink-0 flex-col bg-linear-to-b from-[#0e1526] to-[#0a1020] text-slate-400 transition-transform lg:sticky lg:top-0 lg:h-screen',
-                    'dark:border-e dark:border-line dark:bg-none dark:bg-surface dark:backdrop-blur-md',
+                    'dark:border-e dark:border-line dark:bg-none dark:bg-transparent',
                     collapsed && 'lg:w-20',
                     !mobileOpen && 'max-lg:-translate-x-full max-lg:rtl:translate-x-full',
                 )}

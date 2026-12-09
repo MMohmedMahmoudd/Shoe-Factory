@@ -1,11 +1,12 @@
 @import 'tailwindcss';
 
-@custom-variant dark (&:where(.dark, .dark *));
+@custom-variant dark (&:where(.dark, .dark *, .gray, .gray *, .graphite, .graphite *, .slate, .slate *, .forest, .forest *));
 
 /* Semantic colours: components use these names only, so both themes come from one place. */
 :root {
     --background: #f4f6fa;
     --surface: #ffffff;
+    --popover: #ffffff;
     --surface-2: #f1f4f9;
     --line: #e3e8f0;
     --fg: #0b1220;
@@ -32,17 +33,18 @@
 
 /* Dark theme = winter / Christmas: frosted, mostly transparent panels over a snowy night sky. */
 .dark {
-    --background: #070d17;
-    --surface: rgb(18 40 66 / 0.38);
-    --surface-2: rgb(28 52 84 / 0.45);
-    --line: rgb(190 225 245 / 0.16);
+    --background: hsl(240 20% 2%);
+    --surface: hsl(210 60% 90% / 0.05);
+    --popover: hsl(214 45% 10% / 0.94);
+    --surface-2: hsl(210 60% 90% / 0.08);
+    --line: hsl(200 60% 85% / 0.16);
     --fg: #f4f9ff;
-    --muted: #c3d6ec;
+    --muted: hsl(205 28% 72%);
     --subtle: #94aecb;
     --primary: #4fc8f0;
     --primary-hover: #7ad9f7;
     --accent: #a5dcff;
-    --elev-card: 0 4px 24px rgb(0 0 0 / 0.25), inset 0 1px 0 rgb(255 255 255 / 0.06);
+    --elev-card: none;
     --elev-pop: 0 14px 36px -8px rgb(0 0 0 / 0.6);
     --success: #34d399;
     --success-soft: rgb(13 51 38 / 0.7);
@@ -58,9 +60,120 @@
     color-scheme: dark;
 }
 
+/* Extra solid dark-based themes. They reuse the dark: variants (see custom-variant above). */
+.gray {
+    --background: #2b2d31;
+    --surface: #34363b;
+    --popover: #34363b;
+    --surface-2: #3d4045;
+    --line: #4a4d54;
+    --fg: #eceef1;
+    --muted: #b4b8bf;
+    --subtle: #8d9199;
+    --primary: #5b7cfa;
+    --primary-hover: #7b95fb;
+    --accent: #7b95fb;
+    --elev-card: 0 1px 2px rgb(0 0 0 / 0.3);
+    --elev-pop: 0 14px 36px -8px rgb(0 0 0 / 0.6);
+    --success: #22c55e;
+    --success-soft: #0d3326;
+    --success-fg: #86efac;
+    --warning: #f59e0b;
+    --warning-soft: #3a2a0a;
+    --warning-fg: #fcd34d;
+    --danger: #ef4444;
+    --danger-soft: #3d151b;
+    --danger-fg: #fca5a5;
+    --info-soft: #1c2b55;
+    --info-fg: #b9c8ff;
+    color-scheme: dark;
+}
+.graphite {
+    --background: #0f1012;
+    --surface: #17181b;
+    --popover: #17181b;
+    --surface-2: #1f2024;
+    --line: #2a2c31;
+    --fg: #f2f3f5;
+    --muted: #b5b8c0;
+    --subtle: #868a94;
+    --primary: #8b5cf6;
+    --primary-hover: #a07bf8;
+    --accent: #a07bf8;
+    --elev-card: 0 1px 2px rgb(0 0 0 / 0.3);
+    --elev-pop: 0 14px 36px -8px rgb(0 0 0 / 0.6);
+    --success: #22c55e;
+    --success-soft: #0d3326;
+    --success-fg: #86efac;
+    --warning: #f59e0b;
+    --warning-soft: #3a2a0a;
+    --warning-fg: #fcd34d;
+    --danger: #ef4444;
+    --danger-soft: #3d151b;
+    --danger-fg: #fca5a5;
+    --info-soft: #1c2b55;
+    --info-fg: #b9c8ff;
+    color-scheme: dark;
+}
+.slate {
+    --background: #0f172a;
+    --surface: #1a2438;
+    --popover: #1a2438;
+    --surface-2: #223049;
+    --line: #2f3d57;
+    --fg: #f1f5f9;
+    --muted: #b4c0d2;
+    --subtle: #8191ab;
+    --primary: #2b8fd6;
+    --primary-hover: #4aa5e6;
+    --accent: #4aa5e6;
+    --elev-card: 0 1px 2px rgb(0 0 0 / 0.3);
+    --elev-pop: 0 14px 36px -8px rgb(0 0 0 / 0.6);
+    --success: #22c55e;
+    --success-soft: #0d3326;
+    --success-fg: #86efac;
+    --warning: #f59e0b;
+    --warning-soft: #3a2a0a;
+    --warning-fg: #fcd34d;
+    --danger: #ef4444;
+    --danger-soft: #3d151b;
+    --danger-fg: #fca5a5;
+    --info-soft: #1c2b55;
+    --info-fg: #b9c8ff;
+    color-scheme: dark;
+}
+.forest {
+    --background: #0b1411;
+    --surface: #13201a;
+    --popover: #13201a;
+    --surface-2: #1a2b23;
+    --line: #25392f;
+    --fg: #eef6f1;
+    --muted: #b2c8bb;
+    --subtle: #83a090;
+    --primary: #1f9d62;
+    --primary-hover: #31b576;
+    --accent: #31b576;
+    --elev-card: 0 1px 2px rgb(0 0 0 / 0.3);
+    --elev-pop: 0 14px 36px -8px rgb(0 0 0 / 0.6);
+    --success: #22c55e;
+    --success-soft: #0d3326;
+    --success-fg: #86efac;
+    --warning: #f59e0b;
+    --warning-soft: #3a2a0a;
+    --warning-fg: #fcd34d;
+    --danger: #ef4444;
+    --danger-soft: #3d151b;
+    --danger-fg: #fca5a5;
+    --info-soft: #1c2b55;
+    --info-fg: #b9c8ff;
+    color-scheme: dark;
+}
+
 @theme inline {
     --color-background: var(--background);
     --color-surface: var(--surface);
+    --color-popover: var(--popover);
     --color-surface-2: var(--surface-2);
     --color-line: var(--line);
     --color-fg: var(--fg);
@@ -148,20 +261,12 @@
 .animate-page-in {
     animation: page-in 0.3s ease-out;
 }
-/* Night sky (same style as InvenPOS): gradient sky, soft colour glow and drifting snow. */
+/* Night sky (same style as InvenPOS): near-black sky, stars and drifting snow. */
 .night-sky {
     position: absolute;
     inset: 0;
     overflow: hidden;
-    background: linear-gradient(180deg, hsl(218 55% 7%) 0%, hsl(205 50% 12%) 100%);
-}
-.night-sky__glow {
-    position: absolute;
-    inset: 0;
-    background:
-        radial-gradient(at 20% 15%, hsl(190 90% 60% / 0.16) 0px, transparent 50%),
-        radial-gradient(at 80% 10%, hsl(150 70% 55% / 0.1) 0px, transparent 50%),
-        radial-gradient(at 60% 85%, hsl(350 80% 60% / 0.1) 0px, transparent 50%);
+    background: hsl(240 20% 2%);
 }
 .night-sky__snow {
     position: absolute;
@@ -218,7 +323,11 @@
 /* Printing: only the open document (invoice, labels) goes to paper, always on white. */
 @media print {
     :root,
-    .dark {
+    .dark,
+    .gray,
+    .graphite,
+    .slate,
+    .forest {
         --surface: #ffffff;
         --surface-2: #ffffff;
         --background: #ffffff;
