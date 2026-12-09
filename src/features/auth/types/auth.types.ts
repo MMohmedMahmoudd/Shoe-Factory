@@ -18,6 +18,8 @@ export type Profile = {
     fullName: string;
     role: Role;
     isActive: boolean;
+    theme: string | null;
+    customTheme: unknown;
 };
 
 export type ProfileRow = {
@@ -26,4 +28,6 @@ export type ProfileRow = {
     full_name: string;
     role: Role;
     is_active: boolean;
+    theme: string | null;
+    custom_theme: unknown;
 };

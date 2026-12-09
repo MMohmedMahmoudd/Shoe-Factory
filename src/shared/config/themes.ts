@@ -6,6 +6,7 @@ export const THEMES = [
     { value: 'graphite', swatch: ['#0f1012', '#8b5cf6'] },
     { value: 'slate', swatch: ['#0f172a', '#2b8fd6'] },
     { value: 'forest', swatch: ['#0b1411', '#1f9d62'] },
+    { value: 'custom', swatch: ['#1b1f2a', '#f59e0b'] },
 ] as const;
 
 export type ThemeName = (typeof THEMES)[number]['value'];

@@ -7,6 +7,8 @@ export const mapProfile = (row: ProfileRow): Profile => ({
     fullName: row.full_name,
     role: row.role,
     isActive: row.is_active,
+    theme: row.theme ?? null,
+    customTheme: row.custom_theme ?? null,
 });
 
 export async function getOwnProfile(): Promise<Profile | null> {
