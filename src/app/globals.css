@@ -4,16 +4,18 @@
 
 /* Semantic colours: components use these names only, so both themes come from one place. */
 :root {
-    --background: #f8fafc;
+    --background: #f4f6fa;
     --surface: #ffffff;
-    --surface-2: #f1f5f9;
-    --line: #e2e8f0;
-    --fg: #0f172a;
-    --muted: #475569;
-    --subtle: #64748b;
-    --primary: #2563eb;
-    --primary-hover: #1d4ed8;
-    --accent: #1d4ed8;
+    --surface-2: #f1f4f9;
+    --line: #e3e8f0;
+    --fg: #0b1220;
+    --muted: #4a5568;
+    --subtle: #6b7689;
+    --primary: #3b5bdb;
+    --primary-hover: #2f4bc4;
+    --accent: #3451c7;
+    --elev-card: 0 1px 2px rgb(15 23 42 / 0.04), 0 1px 3px rgb(15 23 42 / 0.05);
+    --elev-pop: 0 10px 30px -8px rgb(15 23 42 / 0.18), 0 4px 10px -4px rgb(15 23 42 / 0.08);
     --success: #16a34a;
     --success-soft: #d1fae5;
     --success-fg: #065f46;
@@ -29,16 +31,18 @@
 }
 
 .dark {
-    --background: #0b1120;
-    --surface: #111a2e;
-    --surface-2: #1a263d;
-    --line: #26344f;
+    --background: #0a0f1c;
+    --surface: #111827;
+    --surface-2: #18223a;
+    --line: #243049;
     --fg: #f1f5f9;
     --muted: #aab6c9;
     --subtle: #7f8da6;
-    --primary: #2563eb;
-    --primary-hover: #3b82f6;
-    --accent: #7cb0ff;
+    --primary: #4c6ef5;
+    --primary-hover: #6b87ff;
+    --accent: #91a7ff;
+    --elev-card: 0 1px 2px rgb(0 0 0 / 0.3);
+    --elev-pop: 0 14px 36px -8px rgb(0 0 0 / 0.6);
     --success: #22c55e;
     --success-soft: #0d3326;
     --success-fg: #86efac;
@@ -76,21 +80,78 @@
     --color-info-soft: var(--info-soft);
     --color-info-fg: var(--info-fg);
 
+    /* Arabic-first stack: Arabic glyphs from IBM Plex Sans Arabic, digits and Latin from Inter. */
     --font-sans: var(--font-latin), var(--font-arabic), ui-sans-serif, system-ui, sans-serif;
     --font-mono: var(--font-code), var(--font-arabic), ui-monospace, monospace;
-}
-
-html[lang='ar'] body {
-    font-family: var(--font-arabic), var(--font-latin), ui-sans-serif, sans-serif;
+    --shadow-card: var(--elev-card);
+    --shadow-pop: var(--elev-pop);
 }
 
 @layer base {
     * {
         border-color: var(--line);
     }
+    html {
+        scroll-behavior: smooth;
+        -webkit-text-size-adjust: 100%;
+    }
     body {
         background: var(--background);
         color: var(--fg);
+        font-feature-settings: 'tnum' 1, 'kern' 1;
+        text-rendering: optimizeLegibility;
+        line-height: 1.6;
+    }
+    h1,
+    h2,
+    h3 {
+        letter-spacing: -0.01em;
+        text-wrap: balance;
+    }
+    ::selection {
+        background: color-mix(in srgb, var(--primary) 25%, transparent);
+    }
+    :focus-visible {
+        outline: 2px solid var(--primary);
+        outline-offset: 2px;
+    }
+    * {
+        scrollbar-width: thin;
+        scrollbar-color: var(--line) transparent;
+    }
+}
+
+@keyframes fade-in {
+    from {
+        opacity: 0;
+    }
+}
+@keyframes rise-in {
+    from {
+        opacity: 0;
+        transform: translateY(8px) scale(0.98);
+    }
+}
+@keyframes page-in {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+}
+.animate-fade-in {
+    animation: fade-in 0.15s ease-out;
+}
+.animate-rise-in {
+    animation: rise-in 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.animate-page-in {
+    animation: page-in 0.3s ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+    .animate-fade-in,
+    .animate-rise-in,
+    .animate-page-in {
+        animation: none;
     }
 }
 

@@ -12,15 +12,15 @@ export default function AuthLayout({
     children?: React.ReactNode;
 }) {
     return (
-        <main className="flex min-h-screen flex-col items-center justify-center gap-6 p-4">
+        <main className="relative flex min-h-screen flex-col items-center justify-center gap-6 overflow-hidden bg-[radial-gradient(60rem_40rem_at_50%_-10%,color-mix(in_srgb,var(--primary)_14%,transparent),transparent)] p-4">
             <div className="absolute end-4 top-4 flex gap-2">
                 <ThemeToggle />
             </div>
-            <div className="w-full max-w-sm rounded-lg border border-line bg-surface p-6">
-                <span className="grid size-10 place-items-center rounded-md bg-primary text-white">
+            <div className="animate-rise-in w-full max-w-sm rounded-2xl border border-line bg-surface p-8 shadow-(--shadow-pop)">
+                <span className="grid size-12 place-items-center rounded-xl bg-linear-to-br from-primary to-[#6b87ff] text-white shadow-lg shadow-primary/30">
                     <Factory className="size-5" aria-hidden />
                 </span>
-                <h1 className="mt-4 text-xl font-semibold">{title}</h1>
+                <h1 className="mt-5 text-2xl font-bold">{title}</h1>
                 <p className="mt-1 text-sm text-muted">{description}</p>
                 {children && <div className="mt-6">{children}</div>}
             </div>

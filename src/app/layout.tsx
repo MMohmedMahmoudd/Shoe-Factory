@@ -1,17 +1,18 @@
 import type { Metadata } from 'next';
-import { IBM_Plex_Sans_Arabic, Plus_Jakarta_Sans, Red_Hat_Mono } from 'next/font/google';
+import { IBM_Plex_Sans_Arabic, Inter, JetBrains_Mono } from 'next/font/google';
 import { ThemeProvider } from 'next-themes';
 import ArabicProvider from '@/i18n/ArabicProvider';
 import './globals.css';
 import Providers from './providers';
 
-const latin = Plus_Jakarta_Sans({ subsets: ['latin'], variable: '--font-latin' });
+const latin = Inter({ subsets: ['latin'], display: 'swap', variable: '--font-latin' });
 const arabic = IBM_Plex_Sans_Arabic({
     subsets: ['arabic'],
     weight: ['400', '500', '600', '700'],
+    display: 'swap',
     variable: '--font-arabic',
 });
-const code = Red_Hat_Mono({ subsets: ['latin'], variable: '--font-code' });
+const code = JetBrains_Mono({ subsets: ['latin'], display: 'swap', variable: '--font-code' });
 
 export const metadata: Metadata = {
     title: 'مصنع عبد الرحمن',

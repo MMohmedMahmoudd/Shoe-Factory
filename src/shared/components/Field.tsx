@@ -2,8 +2,8 @@ import React from 'react';
 import { cn } from '@/shared/lib/utils';
 
 export const controlClass =
-    'w-full h-10 rounded-md border border-line bg-surface px-3 text-sm text-fg placeholder:text-subtle ' +
-    'focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary disabled:opacity-60';
+    'w-full h-10 rounded-lg border border-line bg-surface px-3 text-sm text-fg placeholder:text-subtle transition-colors hover:border-subtle/50 ' +
+    'focus:outline-none focus:border-primary focus:ring-4 focus:ring-primary/15 disabled:opacity-60';
 
 export const Input = ({ className, ...props }: React.ComponentProps<'input'>) => (
     <input className={cn(controlClass, className)} {...props} />

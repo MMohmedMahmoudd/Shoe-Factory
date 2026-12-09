@@ -29,11 +29,11 @@ export default function Modal({
     return (
         <Dialog.Root open={open} onOpenChange={(next) => !next && onClose()}>
             <Dialog.Portal>
-                <Dialog.Backdrop className="no-print fixed inset-0 z-50 bg-black/50" />
+                <Dialog.Backdrop className="no-print fixed inset-0 z-50 bg-slate-950/55 backdrop-blur-sm animate-fade-in" />
                 <Dialog.Popup
                     className={cn(
                         'print-area fixed inset-0 z-50 m-auto flex h-fit max-h-[90vh] w-[calc(100%-2rem)]',
-                        'flex-col overflow-hidden rounded-lg border border-line bg-surface text-fg shadow-2xl outline-none',
+                        'animate-rise-in flex-col overflow-hidden rounded-2xl border border-line bg-surface text-fg shadow-(--shadow-pop) outline-none',
                         SIZES[size],
                     )}
                 >
@@ -48,7 +48,7 @@ export default function Modal({
                         </div>
                         <Dialog.Close
                             aria-label={t('close')}
-                            className="grid size-8 shrink-0 cursor-pointer place-items-center rounded-md text-muted hover:bg-surface-2"
+                            className="grid size-8 shrink-0 cursor-pointer place-items-center rounded-lg text-muted transition-colors hover:bg-surface-2 hover:text-fg"
                         >
                             <X className="size-4" />
                         </Dialog.Close>

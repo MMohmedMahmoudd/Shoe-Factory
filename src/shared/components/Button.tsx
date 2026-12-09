@@ -11,10 +11,12 @@ export type ButtonProps = {
 } & React.ButtonHTMLAttributes<HTMLButtonElement>;
 
 const VARIANTS: Record<ButtonVariant, string> = {
-    primary: 'bg-primary text-white hover:bg-primary-hover',
-    secondary: 'bg-surface text-fg border border-line hover:bg-surface-2',
+    primary:
+        'bg-primary text-white shadow-sm shadow-primary/25 hover:bg-primary-hover active:translate-y-px',
+    secondary:
+        'bg-surface text-fg border border-line shadow-(--shadow-card) hover:bg-surface-2 hover:border-subtle/40',
     ghost: 'text-muted hover:bg-surface-2 hover:text-fg',
-    danger: 'bg-danger text-white hover:opacity-90',
+    danger: 'bg-danger text-white shadow-sm hover:opacity-90 active:translate-y-px',
     link: 'text-accent hover:underline h-auto px-0',
 };
 
@@ -25,8 +27,8 @@ const SIZES: Record<ButtonSize, string> = {
 
 export const buttonClass = (variant: ButtonVariant = 'primary', size: ButtonSize = 'md') =>
     cn(
-        'inline-flex cursor-pointer items-center justify-center gap-2 rounded-md font-semibold whitespace-nowrap',
-        'transition-colors disabled:cursor-not-allowed disabled:opacity-50',
+        'inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg font-semibold whitespace-nowrap',
+        'transition-all duration-150 disabled:cursor-not-allowed disabled:opacity-50',
         'focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:outline-none',
         SIZES[size],
         VARIANTS[variant],

@@ -21,7 +21,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
                 />
                 <div className="flex min-w-0 flex-1 flex-col">
                     <Header onOpenMobile={() => setMobileOpen(true)} />
-                    <main className="flex min-w-0 flex-1 flex-col gap-5 p-4 lg:p-6">
+                    <main className="animate-page-in mx-auto flex w-full max-w-[1600px] min-w-0 flex-1 flex-col gap-6 p-4 lg:p-8">
                         <Suspense fallback={<LoadingState />}>{children}</Suspense>
                     </main>
                 </div>

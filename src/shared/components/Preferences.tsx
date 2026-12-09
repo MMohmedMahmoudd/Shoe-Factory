@@ -5,7 +5,7 @@ import { useTranslations } from 'next-intl';
 import { useTheme } from 'next-themes';
 
 export const iconButtonClass =
-    'relative grid size-9 shrink-0 cursor-pointer place-items-center rounded-md border border-line bg-surface text-muted transition-colors hover:bg-surface-2 hover:text-fg';
+    'relative grid size-9 shrink-0 cursor-pointer place-items-center rounded-lg border border-line bg-surface text-muted shadow-(--shadow-card) transition-colors hover:bg-surface-2 hover:text-fg';
 
 export function ThemeToggle() {
     const t = useTranslations('dashboard');

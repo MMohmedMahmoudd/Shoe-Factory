@@ -39,18 +39,18 @@ export default function Sidebar({
             )}
             <aside
                 className={cn(
-                    'no-print fixed inset-y-0 start-0 z-50 flex w-60 shrink-0 flex-col bg-[#0f172a] text-slate-400 transition-transform lg:sticky lg:top-0 lg:h-screen',
+                    'no-print fixed inset-y-0 start-0 z-50 flex w-60 shrink-0 flex-col bg-linear-to-b from-[#0e1526] to-[#0a1020] text-slate-400 transition-transform lg:sticky lg:top-0 lg:h-screen',
                     'dark:border-e dark:border-line',
                     collapsed && 'lg:w-20',
                     !mobileOpen && 'max-lg:-translate-x-full max-lg:rtl:translate-x-full',
                 )}
             >
-                <div className="flex h-16 shrink-0 items-center justify-between gap-2 border-b border-slate-800 px-4">
+                <div className="flex h-16 shrink-0 items-center justify-between gap-2 border-b border-white/5 px-4">
                     <Link href="/" className={cn('flex min-w-0 items-center gap-2.5', label)}>
-                        <span className="grid size-8 shrink-0 place-items-center rounded-md bg-primary text-white">
+                        <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-linear-to-br from-primary to-[#6b87ff] text-white shadow-lg shadow-primary/30">
                             <Factory className="size-4" aria-hidden />
                         </span>
-                        <span className="line-clamp-2 text-sm leading-tight font-semibold text-slate-50">
+                        <span className="line-clamp-2 text-sm leading-tight font-bold text-slate-50">
                             {tc('appName')}
                         </span>
                     </Link>
@@ -84,7 +84,7 @@ export default function Sidebar({
                         <div key={section.key} className="flex flex-col gap-1">
                             <span
                                 className={cn(
-                                    'px-3 py-1 text-[11px] font-semibold uppercase',
+                                    'px-3 py-1 text-[11px] font-semibold tracking-wide text-slate-500',
                                     label,
                                 )}
                             >
@@ -100,14 +100,20 @@ export default function Sidebar({
                                         title={t(`nav.${key}`)}
                                         aria-current={pathname === href ? 'page' : undefined}
                                         className={cn(
-                                            'flex items-center gap-3 rounded-md px-3 py-2 text-sm whitespace-nowrap transition-colors',
+                                            'group relative flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm whitespace-nowrap transition-colors',
                                             pathname === href
-                                                ? 'bg-primary font-semibold text-white'
-                                                : 'hover:bg-slate-800 hover:text-slate-50',
+                                                ? 'bg-primary/15 font-semibold text-white before:absolute before:inset-y-2 before:start-0 before:w-1 before:rounded-full before:bg-primary'
+                                                : 'hover:bg-white/5 hover:text-slate-50',
                                             collapsed && 'lg:justify-center',
                                         )}
                                     >
-                                        <Icon className="size-4 shrink-0" aria-hidden />
+                                        <Icon
+                                            className={cn(
+                                                'size-[18px] shrink-0',
+                                                pathname === href && 'text-[#91a7ff]',
+                                            )}
+                                            aria-hidden
+                                        />
                                         <span className={label}>{t(`nav.${key}`)}</span>
                                     </Link>
                                 ))}

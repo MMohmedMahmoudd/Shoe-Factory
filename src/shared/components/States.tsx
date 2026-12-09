@@ -15,8 +15,10 @@ export function EmptyState({
     const t = useTranslations('common');
 
     return (
-        <div className="flex flex-col items-center gap-3 px-4 py-10 text-center">
-            <Inbox className="size-6 text-subtle" aria-hidden />
+        <div className="flex flex-col items-center gap-3 px-4 py-12 text-center">
+            <span className="grid size-12 place-items-center rounded-full bg-surface-2">
+                <Inbox className="size-6 text-subtle" aria-hidden />
+            </span>
             <p className="text-sm text-muted">{message ?? t('noResults')}</p>
             {children}
         </div>

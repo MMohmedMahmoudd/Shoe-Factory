@@ -3,7 +3,7 @@ import { cn } from '@/shared/lib/utils';
 
 export const Card = ({ className, ...props }: React.ComponentProps<'section'>) => (
     <section
-        className={cn('overflow-hidden rounded-lg border border-line bg-surface', className)}
+        className={cn('overflow-hidden rounded-xl border border-line bg-surface shadow-(--shadow-card)', className)}
         {...props}
     />
 );
@@ -40,8 +40,8 @@ export function PageHeader({
     return (
         <div className="no-print flex flex-wrap items-center justify-between gap-4">
             <div className="min-w-0">
-                <h1 className="text-2xl font-semibold tracking-tight text-fg">{title}</h1>
-                {description && <p className="mt-0.5 text-xs text-muted">{description}</p>}
+                <h1 className="text-2xl font-bold tracking-tight text-fg">{title}</h1>
+                {description && <p className="mt-1 text-sm text-muted">{description}</p>}
             </div>
             {children && <div className="flex flex-wrap items-center gap-3">{children}</div>}
         </div>
@@ -60,14 +60,14 @@ export function StatCard({
     icon?: React.ReactNode;
 }) {
     return (
-        <article className="flex h-full flex-col justify-between gap-2 rounded-lg border border-line bg-surface p-4">
+        <article className="flex h-full flex-col justify-between gap-3 rounded-xl border border-line bg-surface p-5 shadow-(--shadow-card) transition-shadow hover:shadow-(--shadow-pop)">
             <header className="flex items-center justify-between gap-2 text-subtle">
-                <h2 className="text-[11px] font-semibold tracking-wide text-muted uppercase">
+                <h2 className="text-xs font-semibold text-muted">
                     {label}
                 </h2>
                 {icon}
             </header>
-            <p className="text-2xl font-semibold text-fg tabular-nums">{value}</p>
+            <p className="text-2xl font-bold text-fg tabular-nums">{value}</p>
             {hint && <div className="text-xs text-muted">{hint}</div>}
         </article>
     );

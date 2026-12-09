@@ -15,7 +15,7 @@ export default function Header({ onOpenMobile }: { onOpenMobile: () => void }) {
     const signOut = useSignOut();
 
     return (
-        <header className="no-print sticky top-0 z-30 flex h-16 shrink-0 items-center gap-3 border-b border-line bg-surface px-4 lg:px-6">
+        <header className="no-print sticky top-0 z-30 flex h-16 shrink-0 items-center gap-3 border-b border-line bg-surface/80 px-4 backdrop-blur-md lg:px-6">
             <button
                 type="button"
                 onClick={onOpenMobile}

@@ -14,13 +14,16 @@ export const THead = ({ children }: { children: React.ReactNode }) => (
 );
 
 export const TBody = (props: React.ComponentProps<'tbody'>) => (
-    <tbody className="divide-y divide-line" {...props} />
+    <tbody
+        className="divide-y divide-line [&>tr]:transition-colors [&>tr:hover]:bg-surface-2/60"
+        {...props}
+    />
 );
 
 export const Th = ({ className, ...props }: React.ComponentProps<'th'>) => (
     <th
         className={cn(
-            'px-3 py-2.5 text-start text-[11px] font-semibold whitespace-nowrap text-muted',
+            'px-4 py-3 text-start text-xs font-semibold whitespace-nowrap text-muted',
             className,
         )}
         {...props}
@@ -28,5 +31,5 @@ export const Th = ({ className, ...props }: React.ComponentProps<'th'>) => (
 );
 
 export const Td = ({ className, ...props }: React.ComponentProps<'td'>) => (
-    <td className={cn('px-3 py-3 text-sm text-fg', className)} {...props} />
+    <td className={cn('px-4 py-3.5 text-sm text-fg', className)} {...props} />
 );
