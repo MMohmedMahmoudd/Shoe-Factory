@@ -42,6 +42,7 @@ export type PayrollRun = {
     totalDeductions: number;
     totalNet: number;
     createdAt: string;
+    paidOn: string | null;
 };
 
 export type EmployeeRow = {
@@ -75,4 +76,6 @@ export type PayrollRunRow = {
     total_deductions: number;
     total_net: number;
     created_at: string;
+    paid_on: string | null;
+    paid_account_id: string | null;
 };

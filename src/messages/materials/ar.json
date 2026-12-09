@@ -5,6 +5,14 @@
     "received": "تم استلام المخزون", "adjusted": "تم تسجيل حركة المخزون", "adjustmentHint": "استخدم رقمًا سالبًا لتخفيض الرصيد",
     "search": "الكود أو الاسم أو المورد…", "allSuppliers": "كل الموردين", "noSupplier": "بدون مورد", "lowOnly": "النواقص فقط",
     "stockValue": "قيمة المخزون: {value}", "movementLog": "سجل حركة المخزون", "deleteConfirm": "حذف {name}؟ الخامات التي لها حركات يمكن فقط إيقاف تفعيلها.",
+    "payment": {
+        "title": "تسجيل الدفع (الإجمالي)",
+        "none": "بدون تسجيل مالي",
+        "paid": "مدفوع الآن من حساب",
+        "credit": "آجل على المورد",
+        "account": "الحساب",
+        "noSupplier": "هذه الخامة بلا مورد، حدد موردًا لها أولًا لتسجيلها آجل."
+    },
     "fields": { "code": "الكود", "material": "الخامة", "variant": "اللون / النوع", "category": "التصنيف", "unit": "الوحدة", "supplier": "المورد", "stock": "الرصيد", "reorderLevel": "حد إعادة الطلب", "unitPrice": "سعر الوحدة (ج.م)", "quantity": "الكمية", "poNumber": "رقم أمر الشراء", "reference": "المرجع", "note": "ملاحظة", "movementType": "نوع الحركة" },
     "supplierFields": { "name": "اسم المورد", "contactName": "المسؤول", "phone": "الهاتف", "email": "البريد الإلكتروني", "address": "العنوان", "taxNumber": "الرقم الضريبي" },
     "categories": { "leather_synthetics": "جلود وصناعي", "soles_heels": "نعال وكعوب", "adhesives_chemicals": "لواصق وكيماويات", "accessories_packaging": "إكسسوارات وتغليف" },

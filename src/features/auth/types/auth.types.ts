@@ -6,6 +6,7 @@ export const ROLES = [
     'warehouse',
     'sales',
     'payroll',
+    'accountant',
     'viewer',
 ] as const;
 

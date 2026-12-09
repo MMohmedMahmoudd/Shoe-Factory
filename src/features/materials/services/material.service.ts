@@ -75,8 +75,12 @@ export async function receiveStock(input: {
     unitPrice: number;
     reference: string;
     note: string;
+    payAccountId?: string;
+    onCredit?: boolean;
 }): Promise<void> {
     await api.receiveMaterialRpc({
+        p_pay_account: input.payAccountId || undefined,
+        p_on_credit: input.onCredit || undefined,
         p_material_id: input.materialId,
         p_quantity: input.quantity,
         p_unit_price: input.unitPrice,

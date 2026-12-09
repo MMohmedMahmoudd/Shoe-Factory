@@ -52,3 +52,6 @@ export const fetchPayrollRuns = () =>
             .order('created_at', { ascending: false })
             .limit(50),
     );
+
+export const payPayrollRunRpc = (args: { p_run_id: string; p_account_id: string }) =>
+    unwrap<null>(supabase().rpc('pay_payroll_run', args));

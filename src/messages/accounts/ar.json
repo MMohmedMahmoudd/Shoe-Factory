@@ -1,0 +1,69 @@
+{
+    "title": "حسابات المصنع",
+    "description": "الخزينة والبنك، المصروفات والإيرادات، والتحويلات بين الحسابات",
+    "noAccess": "ليس لديك صلاحية لعرض الحسابات.",
+    "newAccount": "حساب جديد",
+    "editAccount": "تعديل الحساب",
+    "newExpense": "مصروف جديد",
+    "newIncome": "إيراد جديد",
+    "newTransfer": "تحويل بين الحسابات",
+    "transfer": "تحويل",
+    "categories": "بنود المصروفات",
+    "categoriesHint": "البنود التي تظهر عند تسجيل المصروفات والإيرادات.",
+    "activate": "تفعيل",
+    "deactivate": "إيقاف",
+    "opening": "الرصيد الافتتاحي: {amount}",
+    "openingLockedHint": "لا يمكن تغييره بعد وجود حركات على الحساب.",
+    "ledger": "دفتر الحركات",
+    "ledgerCapped": "تم عرض آخر 300 حركة. ضيّق الفترة الزمنية لرؤية الأقدم.",
+    "search": "بحث في البيان أو البند أو المورد",
+    "allAccounts": "كل الحسابات",
+    "allDirections": "الوارد والصادر",
+    "allSources": "كل الأنواع",
+    "noEntries": "لا توجد حركات مطابقة.",
+    "reverse": "عكس الحركة",
+    "reverseTitle": "عكس الحركة",
+    "reverseHint": "لا تُحذف الحركة؛ تُسجَّل حركة مضادة لإلغاء أثرها.",
+    "reversed": "تم عكس الحركة",
+    "reversedBadge": "معكوسة",
+    "fields": {
+        "name": "الاسم",
+        "kind": "النوع",
+        "type": "النوع",
+        "openingBalance": "الرصيد الافتتاحي",
+        "account": "الحساب",
+        "category": "البند",
+        "amount": "المبلغ",
+        "date": "التاريخ",
+        "description": "البيان",
+        "details": "التفاصيل",
+        "from": "من",
+        "to": "إلى",
+        "source": "نوع الحركة",
+        "direction": "الاتجاه",
+        "reason": "السبب"
+    },
+    "kinds": {
+        "cash": "خزينة نقدية",
+        "bank": "حساب بنكي"
+    },
+    "types": {
+        "expense": "مصروف",
+        "income": "إيراد"
+    },
+    "directions": {
+        "in": "وارد",
+        "out": "صادر"
+    },
+    "sources": {
+        "order_payment": "تحصيل من عميل",
+        "supplier_payment": "سداد لمورد",
+        "material_purchase": "شراء خامات",
+        "payroll": "صرف أجور",
+        "expense": "مصروف",
+        "income": "إيراد",
+        "transfer_in": "تحويل وارد",
+        "transfer_out": "تحويل صادر",
+        "reversal": "عكس حركة"
+    }
+}

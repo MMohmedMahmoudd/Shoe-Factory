@@ -22,6 +22,19 @@ const ERROR_KEYS = [
     'last_admin',
     'wrong_size_kind',
     'size_kind_locked',
+    'day_closed',
+    'insufficient_funds',
+    'account_inactive',
+    'account_required',
+    'account_in_use',
+    'future_date',
+    'same_account',
+    'note_required',
+    'not_reversible',
+    'already_reversed',
+    'already_paid',
+    'supplier_required',
+    'not_latest_closing',
 ] as const;
 
 export type ErrorKey = (typeof ERROR_KEYS)[number] | 'duplicate' | 'in_use' | 'invalid' | 'generic';

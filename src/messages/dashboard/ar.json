@@ -11,7 +11,8 @@
     "notFound": "هذه الصفحة غير موجودة.",
     "sections": {
         "operations": "التشغيل",
-        "fulfillment": "التسليم والإدارة"
+        "fulfillment": "التسليم والإدارة",
+        "finance": "الحسابات والمالية"
     },
     "nav": {
         "overview": "لوحة التحكم",
@@ -23,7 +24,12 @@
         "finishedGoods": "المنتج التام",
         "orders": "طلبات الجملة",
         "payroll": "العمال والأجور",
-        "settings": "الإعدادات"
+        "settings": "الإعدادات",
+        "accounts": "حسابات المصنع",
+        "dailyClosing": "إقفال اليوم",
+        "costs": "التكاليف والموردون",
+        "reports": "التقارير التفصيلية",
+        "auditLog": "سجل العمليات"
     },
     "alerts": {
         "label": "التنبيهات ({count})",

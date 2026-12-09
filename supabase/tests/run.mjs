@@ -267,4 +267,68 @@ await test('one-size models use size 0 from stock to dispatch', async () => {
     await rejects('update shoe_models set one_size = false where id = $1', [model], /size_kind_locked/);
 });
 
+await test('accounts: books, closing lock, supplier balances, audit', async () => {
+    await asOwner();
+    await db.query(`update profiles set role = 'accountant', is_active = true where id = $1`, [clerk]);
+    const cash = (await one(`select id from accounts where kind = 'cash'`)).id;
+    const bank = (await one(`select id from accounts where kind = 'bank'`)).id;
+    const rent = (await one(`select id from expense_categories where name = 'إيجار'`)).id;
+    const extra = (await one(`select id from expense_categories where is_income`)).id;
+    const supplier = (await one('select id from suppliers limit 1')).id;
+    const balance = async (id) => Number((await one('select app.account_balance($1) as b', [id])).b);
+
+    // Earlier order payments were posted to the books, cash and bank by method.
+    assert.equal(await balance(bank), 912);
+
+    await as(clerk);
+    await rejects(`select add_expense($1, $2, 50, 'x', current_date)`, [cash, rent], /insufficient_funds/);
+    await db.query(`select add_income($1, $2, 1000, 'opening', current_date)`, [cash, extra]);
+    await rejects(`select add_income($1, $2, 5, 'x', current_date)`, [cash, rent], /not_found/);
+    await db.query(`select add_expense($1, $2, 300, 'rent', current_date)`, [cash, rent]);
+    await db.query(`select transfer_funds($1, $2, 200, '', current_date)`, [cash, bank]);
+    await rejects(`select transfer_funds($1, $1, 1, '', current_date)`, [cash], /same_account/);
+    await rejects(`select add_expense($1, $2, 1, 'x', current_date + 1)`, [cash, rent], /future_date/);
+    await asOwner();
+    assert.equal(await balance(cash), 500);
+    assert.equal(await balance(bank), 1112);
+
+    // Supplier balance: bills raise it, payments lower it, never below zero.
+    await as(clerk);
+    await rejects(`select pay_supplier($1, $2, 10, '', current_date)`, [supplier, cash], /overpayment/);
+    await db.query(`select add_supplier_bill($1, 'B-1', 400, current_date, null, '')`, [supplier]);
+    await db.query(`select pay_supplier($1, $2, 150, '', current_date)`, [supplier, cash]);
+    const owed = await one(`select owed from report_supplier_balances() where supplier_id = $1`, [supplier]);
+    assert.equal(Number(owed.owed), 250);
+
+    // A mistake is cancelled, once.
+    const rentTxn = (await one(`select id from cash_transactions where source = 'expense'`)).id;
+    await db.query(`select reverse_transaction($1, 'typo')`, [rentTxn]);
+    await rejects(`select reverse_transaction($1, '')`, [rentTxn], /already_reversed/);
+
+    // Closing needs the variance explained and locks the day.
+    await asOwner();
+    const expected = await balance(cash);
+    await as(clerk);
+    await rejects(`select close_day($1, current_date, $2)`, [cash, expected - 10], /note_required/);
+    await db.query(`select close_day($1, current_date, $2, 'short')`, [cash, expected - 10]);
+    const closing = await one('select id, variance from daily_closings');
+    assert.equal(Number(closing.variance), -10);
+    await rejects(`select add_income($1, $2, 5, '', current_date)`, [cash, extra], /day_closed/);
+    await rejects(`select close_day($1, current_date, 0)`, [cash], /day_closed/);
+
+    // Only an admin reopens; everyone else is refused.
+    await rejects('select reopen_day($1)', [closing.id], /not_allowed/);
+    await as(admin);
+    await db.query('select reopen_day($1)', [closing.id]);
+
+    // Warehouse staff do not see the books; the audit log recorded the changes.
+    await asOwner();
+    await db.query(`update profiles set role = 'warehouse' where id = $1`, [clerk]);
+    await as(clerk);
+    assert.equal((await db.query('select * from cash_transactions')).rows.length, 0);
+    await rejects('select * from report_cashflow(current_date, current_date)', [], /not_allowed/);
+    await asOwner();
+    assert.ok((await one(`select count(*)::int as n from audit_log where table_name = 'cash_transactions'`)).n > 5);
+});
+
 console.log(`${passed} database tests passed`);

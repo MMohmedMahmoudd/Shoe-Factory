@@ -45,6 +45,7 @@ export const recordPaymentRpc = (args: {
     p_method: string;
     p_reference: string;
     p_paid_on: string;
+    p_account_id?: string;
 }) => unwrap<null>(supabase().rpc('record_payment', args));
 
 export const fetchCustomers = () =>

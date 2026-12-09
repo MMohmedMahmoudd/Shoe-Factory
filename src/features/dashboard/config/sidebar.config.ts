@@ -1,5 +1,10 @@
 import {
     Boxes,
+    Calculator,
+    CalendarCheck,
+    ClipboardList,
+    FileBarChart,
+    Landmark,
     Cog,
     Grid3X3,
     LayoutDashboard,
@@ -21,7 +26,7 @@ export type NavLink = {
     roles?: Role[];
 };
 
-export const NAV_SECTIONS: { key: 'operations' | 'fulfillment'; links: NavLink[] }[] = [
+export const NAV_SECTIONS: { key: 'operations' | 'fulfillment' | 'finance'; links: NavLink[] }[] = [
     {
         key: 'operations',
         links: [
@@ -40,6 +45,16 @@ export const NAV_SECTIONS: { key: 'operations' | 'fulfillment'; links: NavLink[]
             { key: 'orders', href: '/wholesale-orders', icon: Truck },
             { key: 'payroll', href: '/workers-payroll', icon: Users, roles: ['payroll'] },
             { key: 'settings', href: '/settings', icon: Settings },
+        ],
+    },
+    {
+        key: 'finance',
+        links: [
+            { key: 'accounts', href: '/accounts', icon: Landmark, roles: ['accountant'] },
+            { key: 'dailyClosing', href: '/daily-closing', icon: CalendarCheck, roles: ['accountant'] },
+            { key: 'costs', href: '/costs', icon: Calculator, roles: ['accountant'] },
+            { key: 'reports', href: '/reports', icon: FileBarChart, roles: ['accountant'] },
+            { key: 'auditLog', href: '/audit-log', icon: ClipboardList, roles: ['accountant'] },
         ],
     },
 ];

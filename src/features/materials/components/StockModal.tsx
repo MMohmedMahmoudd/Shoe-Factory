@@ -5,10 +5,12 @@ import { useTranslations } from 'next-intl';
 import Field, { Input, Select } from '@/shared/components/Field';
 import Modal, { ModalActions } from '@/shared/components/Modal';
 import { useAction } from '@/shared/hooks/useAction';
+import { useAccountOptions } from '@/shared/hooks/useAccountOptions';
 import { useLocalized } from '@/shared/hooks/useLocalized';
 import { adjustStock, receiveStock } from '../services/material.service';
 import type { Material } from '../types/material.types';
-import { MATERIAL_STOCK } from '@/shared/lib/queries';
+import { BOOKS, MATERIAL_STOCK } from '@/shared/lib/queries';
+import { useFormat } from '@/shared/hooks/useFormat';
 
 export type StockMode = 'receive' | 'adjust';
 
@@ -31,7 +33,17 @@ export default function StockModal({
     const [type, setType] = useState<'issue' | 'return' | 'adjustment'>('issue');
     const [price, setPrice] = useState(String(find(materialId)?.lastPrice ?? ''));
 
-    const receive = useAction(receiveStock, t('received'), [...MATERIAL_STOCK, 'models']);
+    const receive = useAction(receiveStock, t('received'), [
+        ...MATERIAL_STOCK,
+        ...BOOKS,
+        'models',
+        'suppliers',
+    ]);
+    const format = useFormat();
+    const { accounts } = useAccountOptions();
+    const [payment, setPayment] = useState<'none' | 'paid' | 'credit'>('none');
+    const [payAccount, setPayAccount] = useState('');
+    const [quantity, setQuantity] = useState('');
     const adjust = useAction(adjustStock, t('adjusted'), MATERIAL_STOCK);
 
     const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
@@ -45,13 +57,24 @@ export default function StockModal({
         };
 
         if (mode === 'receive') {
-            receive.mutate({ ...common, unitPrice: Number(price) }, { onSuccess: onClose });
+            receive.mutate(
+                {
+                    ...common,
+                    unitPrice: Number(price),
+                    payAccountId:
+                        payment === 'paid' ? payAccount || accounts[0]?.id : undefined,
+                    onCredit: payment === 'credit',
+                },
+                { onSuccess: onClose },
+            );
         } else {
             adjust.mutate({ ...common, type }, { onSuccess: onClose });
         }
     };
 
     const selected = find(materialId);
+    const total = Number(quantity || 0) * Number(price || 0);
+    const noSupplier = payment === 'credit' && !selected?.supplierId;
 
     return (
         <Modal
@@ -99,6 +122,7 @@ export default function StockModal({
                         step="0.001"
                         min={mode === 'adjust' && type === 'adjustment' ? undefined : 0.001}
                         required
+                        onChange={(event) => setQuantity(event.target.value)}
                     />
                 </Field>
                 {mode === 'receive' && (
@@ -119,12 +143,48 @@ export default function StockModal({
                 <Field label={t('fields.note')} className="sm:col-span-2">
                     <Input name="note" />
                 </Field>
+                {mode === 'receive' && accounts.length > 0 && (
+                    <fieldset className="flex flex-col gap-2 sm:col-span-2">
+                        <legend className="mb-1 text-xs font-semibold">
+                            {t('payment.title')} — {format.money(total)}
+                        </legend>
+                        {(['none', 'paid', 'credit'] as const).map((value) => (
+                            <label key={value} className="flex items-center gap-2 text-sm">
+                                <input
+                                    type="radio"
+                                    name="payment"
+                                    checked={payment === value}
+                                    onChange={() => setPayment(value)}
+                                />
+                                {t(`payment.${value}`)}
+                            </label>
+                        ))}
+                        {payment === 'paid' && (
+                            <Select
+                                aria-label={t('payment.account')}
+                                value={payAccount || accounts[0]?.id}
+                                onChange={(event) => setPayAccount(event.target.value)}
+                            >
+                                {accounts.map((account) => (
+                                    <option key={account.id} value={account.id}>
+                                        {account.name}
+                                    </option>
+                                ))}
+                            </Select>
+                        )}
+                        {noSupplier && (
+                            <p role="alert" className="text-xs text-danger">
+                                {t('payment.noSupplier')}
+                            </p>
+                        )}
+                    </fieldset>
+                )}
                 <div className="sm:col-span-2">
                     <ModalActions
                         onCancel={onClose}
                         submitLabel={t(mode === 'receive' ? 'confirmDelivery' : 'applyMovement')}
                         isLoading={receive.isPending || adjust.isPending}
-                        disabled={!materialId}
+                        disabled={!materialId || noSupplier}
                     />
                 </div>
             </form>

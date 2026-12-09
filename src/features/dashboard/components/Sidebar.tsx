@@ -26,6 +26,12 @@ export default function Sidebar({
     const role = profile?.role;
     const label = cn(collapsed && 'lg:hidden');
 
+    const canSee = (link: { roles?: string[] }) =>
+        !link.roles ||
+        role === 'admin' ||
+        role === 'manager' ||
+        (!!role && link.roles.includes(role));
+
     return (
         <>
             {mobileOpen && (
@@ -74,7 +80,7 @@ export default function Sidebar({
                     aria-label={t('navigation')}
                     className="flex flex-col gap-5 overflow-y-auto p-3"
                 >
-                    {NAV_SECTIONS.map((section) => (
+                    {NAV_SECTIONS.filter((section) => section.links.some(canSee)).map((section) => (
                         <div key={section.key} className="flex flex-col gap-1">
                             <span
                                 className={cn(
@@ -85,13 +91,7 @@ export default function Sidebar({
                                 {t(`sections.${section.key}`)}
                             </span>
                             {section.links
-                                .filter(
-                                    (link) =>
-                                        !link.roles ||
-                                        role === 'admin' ||
-                                        role === 'manager' ||
-                                        (role && link.roles.includes(role)),
-                                )
+                                .filter(canSee)
                                 .map(({ key, href, icon: Icon }) => (
                                     <Link
                                         key={href}

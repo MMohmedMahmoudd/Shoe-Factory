@@ -118,5 +118,10 @@ export async function getPayrollRuns(): Promise<PayrollRun[]> {
         totalDeductions: Number(row.total_deductions),
         totalNet: Number(row.total_net),
         createdAt: row.created_at,
+        paidOn: row.paid_on,
     }));
+}
+
+export async function payRun(input: { runId: string; accountId: string }): Promise<void> {
+    await api.payPayrollRunRpc({ p_run_id: input.runId, p_account_id: input.accountId });
 }

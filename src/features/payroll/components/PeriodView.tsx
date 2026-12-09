@@ -1,19 +1,23 @@
 'use client';
 
 import { useState } from 'react';
+import { useCan } from '@/features/auth';
+import Badge from '@/shared/components/Badge';
 import { Download, Lock } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import Button from '@/shared/components/Button';
 import { Card, CardHeader } from '@/shared/components/Card';
-import { Input } from '@/shared/components/Field';
+import { Input, Select } from '@/shared/components/Field';
 import { ConfirmModal } from '@/shared/components/Modal';
 import { EmptyState, QueryGate } from '@/shared/components/States';
 import { Table, TBody, Td, Th, THead } from '@/shared/components/Table';
 import { useAction } from '@/shared/hooks/useAction';
+import { useAccountOptions } from '@/shared/hooks/useAccountOptions';
 import { useFormat } from '@/shared/hooks/useFormat';
+import { BOOKS } from '@/shared/lib/queries';
 import { downloadCsv } from '@/shared/lib/csv';
 import { usePayrollRuns, useProductionLogs } from '../hooks/usePayroll';
-import { closePayrollRun, currentWeek, totalsByEmployee } from '../services/payroll.service';
+import { closePayrollRun, currentWeek, payRun, totalsByEmployee } from '../services/payroll.service';
 import type { Employee } from '../types/payroll.types';
 
 export default function PeriodView({
@@ -30,6 +34,10 @@ export default function PeriodView({
     const [confirming, setConfirming] = useState(false);
     const logs = useProductionLogs(period.start, period.end);
     const runs = usePayrollRuns();
+    const canPay = useCan('accountant', 'payroll');
+    const { accounts } = useAccountOptions();
+    const [payAccount, setPayAccount] = useState('');
+    const pay = useAction(payRun, t('runPaid'), [...BOOKS, 'payroll-runs']);
     const close = useAction(closePayrollRun, t('runClosed'), ['production-logs', 'payroll-runs']);
 
     const validRange = period.start <= period.end;
@@ -192,6 +200,7 @@ export default function PeriodView({
                                 <Th className="text-end">{t('fields.deduction')}</Th>
                                 <Th className="text-end">{t('fields.net')}</Th>
                                 <Th>{t('fields.closedAt')}</Th>
+                                <Th>{t('fields.payment')}</Th>
                             </THead>
                             <TBody>
                                 {runs.data?.map((run) => (
@@ -211,6 +220,47 @@ export default function PeriodView({
                                         </Td>
                                         <Td className="text-xs text-muted">
                                             {format.dateTime(run.createdAt)}
+                                        </Td>
+                                        <Td>
+                                            {run.paidOn ? (
+                                                <Badge tone="success">
+                                                    {t('paidOn', { date: format.date(run.paidOn) })}
+                                                </Badge>
+                                            ) : canPay && accounts.length > 0 ? (
+                                                <div className="flex items-center gap-2">
+                                                    <Select
+                                                        aria-label={t('fields.account')}
+                                                        value={payAccount || accounts[0].id}
+                                                        onChange={(event) =>
+                                                            setPayAccount(event.target.value)
+                                                        }
+                                                        className="h-8 w-40"
+                                                    >
+                                                        {accounts.map((account) => (
+                                                            <option key={account.id} value={account.id}>
+                                                                {account.name}
+                                                            </option>
+                                                        ))}
+                                                    </Select>
+                                                    <Button
+                                                        size="sm"
+                                                        isLoading={
+                                                            pay.isPending &&
+                                                            pay.variables?.runId === run.id
+                                                        }
+                                                        onClick={() =>
+                                                            pay.mutate({
+                                                                runId: run.id,
+                                                                accountId: payAccount || accounts[0].id,
+                                                            })
+                                                        }
+                                                    >
+                                                        {t('payRun')}
+                                                    </Button>
+                                                </div>
+                                            ) : (
+                                                <Badge tone="warning">{t('unpaidRun')}</Badge>
+                                            )}
                                         </Td>
                                     </tr>
                                 ))}

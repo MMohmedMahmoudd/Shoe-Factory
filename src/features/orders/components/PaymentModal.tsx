@@ -1,12 +1,14 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 import { useTranslations } from 'next-intl';
 import Field, { Input, Select } from '@/shared/components/Field';
 import Modal, { ModalActions } from '@/shared/components/Modal';
 import { useAction } from '@/shared/hooks/useAction';
 import { useFormat } from '@/shared/hooks/useFormat';
 import { isoDate } from '@/shared/lib/date';
+import { useAccountOptions } from '@/shared/hooks/useAccountOptions';
+import { BOOKS } from '@/shared/lib/queries';
 import { recordPayment } from '../services/order.service';
 import { PAYMENT_METHODS, type Order, type PaymentMethod } from '../types/order.types';
 
@@ -21,7 +23,15 @@ export default function PaymentModal({
 }) {
     const t = useTranslations('orders');
     const format = useFormat();
-    const record = useAction(recordPayment, t('paymentRecorded'), ['payments']);
+    const record = useAction(recordPayment, t('paymentRecorded'), ['payments', ...BOOKS]);
+    const { accounts } = useAccountOptions();
+    const [method, setMethod] = useState<PaymentMethod>('cash');
+    const [chosen, setChosen] = useState('');
+    const wanted = method === 'cash' ? 'cash' : 'bank';
+    const accountId =
+        chosen && accounts.some((a) => a.id === chosen)
+            ? chosen
+            : (accounts.find((a) => a.kind === wanted)?.id ?? '');
 
     const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
         event.preventDefault();
@@ -33,6 +43,7 @@ export default function PaymentModal({
                 method: String(form.get('method')) as PaymentMethod,
                 reference: String(form.get('reference')).trim(),
                 paidOn: String(form.get('paidOn')),
+                accountId,
             },
             { onSuccess: onClose },
         );
@@ -59,7 +70,14 @@ export default function PaymentModal({
                     />
                 </Field>
                 <Field label={t('fields.method')}>
-                    <Select name="method">
+                    <Select
+                        name="method"
+                        value={method}
+                        onChange={(event) => {
+                            setMethod(event.target.value as PaymentMethod);
+                            setChosen('');
+                        }}
+                    >
                         {PAYMENT_METHODS.map((method) => (
                             <option key={method} value={method}>
                                 {t(`methods.${method}`)}
@@ -67,6 +85,17 @@ export default function PaymentModal({
                         ))}
                     </Select>
                 </Field>
+                {accounts.length > 0 && (
+                    <Field label={t('fields.account')}>
+                        <Select value={accountId} onChange={(event) => setChosen(event.target.value)}>
+                            {accounts.map((account) => (
+                                <option key={account.id} value={account.id}>
+                                    {account.name}
+                                </option>
+                            ))}
+                        </Select>
+                    </Field>
+                )}
                 <Field label={t('fields.reference')}>
                     <Input name="reference" dir="ltr" />
                 </Field>

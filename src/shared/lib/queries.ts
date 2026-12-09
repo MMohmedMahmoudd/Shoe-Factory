@@ -1,11 +1,16 @@
 /** First part of every query key in the app. */
 export type QueryName =
+    | 'accounts'
     | 'alerts'
+    | 'audit-log'
     | 'batches'
+    | 'closings'
     | 'customers'
+    | 'expense-categories'
     | 'employees'
     | 'finished-stock'
     | 'inspections'
+    | 'ledger'
     | 'lines'
     | 'materials'
     | 'models'
@@ -15,10 +20,12 @@ export type QueryName =
     | 'payments'
     | 'payroll-runs'
     | 'production-logs'
+    | 'reports'
     | 'session'
     | 'settings'
     | 'sizePlan'
     | 'sizeTemplates'
+    | 'supplier-bills'
     | 'suppliers'
     | 'users';
 
@@ -33,3 +40,13 @@ export const MATERIAL_STOCK: QueryName[] = ['materials', 'movements', 'alerts', 
 export const BATCHES: QueryName[] = ['batches', 'alerts', 'overview'];
 /** Model and colorway names, which other lists carry with their rows. */
 export const CATALOG: QueryName[] = ['models', 'orders', 'batches', 'inspections', 'overview'];
+
+/** Anything that moves money: ledger, balances, closings, reports and the audit trail. */
+export const BOOKS: QueryName[] = [
+    'accounts',
+    'ledger',
+    'closings',
+    'reports',
+    'supplier-bills',
+    'audit-log',
+];

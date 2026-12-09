@@ -31,6 +31,8 @@ export const receiveMaterialRpc = (args: {
     p_unit_price: number;
     p_reference: string;
     p_note: string;
+    p_pay_account?: string;
+    p_on_credit?: boolean;
 }) => unwrap<null>(supabase().rpc('receive_material', args));
 
 export const adjustMaterialRpc = (args: {

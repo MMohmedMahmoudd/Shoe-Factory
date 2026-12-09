@@ -104,8 +104,10 @@ export async function recordPayment(input: {
     method: PaymentMethod;
     reference: string;
     paidOn: string;
+    accountId?: string;
 }): Promise<void> {
     await api.recordPaymentRpc({
+        p_account_id: input.accountId || undefined,
         p_order_id: input.orderId,
         p_amount: input.amount,
         p_method: input.method,
